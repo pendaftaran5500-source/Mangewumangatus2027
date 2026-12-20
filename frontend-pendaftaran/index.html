@@ -244,7 +244,7 @@
       <div class="card">
         <h2 data-i18n="sec1">1. Pilih Kategori Event</h2>
         <div id="catList" class="cat-list">
-          <div style="font-size:13px;color:var(--muted);">Memuat daftar kategori...</div>
+          <div style="font-size:13px;color:var(--muted);" data-i18n="cat_loading">Memuat daftar kategori...</div>
         </div>
       </div>
 
@@ -252,20 +252,20 @@
       <div class="card">
         <h2 data-i18n="sec2">2. Data Peserta Utama</h2>
         <div class="field">
-          <label>Nama Lengkap (sesuai KTP) *</label>
-          <input type="text" name="full_name" id="fullName" placeholder="Contoh: Budi Santoso" required />
+          <label data-i18n="lbl_full_name">Nama Lengkap (sesuai KTP) *</label>
+          <input type="text" name="full_name" id="fullName" placeholder="Contoh: Budi Santoso" data-i18n-ph="ph_full_name" required />
         </div>
         <div class="row-2">
           <div class="field">
-            <label>Nomor WhatsApp *</label>
+            <label data-i18n="lbl_wa">Nomor WhatsApp *</label>
             <input type="tel" name="whatsapp" id="waPrimary" placeholder="081234567890" inputmode="numeric" required />
-            <div class="hint">Hanya angka 9–15 digit (mis. 0812... atau +62812...).</div>
+            <div class="hint" data-i18n="hint_wa">Hanya angka 9–15 digit (mis. 0812... atau +62812...).</div>
             <div class="err-text hidden" id="errWaPrimary"></div>
           </div>
           <div class="field">
-            <label>Tanggal Lahir *</label>
+            <label data-i18n="lbl_dob">Tanggal Lahir *</label>
             <input type="date" name="dob" id="dobPrimary" required />
-            <div class="hint" id="ageHintPrimary">Usia dihitung otomatis pada hari event.</div>
+            <div class="hint" id="ageHintPrimary" data-i18n="hint_dob">Usia dihitung otomatis pada hari event.</div>
             <div class="err-text hidden" id="errDobPrimary"></div>
           </div>
         </div>
@@ -273,59 +273,59 @@
         <!-- Surat Izin Ortu Utama (Otomatis muncul jika usia <= 19 tahun) -->
         <div id="consentPrimaryBox" class="consent-box hidden">
           <div class="field" style="margin-bottom:0;">
-            <label>Surat Keterangan / Izin Orang Tua (Usia ≤ 19 Tahun) *</label>
+            <label data-i18n="lbl_consent_primary">Surat Keterangan / Izin Orang Tua (Usia ≤ 19 Tahun) *</label>
             <input type="file" id="consentPrimaryFile" accept=".jpg,.jpeg,.png,.pdf" />
-            <div class="hint" style="color:#713f12;">Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.</div>
+            <div class="hint" style="color:#713f12;" data-i18n="hint_consent">Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.</div>
           </div>
         </div>
 
         <div class="field">
-          <label>Email Aktif *</label>
-          <input type="email" name="email" id="emailPrimary" placeholder="nama@email.com" required />
+          <label data-i18n="lbl_email">Email Aktif *</label>
+          <input type="email" name="email" id="emailPrimary" placeholder="nama@email.com" data-i18n-ph="ph_email" required />
           <div class="err-text hidden" id="errEmailPrimary"></div>
         </div>
 
         <div class="row-2">
           <div class="field">
-            <label>Provinsi *</label>
+            <label data-i18n="lbl_prov">Provinsi *</label>
             <select name="province" id="provPrimary" required>
-              <option value="">Memuat provinsi...</option>
+              <option value="" data-i18n="opt_prov_loading">Memuat provinsi...</option>
             </select>
           </div>
           <div class="field">
-            <label>Kabupaten / Kota *</label>
+            <label data-i18n="lbl_city">Kabupaten / Kota *</label>
             <select name="city" id="cityPrimary" required disabled>
-              <option value="">Pilih provinsi dulu</option>
+              <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
             </select>
           </div>
         </div>
 
         <div class="field">
-          <label>Alamat Lengkap *</label>
-          <textarea name="address" id="addrPrimary" rows="2" placeholder="Nama jalan, RT/RW, kecamatan, kode pos" required></textarea>
+          <label data-i18n="lbl_address">Alamat Lengkap *</label>
+          <textarea name="address" id="addrPrimary" rows="2" placeholder="Nama jalan, RT/RW, kecamatan, kode pos" data-i18n-ph="ph_address" required></textarea>
         </div>
 
         <div class="row-2">
           <div class="field">
-            <label>Golongan Darah *</label>
+            <label data-i18n="lbl_blood">Golongan Darah *</label>
             <select name="blood_type" required>
-              <option value="">Pilih...</option>
+              <option value="" data-i18n="opt_select">Pilih...</option>
               <option value="A">A</option>
               <option value="B">B</option>
               <option value="AB">AB</option>
               <option value="O">O</option>
-              <option value="Tidak Tahu">Tidak Tahu</option>
+              <option value="Tidak Tahu" data-i18n="opt_unknown">Tidak Tahu</option>
             </select>
           </div>
           <div class="field">
-            <label>Riwayat Kesehatan / Alergi *</label>
-            <input type="text" name="health_history" placeholder="Isi 'Tidak ada' jika sehat" required />
+            <label data-i18n="lbl_health">Riwayat Kesehatan / Alergi *</label>
+            <input type="text" name="health_history" placeholder="Isi 'Tidak ada' jika sehat" data-i18n-ph="ph_health" required />
           </div>
         </div>
 
         <div class="field">
-          <label>Asuransi yang Dimiliki (Opsional)</label>
-          <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" />
+          <label data-i18n="lbl_insurance">Asuransi yang Dimiliki (Opsional)</label>
+          <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" data-i18n-ph="ph_insurance" />
         </div>
       </div>
 
@@ -333,49 +333,49 @@
       <div id="pairSection" class="card hidden">
         <h2 id="pairTitle" data-i18n="sec3">3. Data Pasangan / Anak</h2>
         <div class="field">
-          <label>Nama Lengkap Pasangan / Anak *</label>
+          <label data-i18n="lbl_pair_name">Nama Lengkap Pasangan / Anak *</label>
           <input type="text" name="pair_name" id="pairName" />
         </div>
         <div class="row-2">
           <div class="field" id="pairWaField">
-            <label>WhatsApp Pasangan *</label>
+            <label data-i18n="lbl_pair_wa">WhatsApp Pasangan *</label>
             <input type="tel" name="pair_whatsapp" id="waPair" placeholder="081234567890" inputmode="numeric" />
             <div class="err-text hidden" id="errWaPair"></div>
           </div>
           <div class="field">
-            <label>Tanggal Lahir *</label>
+            <label data-i18n="lbl_dob">Tanggal Lahir *</label>
             <input type="date" name="pair_dob" id="dobPair" />
             <div class="hint" id="ageHintPair"></div>
             <div class="err-text hidden" id="errDobPair"></div>
           </div>
         </div>
 
-        <!-- Surat Izin Ortu Pasangan (Otomatis muncul jika Pairing & usia pasangan <= 19 tahun) -->
+        <!-- Surat Izin Ortu Pasangan -->
         <div id="consentPairBox" class="consent-box hidden">
           <div class="field" style="margin-bottom:0;">
-            <label>Surat Keterangan / Izin Orang Tua Pasangan (Usia ≤ 19 Tahun) *</label>
+            <label data-i18n="lbl_consent_pair">Surat Keterangan / Izin Orang Tua Pasangan (Usia ≤ 19 Tahun) *</label>
             <input type="file" id="consentPairFile" accept=".jpg,.jpeg,.png,.pdf" />
-            <div class="hint" style="color:#713f12;">Format JPG/PNG/PDF, maks 5MB.</div>
+            <div class="hint" style="color:#713f12;" data-i18n="hint_file_fmt">Format JPG/PNG/PDF, maks 5MB.</div>
           </div>
         </div>
 
         <div id="pairAddressFields">
           <div class="row-2">
             <div class="field">
-              <label>Provinsi Pasangan *</label>
+              <label data-i18n="lbl_pair_prov">Provinsi Pasangan *</label>
               <select name="pair_province" id="provPair">
-                <option value="">Pilih provinsi...</option>
+                <option value="" data-i18n="opt_prov_select">Pilih provinsi...</option>
               </select>
             </div>
             <div class="field">
-              <label>Kabupaten / Kota Pasangan *</label>
+              <label data-i18n="lbl_pair_city">Kabupaten / Kota Pasangan *</label>
               <select name="pair_city" id="cityPair" disabled>
-                <option value="">Pilih provinsi dulu</option>
+                <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
               </select>
             </div>
           </div>
           <div class="field">
-            <label>Alamat Lengkap Pasangan *</label>
+            <label data-i18n="lbl_pair_address">Alamat Lengkap Pasangan *</label>
             <textarea name="pair_address" id="addrPair" rows="2"></textarea>
           </div>
         </div>
@@ -386,16 +386,16 @@
         <h2 data-i18n="sec4">4. Kontak Darurat</h2>
         <div class="row-2">
           <div class="field">
-            <label>Nama Kontak Darurat *</label>
+            <label data-i18n="lbl_em_name">Nama Kontak Darurat *</label>
             <input type="text" name="emergency_name" required />
           </div>
           <div class="field">
-            <label>Hubungan *</label>
-            <input type="text" name="emergency_relation" placeholder="Istri / Suami / Orang Tua / Teman" required />
+            <label data-i18n="lbl_em_rel">Hubungan *</label>
+            <input type="text" name="emergency_relation" placeholder="Istri / Suami / Orang Tua / Teman" data-i18n-ph="ph_em_rel" required />
           </div>
         </div>
         <div class="field">
-          <label>WhatsApp Kontak Darurat *</label>
+          <label data-i18n="lbl_em_wa">WhatsApp Kontak Darurat *</label>
           <input type="tel" name="emergency_whatsapp" id="waEmergency" placeholder="081234567890" inputmode="numeric" required />
           <div class="err-text hidden" id="errWaEmergency"></div>
         </div>
@@ -406,41 +406,41 @@
         <h2 data-i18n="sec_social">Media Sosial</h2>
         <div class="row-2">
           <div class="field">
-            <label>Akun / Link Strava</label>
-            <input type="text" name="strava" id="stravaInput" placeholder="https://strava.com/athletes/... atau username" />
-            <div class="hint">Digunakan untuk verifikasi aktivitas/rute.</div>
+            <label data-i18n="lbl_strava">Akun / Link Strava</label>
+            <input type="text" name="strava" id="stravaInput" placeholder="https://strava.com/athletes/... atau username" data-i18n-ph="ph_strava" />
+            <div class="hint" data-i18n="hint_strava">Digunakan untuk verifikasi aktivitas/rute.</div>
           </div>
           <div class="field">
-            <label>Akun Instagram</label>
+            <label data-i18n="lbl_ig">Akun Instagram</label>
             <input type="text" name="instagram" id="igInput" placeholder="@username" />
           </div>
         </div>
       </div>
 
-      <!-- Opsional Jersey (muncul untuk kategori yang belum termasuk jersey) -->
+      <!-- Opsional Jersey -->
       <div id="optJerseySection" class="card hidden">
         <h2 data-i18n="sec_opt_jersey">Pembelian Jersey Opsional</h2>
         <div class="field">
           <label style="display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;">
             <input type="checkbox" name="opt_jersey_flag" id="optJerseyCheck" style="width:auto;transform:scale(1.15);" />
-            <span>Ya, saya ingin menambahkan pembelian Jersey Event</span>
+            <span data-i18n="lbl_opt_jersey_cb">Ya, saya ingin menambahkan pembelian Jersey Event</span>
           </label>
-          <div class="hint" id="optJerseyPriceHint">Harga standar: Rp250.000 (2XL +Rp5.000, 3XL +Rp10.000, 4XL +Rp15.000, 5XL +Rp20.000).</div>
+          <div class="hint" id="optJerseyPriceHint" data-i18n="hint_opt_jersey">Harga standar: Rp250.000 (2XL +Rp5.000, 3XL +Rp10.000, 4XL +Rp15.000, 5XL +Rp20.000).</div>
         </div>
         <div id="optJerseyOptions" class="row-2 hidden">
           <div class="field">
-            <label>Model / Gender *</label>
+            <label data-i18n="lbl_model_req">Model / Gender *</label>
             <select name="opt_jersey_gender" id="optJerseyGender">
-              <option value="">Pilih model...</option>
+              <option value="" data-i18n="opt_select_model">Pilih model...</option>
               <option value="Men">Men</option>
               <option value="Women">Women</option>
               <option value="Unisex">Unisex</option>
             </select>
           </div>
           <div class="field">
-            <label>Ukuran *</label>
+            <label data-i18n="lbl_size_req">Ukuran *</label>
             <select name="opt_jersey_size" id="optJerseySize">
-              <option value="">Pilih ukuran...</option>
+              <option value="" data-i18n="opt_select_size">Pilih ukuran...</option>
               <option value="XXS">XXS</option><option value="XS">XS</option>
               <option value="S">S</option><option value="M">M</option>
               <option value="L">L</option><option value="XL">XL</option>
@@ -453,12 +453,12 @@
         </div>
       </div>
 
-      <!-- 5. Jersey (menyesuaikan kategori includes_jersey) -->
+      <!-- 5. Jersey Peserta -->
       <div id="jerseySection" class="card hidden">
         <h2 data-i18n="sec5">5. Pilihan Jersey Peserta</h2>
         <div class="row-2">
           <div class="field">
-            <label>Model / Gender</label>
+            <label data-i18n="lbl_model">Model / Gender</label>
             <select name="jersey_gender">
               <option value="Unisex">Unisex</option>
               <option value="Men">Men</option>
@@ -466,7 +466,7 @@
             </select>
           </div>
           <div class="field">
-            <label>Ukuran</label>
+            <label data-i18n="lbl_size">Ukuran</label>
             <select name="jersey_size">
               <option value="XXS">XXS</option><option value="XS">XS</option>
               <option value="S">S</option><option value="M">M</option>
@@ -481,33 +481,33 @@
       <!-- 6. Pembayaran, Deklarasi & Tombol Periksa -->
       <div class="card">
         <h2 data-i18n="sec6">6. Pembayaran &amp; Persetujuan</h2>
-        <div id="summaryBox" class="summary-box">
+        <div id="summaryBox" class="summary-box" data-i18n="summary_empty">
           Pilih kategori event di atas untuk melihat rincian biaya.
         </div>
 
         <div id="proofField" class="field">
-          <label>Upload Bukti Transfer (JPG/PNG/PDF, maks 5MB) *</label>
+          <label data-i18n="lbl_proof">Upload Bukti Transfer (JPG/PNG/PDF, maks 5MB) *</label>
           <input type="file" id="transferProof" accept=".jpg,.jpeg,.png,.pdf" />
         </div>
 
         <div class="decl-box">
-          <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;">Deklarasi persetujuan</div>
+          <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;" data-i18n="decl_title">Deklarasi persetujuan</div>
           <ol style="margin:0 0 12px 18px;padding:0;line-height:1.55;font-size:12.5px;color:#334155;">
-            <li>Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.</li>
-            <li>Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.</li>
-            <li>Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.</li>
-            <li>Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.</li>
-            <li>Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.</li>
+            <li data-i18n="decl_1">Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.</li>
+            <li data-i18n="decl_2">Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.</li>
+            <li data-i18n="decl_3">Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.</li>
+            <li data-i18n="decl_4">Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.</li>
+            <li data-i18n="decl_5">Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.</li>
           </ol>
           <label style="border:1px solid var(--border);background:#fff;padding:10px;border-radius:8px;">
             <input type="checkbox" name="declaration_accepted" id="declCheck" required />
-            <span style="font-weight:700;color:var(--text);">Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.</span>
+            <span style="font-weight:700;color:var(--text);" data-i18n="decl_cb">Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.</span>
           </label>
         </div>
 
         <div class="wa-notice-box">
-          <div><strong>Status Awal Pembayaran:</strong> Menunggu Verifikasi. Pendaftaran belum dinyatakan sah dan lunas sebelum pembayaran diverifikasi oleh panitia.</div>
-          <div style="margin-top:6px;"><strong>Penting:</strong> Pemberitahuan status verifikasi pendaftaran dan tautan resmi peserta akan dikirimkan secara otomatis melalui <strong>WhatsApp</strong> ke nomor yang Anda daftarkan. Pastikan nomor tersebut aktif dan dapat menerima pesan.</div>
+          <div data-i18n-html="notice_1"><strong>Status Awal Pembayaran:</strong> Menunggu Verifikasi. Pendaftaran belum dinyatakan sah dan lunas sebelum pembayaran diverifikasi oleh panitia.</div>
+          <div style="margin-top:6px;" data-i18n-html="notice_2"><strong>Penting:</strong> Pemberitahuan status verifikasi pendaftaran dan tautan resmi peserta akan dikirimkan secara otomatis melalui <strong>WhatsApp</strong> ke nomor yang Anda daftarkan. Pastikan nomor tersebut aktif dan dapat menerima pesan.</div>
         </div>
 
         <button type="submit" id="btnReview" class="btn-submit" data-i18n="btn_review">Periksa Data &amp; Konfirmasi</button>
@@ -519,7 +519,7 @@
   <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <h3 data-i18n="modal_title">Periksa Kembali Data &amp; Berkas</h3>
-      <p style="font-size:12.5px;color:var(--muted);margin:0;">
+      <p style="font-size:12.5px;color:var(--muted);margin:0;" data-i18n="modal_desc">
         Pastikan nama, WhatsApp, email, tanggal lahir, dan berkas unggahan sudah benar sebelum mengirim.
       </p>
 
@@ -536,7 +536,7 @@
     </div>
   </div>
 
-  <!-- Tombol Mengambang Chat Panitia (DI ATAS tag <script>) -->
+  <!-- Tombol Mengambang Chat Panitia -->
   <a
     href="https://wa.me/6281234567890?text=Halo%20Panitia%20Mangewumangatus,%20saya%20butuh%20bantuan%20terkait%20pendaftaran."
     target="_blank"
@@ -549,7 +549,7 @@
   </a>
 
   <script>
-    const ADULT_AGE_LIMIT = 19; // <= 19 tahun wajib Surat Izin Orang Tua
+    const ADULT_AGE_LIMIT = 19;
     const MAX_FILE_BYTES = (window.EVENT_CONFIG?.UPLOAD?.MAX_IMAGE_MB || 5) * 1024 * 1024;
     const ALLOWED_MIMES = window.EVENT_CONFIG?.UPLOAD?.ALLOWED_PROOF_TYPES || ["image/jpeg", "image/png", "application/pdf"];
     const OPT_JERSEY_BASE_PRICE = 250000;
@@ -558,6 +558,200 @@
     let categoriesData = [];
     let selectedCategory = null;
     let isSubmitting = false;
+
+    const I18N = {
+      id: {
+        subtitle: "Formulir Pendaftaran Resmi",
+        chat_admin: "Chat Panitia",
+        sec1: "1. Pilih Kategori Event",
+        cat_loading: "Memuat daftar kategori...",
+        cat_empty: "Belum ada kategori yang dibuka.",
+        cat_fail: "Gagal memuat kategori dari API. Pastikan backend sudah aktif.",
+        sec2: "2. Data Peserta Utama",
+        lbl_full_name: "Nama Lengkap (sesuai KTP) *",
+        ph_full_name: "Contoh: Budi Santoso",
+        lbl_wa: "Nomor WhatsApp *",
+        hint_wa: "Hanya angka 9–15 digit (mis. 0812... atau +62812...).",
+        lbl_dob: "Tanggal Lahir *",
+        hint_dob: "Usia dihitung otomatis pada hari event.",
+        lbl_consent_primary: "Surat Keterangan / Izin Orang Tua (Usia ≤ 19 Tahun) *",
+        hint_consent: "Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.",
+        lbl_email: "Email Aktif *",
+        ph_email: "nama@email.com",
+        lbl_prov: "Provinsi *",
+        opt_prov_loading: "Memuat provinsi...",
+        opt_prov_select: "Pilih provinsi...",
+        lbl_city: "Kabupaten / Kota *",
+        opt_city_first: "Pilih provinsi dulu",
+        lbl_address: "Alamat Lengkap *",
+        ph_address: "Nama jalan, RT/RW, kecamatan, kode pos",
+        lbl_blood: "Golongan Darah *",
+        opt_select: "Pilih...",
+        opt_unknown: "Tidak Tahu",
+        lbl_health: "Riwayat Kesehatan / Alergi *",
+        ph_health: "Isi 'Tidak ada' jika sehat",
+        lbl_insurance: "Asuransi yang Dimiliki (Opsional)",
+        ph_insurance: "Contoh: BPJS Kesehatan / Prudential / Tidak ada",
+        sec3: "3. Data Pasangan / Anak",
+        lbl_pair_name: "Nama Lengkap Pasangan / Anak *",
+        lbl_pair_wa: "WhatsApp Pasangan *",
+        lbl_consent_pair: "Surat Keterangan / Izin Orang Tua Pasangan (Usia ≤ 19 Tahun) *",
+        hint_file_fmt: "Format JPG/PNG/PDF, maks 5MB.",
+        lbl_pair_prov: "Provinsi Pasangan *",
+        lbl_pair_city: "Kabupaten / Kota Pasangan *",
+        lbl_pair_address: "Alamat Lengkap Pasangan *",
+        sec4: "4. Kontak Darurat",
+        lbl_em_name: "Nama Kontak Darurat *",
+        lbl_em_rel: "Hubungan *",
+        ph_em_rel: "Istri / Suami / Orang Tua / Teman",
+        lbl_em_wa: "WhatsApp Kontak Darurat *",
+        sec_social: "Media Sosial",
+        lbl_strava: "Akun / Link Strava",
+        ph_strava: "https://strava.com/athletes/... atau username",
+        hint_strava: "Digunakan untuk verifikasi aktivitas/rute.",
+        lbl_ig: "Akun Instagram",
+        sec_opt_jersey: "Pembelian Jersey Opsional",
+        lbl_opt_jersey_cb: "Ya, saya ingin menambahkan pembelian Jersey Event",
+        hint_opt_jersey: "Harga standar: Rp250.000 (2XL +Rp5.000, 3XL +Rp10.000, 4XL +Rp15.000, 5XL +Rp20.000).",
+        lbl_model_req: "Model / Gender *",
+        opt_select_model: "Pilih model...",
+        lbl_size_req: "Ukuran *",
+        opt_select_size: "Pilih ukuran...",
+        sec5: "5. Pilihan Jersey Peserta",
+        lbl_model: "Model / Gender",
+        lbl_size: "Ukuran",
+        sec6: "6. Pembayaran & Persetujuan",
+        summary_empty: "Pilih kategori event di atas untuk melihat rincian biaya.",
+        lbl_proof: "Upload Bukti Transfer (JPG/PNG/PDF, maks 5MB) *",
+        decl_title: "Deklarasi persetujuan",
+        decl_1: "Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.",
+        decl_2: "Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.",
+        decl_3: "Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.",
+        decl_4: "Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.",
+        decl_5: "Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.",
+        decl_cb: "Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.",
+        notice_1: "<strong>Status Awal Pembayaran:</strong> Menunggu Verifikasi. Pendaftaran belum dinyatakan sah dan lunas sebelum pembayaran diverifikasi oleh panitia.",
+        notice_2: "<strong>Penting:</strong> Pemberitahuan status verifikasi pendaftaran dan tautan resmi peserta akan dikirimkan secara otomatis melalui <strong>WhatsApp</strong> ke nomor yang Anda daftarkan. Pastikan nomor tersebut aktif dan dapat menerima pesan.",
+        btn_review: "Periksa Data & Konfirmasi",
+        modal_title: "Periksa Kembali Data & Berkas",
+        modal_desc: "Pastikan nama, WhatsApp, email, tanggal lahir, dan berkas unggahan sudah benar sebelum mengirim.",
+        slider_label: "Geser tombol ke kanan untuk Konfirmasi & Kirim →",
+        btn_back: "Kembali Edit",
+        wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran."
+      },
+      en: {
+        subtitle: "Official Registration Form",
+        chat_admin: "Contact Committee",
+        sec1: "1. Select Event Category",
+        cat_loading: "Loading categories...",
+        cat_empty: "No categories are open yet.",
+        cat_fail: "Failed to load categories from API. Please ensure the backend is active.",
+        sec2: "2. Primary Participant Details",
+        lbl_full_name: "Full Name (as per ID / Passport) *",
+        ph_full_name: "Example: John Doe",
+        lbl_wa: "WhatsApp Number *",
+        hint_wa: "Digits only, 9–15 digits (e.g. 0812... or +62812...).",
+        lbl_dob: "Date of Birth *",
+        hint_dob: "Age is calculated automatically on event day.",
+        lbl_consent_primary: "Parental Consent Letter (Age ≤ 19 Years) *",
+        hint_consent: "Mandatory for participants aged 19 and under. JPG/PNG/PDF format, max 5MB.",
+        lbl_email: "Active Email *",
+        ph_email: "name@email.com",
+        lbl_prov: "Province *",
+        opt_prov_loading: "Loading provinces...",
+        opt_prov_select: "Select province...",
+        lbl_city: "Regency / City *",
+        opt_city_first: "Select province first",
+        lbl_address: "Full Address *",
+        ph_address: "Street name, neighborhood, district, postal code",
+        lbl_blood: "Blood Type *",
+        opt_select: "Select...",
+        opt_unknown: "Unknown",
+        lbl_health: "Medical History / Allergies *",
+        ph_health: "Enter 'None' if healthy",
+        lbl_insurance: "Insurance Held (Optional)",
+        ph_insurance: "Example: BPJS / Prudential / None",
+        sec3: "3. Partner / Child Details",
+        lbl_pair_name: "Partner / Child Full Name *",
+        lbl_pair_wa: "Partner WhatsApp *",
+        lbl_consent_pair: "Partner Parental Consent Letter (Age ≤ 19 Years) *",
+        hint_file_fmt: "JPG/PNG/PDF format, max 5MB.",
+        lbl_pair_prov: "Partner Province *",
+        lbl_pair_city: "Partner Regency / City *",
+        lbl_pair_address: "Partner Full Address *",
+        sec4: "4. Emergency Contact",
+        lbl_em_name: "Emergency Contact Name *",
+        lbl_em_rel: "Relationship *",
+        ph_em_rel: "Spouse / Parent / Friend",
+        lbl_em_wa: "Emergency Contact WhatsApp *",
+        sec_social: "Social Media",
+        lbl_strava: "Strava Account / Link",
+        ph_strava: "https://strava.com/athletes/... or username",
+        hint_strava: "Used for activity/route verification.",
+        lbl_ig: "Instagram Account",
+        sec_opt_jersey: "Optional Jersey Purchase",
+        lbl_opt_jersey_cb: "Yes, I would like to add an Event Jersey purchase",
+        hint_opt_jersey: "Standard price: Rp250,000 (2XL +Rp5,000, 3XL +Rp10,000, 4XL +Rp15,000, 5XL +Rp20,000).",
+        lbl_model_req: "Model / Gender *",
+        opt_select_model: "Select model...",
+        lbl_size_req: "Size *",
+        opt_select_size: "Select size...",
+        sec5: "5. Participant Jersey Selection",
+        lbl_model: "Model / Gender",
+        lbl_size: "Size",
+        sec6: "6. Payment & Agreement",
+        summary_empty: "Select an event category above to view fee details.",
+        lbl_proof: "Upload Transfer Proof (JPG/PNG/PDF, max 5MB) *",
+        decl_title: "Agreement Declaration",
+        decl_1: "This event is self-supported/unsupported, and I take full responsibility for my own safety.",
+        decl_2: "The organizer is not responsible for any incidents or accidents during the event.",
+        decl_3: "I confirm that I am physically fit and capable of completing the distance and elevation of my category.",
+        decl_4: "I agree that my activity data (Strava/GPS) may be used for verification, documentation, and event publication.",
+        decl_5: "I understand the nature of this event and uphold data honesty, route and time discipline, and sportsmanship.",
+        decl_cb: "I have read, understood, and agreed to the entire declaration.",
+        notice_1: "<strong>Initial Payment Status:</strong> Pending Verification. Registration is not considered valid or paid until verified by the committee.",
+        notice_2: "<strong>Important:</strong> Registration verification updates and official participant links will be sent automatically via <strong>WhatsApp</strong> to your registered number. Please ensure it is active and able to receive messages.",
+        btn_review: "Review Data & Confirm",
+        modal_title: "Review Your Data & Documents",
+        modal_desc: "Please verify your name, WhatsApp, email, date of birth, and uploaded files before submitting.",
+        slider_label: "Slide right to Confirm & Submit →",
+        btn_back: "Back to Edit",
+        wa_msg: "Hello Mangewumangatus Committee, I need help with registration."
+      }
+    };
+
+    function t(key) {
+      const lang = localStorage.getItem("mm_lang") === "en" ? "en" : "id";
+      return (I18N[lang] && I18N[lang][key]) || I18N.id[key] || key;
+    }
+
+    function setLanguage(lang) {
+      const safeLang = lang === "en" ? "en" : "id";
+      const dict = I18N[safeLang];
+      localStorage.setItem("mm_lang", safeLang);
+
+      document.getElementById("btnLangId").classList.toggle("active", safeLang === "id");
+      document.getElementById("btnLangEn").classList.toggle("active", safeLang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      });
+
+      const waBtn = document.getElementById("waFloatBtn");
+      if (waBtn) {
+        const base = waBtn.href.split("?")[0];
+        waBtn.href = `${base}?text=${encodeURIComponent(dict.wa_msg)}`;
+      }
+    }
 
     document.getElementById("eventTitle").textContent = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
 
@@ -677,7 +871,7 @@
         const needConsentP = (!isKidCategory()) && (ageP <= ADULT_AGE_LIMIT);
         consentBoxP.classList.toggle("hidden", !needConsentP);
       } else {
-        hintP.textContent = "Usia dihitung otomatis pada hari event.";
+        hintP.textContent = t("hint_dob");
         consentBoxP.classList.add("hidden");
       }
 
@@ -744,7 +938,7 @@
         console.warn("API provinsi gagal, memakai daftar cadangan lokal:", err);
       }
 
-      const opts = ['<option value="">Pilih Provinsi...</option>']
+      const opts = [`<option value="" data-i18n="opt_prov_select">${t("opt_prov_select")}</option>`]
         .concat(list.map((p) => `<option value="${p.name}" data-id="${p.id}">${p.name}</option>`))
         .join("");
       provP.innerHTML = opts;
@@ -755,16 +949,16 @@
       const selectedOpt = provSelect.options[provSelect.selectedIndex];
       const provId = selectedOpt ? selectedOpt.getAttribute("data-id") : "";
       if (!provId) {
-        citySelect.innerHTML = '<option value="">Pilih provinsi dulu</option>';
+        citySelect.innerHTML = `<option value="" data-i18n="opt_city_first">${t("opt_city_first")}</option>`;
         citySelect.disabled = true;
         return;
       }
-      citySelect.innerHTML = '<option value="">Memuat kabupaten/kota...</option>';
+      citySelect.innerHTML = '<option value="">Memuat...</option>';
       citySelect.disabled = true;
       try {
         const list = await fetchWilayahJson(`/regencies/${encodeURIComponent(provId)}.json`);
         if (!Array.isArray(list) || list.length === 0) throw new Error("Data kota kosong");
-        citySelect.innerHTML = ['<option value="">Pilih Kabupaten/Kota...</option>']
+        citySelect.innerHTML = [`<option value="">${t("opt_select")}</option>`]
           .concat(list.map((c) => `<option value="${c.name}">${c.name}</option>`))
           .join("");
         citySelect.disabled = false;
@@ -790,7 +984,7 @@
       const total = price + optCost;
 
       let html = `<strong>Kategori:</strong> ${selectedCategory.name}<br/>`;
-      html += `<strong>Biaya Pendaftaran:</strong> ${selectedCategory.is_free ? "GRATIS (Rp0)" : formatRupiah(price) + (isEb ? " (Tarif Early Bird)" : "")}<br/>`;
+      html += `<strong>Biaya Pendaftaran:</strong> ${selectedCategory.is_free ? "GRATIS (Rp0)" : formatRupiah(price) + (isEb ? " (Early Bird)" : "")}<br/>`;
       if (optCost > 0) {
         html += `<strong>Jersey Opsional:</strong> ${formatRupiah(optCost)}<br/>`;
       }
@@ -815,12 +1009,12 @@
         const data = await res.json();
         categoriesData = data.categories || [];
         if (categoriesData.length === 0) {
-          listEl.innerHTML = "<div style='font-size:13px;color:var(--muted);'>Belum ada kategori yang dibuka.</div>";
+          listEl.innerHTML = `<div style='font-size:13px;color:var(--muted);' data-i18n='cat_empty'>${t("cat_empty")}</div>`;
           return;
         }
         renderCategories();
       } catch (err) {
-        listEl.innerHTML = "<div style='font-size:13px;color:var(--danger);'>Gagal memuat kategori dari API. Pastikan backend sudah aktif.</div>";
+        listEl.innerHTML = `<div style='font-size:13px;color:var(--danger);' data-i18n='cat_fail'>${t("cat_fail")}</div>`;
       }
     }
 
@@ -852,7 +1046,7 @@
       const kidMode = isKidCategory();
       const pairSection = document.getElementById("pairSection");
       pairSection.classList.toggle("hidden", !cat.is_pair);
-      document.getElementById("pairTitle").textContent = kidMode ? "3. Data Anak (5Km Parent & Kids)" : "3. Data Pasangan (Pairing)";
+      document.getElementById("pairTitle").textContent = kidMode ? "3. Data Anak (5Km Parent & Kids)" : t("sec3");
       document.getElementById("pairWaField").classList.toggle("hidden", kidMode);
       document.getElementById("pairAddressFields").classList.toggle("hidden", kidMode);
 
@@ -1009,8 +1203,7 @@
       const slider = document.getElementById("confirmSlider");
       slider.value = 0;
       slider.disabled = false;
-      const lang = localStorage.getItem("mm_lang") || "id";
-      document.getElementById("sliderLabel").textContent = (I18N[lang] || I18N.id).slider_label;
+      document.getElementById("sliderLabel").textContent = t("slider_label");
       document.getElementById("confirmModal").classList.remove("hidden");
     }
 
@@ -1068,64 +1261,6 @@
       }
     }
 
-    // ---------- TRANSLATE ID / EN ----------
-    const I18N = {
-      id: {
-        subtitle: "Formulir Pendaftaran Resmi",
-        chat_admin: "Chat Panitia",
-        sec1: "1. Pilih Kategori Event",
-        sec2: "2. Data Peserta Utama",
-        sec3: "3. Data Pasangan / Anak",
-        sec4: "4. Kontak Darurat",
-        sec_social: "Media Sosial",
-        sec5: "5. Pilihan Jersey Peserta",
-        sec_opt_jersey: "Pembelian Jersey Opsional",
-        sec6: "6. Pembayaran & Persetujuan",
-        btn_review: "Periksa Data & Konfirmasi",
-        modal_title: "Periksa Kembali Data & Berkas",
-        slider_label: "Geser tombol ke kanan untuk Konfirmasi & Kirim →",
-        btn_back: "Kembali Edit",
-        wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran."
-      },
-      en: {
-        subtitle: "Official Registration Form",
-        chat_admin: "Contact Committee",
-        sec1: "1. Select Event Category",
-        sec2: "2. Primary Participant Details",
-        sec3: "3. Partner / Child Details",
-        sec4: "4. Emergency Contact",
-        sec_social: "Social Media",
-        sec5: "5. Participant Jersey Selection",
-        sec_opt_jersey: "Optional Jersey Purchase",
-        sec6: "6. Payment & Agreement",
-        btn_review: "Review Data & Confirm",
-        modal_title: "Review Your Data & Documents",
-        slider_label: "Slide right to Confirm & Submit →",
-        btn_back: "Back to Edit",
-        wa_msg: "Hello Mangewumangatus Committee, I need help with registration."
-      }
-    };
-
-    function setLanguage(lang) {
-      const safeLang = lang === "en" ? "en" : "id";
-      const dict = I18N[safeLang];
-      localStorage.setItem("mm_lang", safeLang);
-
-      document.getElementById("btnLangId").classList.toggle("active", safeLang === "id");
-      document.getElementById("btnLangEn").classList.toggle("active", safeLang === "en");
-
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-
-      const waBtn = document.getElementById("waFloatBtn");
-      if (waBtn) {
-        const base = waBtn.href.split("?")[0];
-        waBtn.href = `${base}?text=${encodeURIComponent(dict.wa_msg)}`;
-      }
-    }
-
     // ---------- EVENT LISTENERS ----------
     document.getElementById("provPrimary").addEventListener("change", () =>
       loadCities(document.getElementById("provPrimary"), document.getElementById("cityPrimary"))
@@ -1178,9 +1313,9 @@
     });
     document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
 
+    setLanguage(localStorage.getItem("mm_lang") || "id");
     loadProvinces();
     loadCategories();
-    setLanguage(localStorage.getItem("mm_lang") || "id");
   </script>
 </body>
 </html>
