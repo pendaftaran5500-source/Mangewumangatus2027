@@ -22,16 +22,44 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; line-height: 1.45; }
-    .container { max-width: 660px; margin: 0 auto 40px; }
+    .container { max-width: 660px; margin: 0 auto 76px; }
 
     .header {
+      position: relative;
       background: linear-gradient(135deg, var(--primary), #166534);
       color: #fff; padding: 22px 18px; border-radius: 16px;
       margin-bottom: 16px; text-align: center;
       box-shadow: 0 6px 18px rgba(20, 83, 45, 0.2);
     }
-    .header h1 { margin: 0 0 6px; font-size: 21px; }
+    .header h1 { margin: 0 0 6px; font-size: 21px; padding: 0 64px; }
     .header p { margin: 0; font-size: 13px; opacity: 0.92; }
+
+    .lang-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
 
     .card {
       background: var(--card); border-radius: 14px; padding: 18px;
@@ -93,6 +121,17 @@
     }
     .decl-box label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-weight: 500; }
     .decl-box input { width: auto; margin-top: 3px; transform: scale(1.15); }
+
+    .wa-notice-box {
+      background: #fef2f2;
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
 
     button.btn-submit {
       width: 100%; background: var(--primary); color: #fff; border: none;
@@ -160,35 +199,6 @@
       flex: 1; background: #e2e8f0; color: var(--text); border: none;
       padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
-        /* Header agar tombol ID/EN bisa menempel di pojok kanan atas */
-    .header { position: relative; }
-
-    .lang-toggle {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 999px;
-      padding: 2px;
-      gap: 2px;
-    }
-    .lang-btn {
-      border: none;
-      background: transparent;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .lang-btn.active {
-      background: #fff;
-      color: var(--primary);
-    }
 
     /* Tombol mengambang Chat Panitia (pojok kiri bawah) */
     .wa-float {
@@ -213,27 +223,26 @@
       background: #15803d;
       transform: translateY(-1px);
     }
-
   </style>
   <script src="./config.js"></script>
 </head>
 <body>
   <div class="container">
-  <div class="header">
-  <div class="lang-toggle" role="group" aria-label="Pilih Bahasa">
-  <button type="button" class="lang-btn active" id="btnLangId" onclick="setLanguage('id')">ID</button>
-  <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
-  </div>
-  <h1 id="eventTitle">Mangewumangatus 2027</h1>
-  <p data-i18n="subtitle">Formulir Pendaftaran Resmi</p>
-  </div>
+    <div class="header">
+      <div class="lang-toggle" role="group" aria-label="Pilih Bahasa">
+        <button type="button" class="lang-btn active" id="btnLangId" onclick="setLanguage('id')">ID</button>
+        <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
+      </div>
+      <h1 id="eventTitle">Mangewumangatus 2027</h1>
+      <p data-i18n="subtitle">Formulir Pendaftaran Resmi</p>
+    </div>
 
     <div id="alertBox" class="alert hidden"></div>
 
     <form id="regForm" novalidate>
       <!-- 1. Pilih Kategori -->
       <div class="card">
-        <h2>1. Pilih Kategori Event</h2>
+        <h2 data-i18n="sec1">1. Pilih Kategori Event</h2>
         <div id="catList" class="cat-list">
           <div style="font-size:13px;color:var(--muted);">Memuat daftar kategori...</div>
         </div>
@@ -241,7 +250,7 @@
 
       <!-- 2. Data Peserta Utama -->
       <div class="card">
-        <h2>2. Data Peserta Utama</h2>
+        <h2 data-i18n="sec2">2. Data Peserta Utama</h2>
         <div class="field">
           <label>Nama Lengkap (sesuai KTP) *</label>
           <input type="text" name="full_name" id="fullName" placeholder="Contoh: Budi Santoso" required />
@@ -296,7 +305,7 @@
           <textarea name="address" id="addrPrimary" rows="2" placeholder="Nama jalan, RT/RW, kecamatan, kode pos" required></textarea>
         </div>
 
-                <div class="row-2">
+        <div class="row-2">
           <div class="field">
             <label>Golongan Darah *</label>
             <select name="blood_type" required>
@@ -315,15 +324,14 @@
         </div>
 
         <div class="field">
-          <label>Asuransi yang Dimiliki (Wajib)</label>
+          <label>Asuransi yang Dimiliki (Opsional)</label>
           <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" />
         </div>
       </div>
-    
 
       <!-- 3. Data Pasangan / Anak (muncul otomatis jika is_pair = true) -->
       <div id="pairSection" class="card hidden">
-        <h2 id="pairTitle">3. Data Pasangan / Anak</h2>
+        <h2 id="pairTitle" data-i18n="sec3">3. Data Pasangan / Anak</h2>
         <div class="field">
           <label>Nama Lengkap Pasangan / Anak *</label>
           <input type="text" name="pair_name" id="pairName" />
@@ -375,7 +383,7 @@
 
       <!-- 4. Kontak Darurat -->
       <div class="card">
-        <h2>4. Kontak Darurat</h2>
+        <h2 data-i18n="sec4">4. Kontak Darurat</h2>
         <div class="row-2">
           <div class="field">
             <label>Nama Kontak Darurat *</label>
@@ -392,10 +400,10 @@
           <div class="err-text hidden" id="errWaEmergency"></div>
         </div>
       </div>
-      
+
       <!-- Media Sosial -->
       <div class="card">
-        <h2>Media Sosial</h2>
+        <h2 data-i18n="sec_social">Media Sosial</h2>
         <div class="row-2">
           <div class="field">
             <label>Akun / Link Strava</label>
@@ -409,10 +417,9 @@
         </div>
       </div>
 
-      <!-- 5. Jersey (menyesuaikan kategori includes_jersey) -->
       <!-- Opsional Jersey (muncul untuk kategori yang belum termasuk jersey) -->
       <div id="optJerseySection" class="card hidden">
-        <h2>Pembelian Jersey Opsional</h2>
+        <h2 data-i18n="sec_opt_jersey">Pembelian Jersey Opsional</h2>
         <div class="field">
           <label style="display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;">
             <input type="checkbox" name="opt_jersey_flag" id="optJerseyCheck" style="width:auto;transform:scale(1.15);" />
@@ -446,8 +453,9 @@
         </div>
       </div>
 
+      <!-- 5. Jersey (menyesuaikan kategori includes_jersey) -->
       <div id="jerseySection" class="card hidden">
-        <h2>5. Pilihan Jersey Peserta</h2>
+        <h2 data-i18n="sec5">5. Pilihan Jersey Peserta</h2>
         <div class="row-2">
           <div class="field">
             <label>Model / Gender</label>
@@ -472,7 +480,7 @@
 
       <!-- 6. Pembayaran, Deklarasi & Tombol Periksa -->
       <div class="card">
-        <h2>6. Pembayaran & Persetujuan</h2>
+        <h2 data-i18n="sec6">6. Pembayaran &amp; Persetujuan</h2>
         <div id="summaryBox" class="summary-box">
           Pilih kategori event di atas untuk melihat rincian biaya.
         </div>
@@ -497,15 +505,20 @@
           </label>
         </div>
 
-          <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:12px 14px;font-size:12.5px;color:#991b1b;line-height:1.55;margin-bottom:14px;">
+        <div class="wa-notice-box">
           <div><strong>Status Awal Pembayaran:</strong> Menunggu Verifikasi. Pendaftaran belum dinyatakan sah dan lunas sebelum pembayaran diverifikasi oleh panitia.</div>
           <div style="margin-top:6px;"><strong>Penting:</strong> Pemberitahuan status verifikasi pendaftaran dan tautan resmi peserta akan dikirimkan secara otomatis melalui <strong>WhatsApp</strong> ke nomor yang Anda daftarkan. Pastikan nomor tersebut aktif dan dapat menerima pesan.</div>
         </div>
 
+        <button type="submit" id="btnReview" class="btn-submit" data-i18n="btn_review">Periksa Data &amp; Konfirmasi</button>
+      </div>
+    </form>
+  </div>
+
   <!-- MODAL POP-UP REVIEW & SLIDE TO CONFIRM -->
   <div id="confirmModal" class="modal-backdrop hidden">
     <div class="modal-card">
-      <h3>Periksa Kembali Data &amp; Berkas</h3>
+      <h3 data-i18n="modal_title">Periksa Kembali Data &amp; Berkas</h3>
       <p style="font-size:12.5px;color:var(--muted);margin:0;">
         Pastikan nama, WhatsApp, email, tanggal lahir, dan berkas unggahan sudah benar sebelum mengirim.
       </p>
@@ -513,26 +526,40 @@
       <table class="review-table" id="reviewTable"></table>
 
       <div class="slider-wrap">
-        <span class="slider-label" id="sliderLabel">Geser tombol ke kanan untuk Konfirmasi &amp; Kirim &rarr;</span>
+        <span class="slider-label" id="sliderLabel" data-i18n="slider_label">Geser tombol ke kanan untuk Konfirmasi &amp; Kirim &rarr;</span>
         <input type="range" id="confirmSlider" class="confirm-slider" min="0" max="100" value="0" />
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="btnCloseModal">Kembali Edit</button>
+        <button type="button" class="btn-secondary" id="btnCloseModal" data-i18n="btn_back">Kembali Edit</button>
       </div>
     </div>
   </div>
+
+  <!-- Tombol Mengambang Chat Panitia (DI ATAS tag <script>) -->
+  <a
+    href="https://wa.me/6281234567890?text=Halo%20Panitia%20Mangewumangatus,%20saya%20butuh%20bantuan%20terkait%20pendaftaran."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    id="waFloatBtn"
+  >
+    <span aria-hidden="true">💬</span>
+    <span data-i18n="chat_admin">Chat Panitia</span>
+  </a>
 
   <script>
     const ADULT_AGE_LIMIT = 19; // <= 19 tahun wajib Surat Izin Orang Tua
     const MAX_FILE_BYTES = (window.EVENT_CONFIG?.UPLOAD?.MAX_IMAGE_MB || 5) * 1024 * 1024;
     const ALLOWED_MIMES = window.EVENT_CONFIG?.UPLOAD?.ALLOWED_PROOF_TYPES || ["image/jpeg", "image/png", "application/pdf"];
-  
+    const OPT_JERSEY_BASE_PRICE = 250000;
+    const OPT_SIZE_EXTRA = { "2XL": 5000, "3XL": 10000, "4XL": 15000, "5XL": 20000 };
+
     let categoriesData = [];
     let selectedCategory = null;
     let isSubmitting = false;
 
-    document.getElementById("eventTitle").textContent = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus";
+    document.getElementById("eventTitle").textContent = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
 
     function formatRupiah(n) {
       return "Rp" + Number(n || 0).toLocaleString("id-ID");
@@ -640,7 +667,6 @@
     }
 
     function refreshAgeAndConsentUI() {
-      // Peserta Utama
       const dobVal = document.getElementById("dobPrimary").value;
       const ageP = calcAgeAtEvent(dobVal);
       const hintP = document.getElementById("ageHintPrimary");
@@ -655,7 +681,6 @@
         consentBoxP.classList.add("hidden");
       }
 
-      // Pasangan (khusus Pairing non-Kids)
       const isPairNonKid = Boolean(selectedCategory?.is_pair) && !isKidCategory();
       const dobPairVal = document.getElementById("dobPair").value;
       const ageQ = calcAgeAtEvent(dobPairVal);
@@ -671,8 +696,7 @@
       }
     }
 
-    // ---------- API PROVINSI & KABUPATEN INDONESIA ----------
-        // ---------- API PROVINSI & KABUPATEN INDONESIA (DENGAN FALLBACK) ----------
+    // ---------- API PROVINSI & KABUPATEN INDONESIA (DENGAN FALLBACK) ----------
     const WILAYAH_ENDPOINTS = [
       "https://www.emsifa.com/api-wilayah-indonesia/api",
       "https://emsifa.github.io/api-wilayah-indonesia/api"
@@ -746,15 +770,12 @@
         citySelect.disabled = false;
       } catch (err) {
         console.warn("API kota gagal:", err);
-        // Tetap aktifkan agar user bisa pilih/tidak macet
         citySelect.innerHTML = '<option value="">Gagal memuat kota (coba pilih ulang provinsi)</option>';
         citySelect.disabled = false;
       }
     }
-    
-    const OPT_JERSEY_BASE_PRICE = 250000;
-    const OPT_SIZE_EXTRA = { "2XL": 5000, "3XL": 10000, "4XL": 15000, "5XL": 20000 };
 
+    // ---------- JERSEY OPSIONAL & RINGKASAN ----------
     function getOptionalJerseyCost() {
       if (!selectedCategory || selectedCategory.includes_jersey) return 0;
       if (!document.getElementById("optJerseyCheck").checked) return 0;
@@ -837,13 +858,6 @@
 
       document.getElementById("jerseySection").classList.toggle("hidden", !cat.includes_jersey);
 
-      const proofField = document.getElementById("proofField");
-      proofField.classList.toggle("hidden", Boolean(cat.is_free));
-
-      const { price, isEb } = getActivePrice(cat);
-      document.getElementById("jerseySection").classList.toggle("hidden", !cat.includes_jersey);
-
-      // Toggle Jersey Opsional (muncul jika kategori tidak termasuk jersey bawaan)
       const optSection = document.getElementById("optJerseySection");
       optSection.classList.toggle("hidden", Boolean(cat.includes_jersey));
       if (cat.includes_jersey) {
@@ -851,12 +865,12 @@
         document.getElementById("optJerseyOptions").classList.add("hidden");
       }
 
-      // Bukti transfer wajib jika berbayar ATAU beli jersey opsional
       const proofField = document.getElementById("proofField");
       const needProof = (!cat.is_free) || (getOptionalJerseyCost() > 0);
       proofField.classList.toggle("hidden", !needProof);
 
       refreshSummaryBox();
+      refreshAgeAndConsentUI();
     }
 
     // ---------- REVIEW MODAL & SLIDE TO CONFIRM ----------
@@ -884,7 +898,6 @@
         return false;
       }
 
-      // Cek Surat Izin Ortu Utama (<= 19 tahun)
       const ageP = calcAgeAtEvent(document.getElementById("dobPrimary").value);
       if (!isKidCategory() && ageP !== null && ageP <= ADULT_AGE_LIMIT) {
         const errConsentP = validateFile(document.getElementById("consentPrimaryFile"), "Surat Izin Orang Tua (Peserta Utama)");
@@ -894,7 +907,6 @@
         }
       }
 
-      // Cek data Pasangan / Anak
       if (selectedCategory.is_pair) {
         if (!document.getElementById("pairName").value.trim()) {
           showAlert("Nama lengkap pasangan/anak wajib diisi.");
@@ -924,8 +936,7 @@
         showAlert("Mohon periksa kembali kolom bertanda merah.");
         return false;
       }
-      
-      // Validasi Jersey Opsional jika dicentang
+
       if (!selectedCategory.includes_jersey && document.getElementById("optJerseyCheck").checked) {
         if (!document.getElementById("optJerseyGender").value || !document.getElementById("optJerseySize").value) {
           showAlert("Model dan ukuran Jersey Opsional wajib dipilih.");
@@ -933,7 +944,6 @@
         }
       }
 
-      // Cek Bukti Transfer (jika berbayar)
       const needProof = (!selectedCategory.is_free) || (getOptionalJerseyCost() > 0);
       if (needProof) {
         const errProof = validateFile(document.getElementById("transferProof"), "Bukti Transfer");
@@ -951,7 +961,7 @@
       return true;
     }
 
-        function openConfirmModal() {
+    function openConfirmModal() {
       const { price, isEb } = getActivePrice(selectedCategory);
       const optCost = getOptionalJerseyCost();
       const grandTotal = price + optCost;
@@ -977,15 +987,9 @@
       if (selectedCategory.is_pair) {
         rows.push([isKidCategory() ? "Nama Anak" : "Nama Pasangan", document.getElementById("pairName").value.trim()]);
       }
-      if (stravaVal) {
-        rows.push(["Strava", stravaVal]);
-      }
-      if (igVal) {
-        rows.push(["Instagram", igVal]);
-      }
-      if (insuranceVal) {
-        rows.push(["Asuransi", insuranceVal]);
-      }
+      if (stravaVal) rows.push(["Strava", stravaVal]);
+      if (igVal) rows.push(["Instagram", igVal]);
+      if (insuranceVal) rows.push(["Asuransi", insuranceVal]);
       if (optCost > 0) {
         rows.push([
           "Jersey Opsional",
@@ -995,12 +999,8 @@
       if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
         rows.push(["Bukti Transfer", proofFile.name]);
       }
-      if (consentPFile) {
-        rows.push(["Surat Izin Ortu", consentPFile.name]);
-      }
-      if (consentQFile) {
-        rows.push(["Izin Ortu Pasangan", consentQFile.name]);
-      }
+      if (consentPFile) rows.push(["Surat Izin Ortu", consentPFile.name]);
+      if (consentQFile) rows.push(["Izin Ortu Pasangan", consentQFile.name]);
 
       document.getElementById("reviewTable").innerHTML = rows
         .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
@@ -1009,7 +1009,8 @@
       const slider = document.getElementById("confirmSlider");
       slider.value = 0;
       slider.disabled = false;
-      document.getElementById("sliderLabel").innerHTML = "Geser tombol ke kanan untuk Konfirmasi &amp; Kirim &rarr;";
+      const lang = localStorage.getItem("mm_lang") || "id";
+      document.getElementById("sliderLabel").textContent = (I18N[lang] || I18N.id).slider_label;
       document.getElementById("confirmModal").classList.remove("hidden");
     }
 
@@ -1024,7 +1025,6 @@
         const formEl = document.getElementById("regForm");
         const formData = new FormData(formEl);
 
-        // Normalisasi nomor WA & email sebelum dikirim
         formData.set("whatsapp", cleanPhone(document.getElementById("waPrimary").value));
         formData.set("email", document.getElementById("emailPrimary").value.trim().toLowerCase());
         formData.set("emergency_whatsapp", cleanPhone(document.getElementById("waEmergency").value));
@@ -1068,62 +1068,8 @@
       }
     }
 
-    // ---------- EVENT LISTENERS ----------
-    document.getElementById("provPrimary").addEventListener("change", () =>
-      loadCities(document.getElementById("provPrimary"), document.getElementById("cityPrimary"))
-    );
-    document.getElementById("provPair").addEventListener("change", () =>
-      loadCities(document.getElementById("provPair"), document.getElementById("cityPair"))
-    );
-
-    document.getElementById("dobPrimary").addEventListener("change", refreshAgeAndConsentUI);
-    document.getElementById("dobPair").addEventListener("change", refreshAgeAndConsentUI);
-
-    document.getElementById("waPrimary").addEventListener("blur", (e) =>
-      setFieldError("waPrimary", "errWaPrimary", validatePhone(e.target.value))
-    );
-    document.getElementById("emailPrimary").addEventListener("blur", (e) =>
-      setFieldError("emailPrimary", "errEmailPrimary", validateEmail(e.target.value))
-    );
-    document.getElementById("waEmergency").addEventListener("blur", (e) =>
-      setFieldError("waEmergency", "errWaEmergency", validatePhone(e.target.value))
-    );
-    document.getElementById("waPair").addEventListener("blur", (e) =>
-      setFieldError("waPair", "errWaPair", validatePhone(e.target.value))
-    );
-
-    document.getElementById("regForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (validateAllBeforeModal()) openConfirmModal();
-    });
-
-    document.getElementById("btnCloseModal").addEventListener("click", () => {
-      if (!isSubmitting) document.getElementById("confirmModal").classList.add("hidden");
-    });
-
-    document.getElementById("confirmSlider").addEventListener("input", (e) => {
-      if (Number(e.target.value) >= 95) {
-        submitFinalRegistration();
-      }
-    });
-    document.getElementById("confirmSlider").addEventListener("change", (e) => {
-      if (!isSubmitting && Number(e.target.value) < 95) {
-        e.target.value = 0; // Kembalikan ke kiri jika belum digeser penuh
-      }
-    });
-
-    document.getElementById("optJerseyCheck").addEventListener("change", (e) => {
-    document.getElementById("optJerseyOptions").classList.toggle("hidden", !e.target.checked);
-    const needProof = selectedCategory && ((!selectedCategory.is_free) || e.target.checked);
-    document.getElementById("proofField").classList.toggle("hidden", !needProof);
-    refreshSummaryBox();
-    });
-    document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
-
-    loadProvinces();
-    loadCategories();
-
-        const I18N = {
+    // ---------- TRANSLATE ID / EN ----------
+    const I18N = {
       id: {
         subtitle: "Formulir Pendaftaran Resmi",
         chat_admin: "Chat Panitia",
@@ -1180,18 +1126,61 @@
       }
     }
 
-    // Aktifkan bahasa terakhir yang dipilih user (default: Indonesia)
+    // ---------- EVENT LISTENERS ----------
+    document.getElementById("provPrimary").addEventListener("change", () =>
+      loadCities(document.getElementById("provPrimary"), document.getElementById("cityPrimary"))
+    );
+    document.getElementById("provPair").addEventListener("change", () =>
+      loadCities(document.getElementById("provPair"), document.getElementById("cityPair"))
+    );
+
+    document.getElementById("dobPrimary").addEventListener("change", refreshAgeAndConsentUI);
+    document.getElementById("dobPair").addEventListener("change", refreshAgeAndConsentUI);
+
+    document.getElementById("waPrimary").addEventListener("blur", (e) =>
+      setFieldError("waPrimary", "errWaPrimary", validatePhone(e.target.value))
+    );
+    document.getElementById("emailPrimary").addEventListener("blur", (e) =>
+      setFieldError("emailPrimary", "errEmailPrimary", validateEmail(e.target.value))
+    );
+    document.getElementById("waEmergency").addEventListener("blur", (e) =>
+      setFieldError("waEmergency", "errWaEmergency", validatePhone(e.target.value))
+    );
+    document.getElementById("waPair").addEventListener("blur", (e) =>
+      setFieldError("waPair", "errWaPair", validatePhone(e.target.value))
+    );
+
+    document.getElementById("regForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (validateAllBeforeModal()) openConfirmModal();
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      if (!isSubmitting) document.getElementById("confirmModal").classList.add("hidden");
+    });
+
+    document.getElementById("confirmSlider").addEventListener("input", (e) => {
+      if (Number(e.target.value) >= 95) {
+        submitFinalRegistration();
+      }
+    });
+    document.getElementById("confirmSlider").addEventListener("change", (e) => {
+      if (!isSubmitting && Number(e.target.value) < 95) {
+        e.target.value = 0;
+      }
+    });
+
+    document.getElementById("optJerseyCheck").addEventListener("change", (e) => {
+      document.getElementById("optJerseyOptions").classList.toggle("hidden", !e.target.checked);
+      const needProof = selectedCategory && ((!selectedCategory.is_free) || e.target.checked);
+      document.getElementById("proofField").classList.toggle("hidden", !needProof);
+      refreshSummaryBox();
+    });
+    document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
+
+    loadProvinces();
+    loadCategories();
     setLanguage(localStorage.getItem("mm_lang") || "id");
-<a
-    href="https://wa.me/6281234567890?text=Halo%20Panitia%20Mangewumangatus,%20saya%20butuh%20bantuan%20terkait%20pendaftaran."
-    target="_blank"
-    rel="noopener noreferrer"
-    class="wa-float"
-    id="waFloatBtn"
-  >
-    <span aria-hidden="true">💬</span>
-    <span data-i18n="chat_admin">Chat Panitia</span>
-  </a>
   </script>
 </body>
 </html>
