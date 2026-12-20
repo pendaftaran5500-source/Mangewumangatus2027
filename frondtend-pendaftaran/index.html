@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pendaftaran — Mangewumangatus</title>
+  <style>
+    :root {
+      --primary: #14532d;
+      --primary-light: #dcfce7;
+      --accent: #facc15;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
+    .container { max-width: 640px; margin: 0 auto; }
+    .header {
+      background: var(--primary); color: #fff; padding: 20px;
+      border-radius: 14px; margin-bottom: 16px; text-align: center;
+    }
+    .header h1 { margin: 0 0 6px; font-size: 20px; }
+    .header p { margin: 0; font-size: 13px; opacity: 0.9; }
+    .card {
+      background: var(--card); border-radius: 14px; padding: 18px;
+      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
+    .cat-list { display: grid; gap: 8px; }
+    .cat-item {
+      border: 1.5px solid var(--border); border-radius: 10px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .cat-item input { margin-right: 10px; }
+    .cat-item.selected { border-color: var(--primary); background: #f0fdf4; }
+    .badge-eb {
+      background: #fef08a; color: #854d0e; font-size: 11px;
+      font-weight: 700; padding: 2px 6px; border-radius: 6px; margin-left: 6px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
+    .hidden { display: none; }
+    .summary-box {
+      background: var(--primary-light); color: var(--primary);
+      padding: 12px; border-radius: 10px; font-size: 14px; margin-bottom: 12px;
+    }
+    button.btn-submit {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    button.btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+    .alert {
+      padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 12px;
+    }
+    .alert-error { background: #fee2e2; color: var(--danger); }
+    .alert-success { background: var(--primary-light); color: var(--primary); }
+  </style>
+  <script src="./config.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 id="eventTitle">Mangewumangatus</h1>
+      <p>Formulir Pendaftaran Resmi</p>
+    </div>
+
+    <div id="alertBox" class="alert hidden"></div>
+
+    <form id="regForm">
+      <!-- 1. Pilih Kategori (dirender dinamis dari backend /api/config) -->
+      <div class="card">
+        <h2>1. Pilih Kategori Event</h2>
+        <div id="catList" class="cat-list">
+          <div style="font-size:13px;color:var(--muted);">Memuat daftar kategori...</div>
+        </div>
+      </div>
+
+      <!-- 2. Data Peserta Utama -->
+      <div class="card">
+        <h2>2. Data Peserta Utama</h2>
+        <div class="field">
+          <label>Nama Lengkap *</label>
+          <input type="text" name="full_name" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Nomor WhatsApp *</label>
+            <input type="tel" name="whatsapp" placeholder="08123456789" required />
+          </div>
+          <div class="field">
+            <label>Tanggal Lahir *</label>
+            <input type="date" name="dob" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" name="email" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Kota / Kabupaten *</label>
+            <input type="text" name="city" required />
+          </div>
+          <div class="field">
+            <label>Golongan Darah *</label>
+            <select name="blood_type" required>
+              <option value="">Pilih...</option>
+              <option value="A">A</option><option value="B">B</option>
+              <option value="AB">AB</option><option value="O">O</option>
+              <option value="Tidak Tahu">Tidak Tahu</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Alamat Lengkap *</label>
+          <textarea name="address" rows="2" required></textarea>
+        </div>
+        <div class="field">
+          <label>Riwayat Kesehatan / Alergi *</label>
+          <input type="text" name="health_history" placeholder="Isi 'Tidak ada' jika sehat" required />
+        </div>
+      </div>
+
+      <!-- 3. Data Pasangan (muncul otomatis jika is_pair = true) -->
+      <div id="pairSection" class="card hidden">
+        <h2>3. Data Pasangan / Anak</h2>
+        <div class="field">
+          <label>Nama Lengkap Pasangan / Anak *</label>
+          <input type="text" name="pair_name" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>WhatsApp (jika Pairing)</label>
+            <input type="tel" name="pair_whatsapp" />
+          </div>
+          <div class="field">
+            <label>Tanggal Lahir *</label>
+            <input type="date" name="pair_dob" />
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Kontak Darurat -->
+      <div class="card">
+        <h2>4. Kontak Darurat</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Nama Kontak Darurat *</label>
+            <input type="text" name="emergency_name" required />
+          </div>
+          <div class="field">
+            <label>Hubungan *</label>
+            <input type="text" name="emergency_relation" placeholder="Istri / Orang Tua / Teman" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>WhatsApp Kontak Darurat *</label>
+          <input type="tel" name="emergency_whatsapp" required />
+        </div>
+      </div>
+
+      <!-- 5. Jersey (menyesuaikan kategori includes_jersey / opsional) -->
+      <div id="jerseySection" class="card hidden">
+        <h2 id="jerseyTitle">5. Pilihan Jersey</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Model / Gender</label>
+            <select name="jersey_gender">
+              <option value="Unisex">Unisex</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ukuran</label>
+            <select name="jersey_size">
+              <option value="XXS">XXS</option><option value="XS">XS</option>
+              <option value="S">S</option><option value="M">M</option>
+              <option value="L" selected>L</option><option value="XL">XL</option>
+              <option value="2XL">2XL</option><option value="3XL">3XL</option>
+              <option value="4XL">4XL</option><option value="5XL">5XL</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Pembayaran & Deklarasi -->
+      <div class="card">
+        <h2>6. Ringkasan & Kirim</h2>
+        <div id="summaryBox" class="summary-box">
+          Pilih kategori event di atas untuk melihat rincian biaya.
+        </div>
+        <div id="proofField" class="field">
+          <label>Upload Bukti Transfer (JPG/PNG/PDF, maks 5MB) *</label>
+          <input type="file" id="transferProof" accept=".jpg,.jpeg,.png,.pdf" />
+        </div>
+        <div class="field">
+          <label style="font-weight:500;">
+            <input type="checkbox" name="declaration_accepted" required />
+            Saya menyatakan data di atas benar dan menyetujui syarat & ketentuan event.
+          </label>
+        </div>
+        <button type="submit" id="btnSubmit" class="btn-submit">Kirim Pendaftaran</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    let categoriesData = [];
+    let selectedCategory = null;
+
+    document.getElementById("eventTitle").textContent = window.EVENT_CONFIG.EVENT_NAME;
+
+    function formatRupiah(n) {
+      return "Rp" + Number(n || 0).toLocaleString("id-ID");
+    }
+
+    function showAlert(msg, type = "error") {
+      const box = document.getElementById("alertBox");
+      box.textContent = msg;
+      box.className = "alert " + (type === "success" ? "alert-success" : "alert-error");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getActivePrice(cat) {
+      if (cat.is_free) return { price: 0, isEb: false };
+      const now = new Date();
+      const ebStart = cat.early_bird_start ? new Date(cat.early_bird_start) : null;
+      const ebEnd = cat.early_bird_end ? new Date(cat.early_bird_end) : null;
+      const isEb = cat.price_early_bird !== null && ebStart && ebEnd && now >= ebStart && now <= ebEnd;
+      return { price: isEb ? cat.price_early_bird : cat.price_normal, isEb };
+    }
+
+    async function loadCategories() {
+      const listEl = document.getElementById("catList");
+      try {
+        const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.CONFIG));
+        const data = await res.json();
+        categoriesData = data.categories || [];
+        if (categoriesData.length === 0) {
+          listEl.innerHTML = "<div style='font-size:13px;color:var(--muted);'>Belum ada kategori yang dibuka.</div>";
+          return;
+        }
+        renderCategories();
+      } catch (err) {
+        listEl.innerHTML = "<div style='font-size:13px;color:var(--danger);'>Gagal memuat kategori dari API. Pastikan backend sudah aktif.</div>";
+      }
+    }
+
+    function renderCategories() {
+      const listEl = document.getElementById("catList");
+      listEl.innerHTML = "";
+      categoriesData.forEach((cat) => {
+        const { price, isEb } = getActivePrice(cat);
+        const label = document.createElement("label");
+        label.className = "cat-item";
+        label.innerHTML = `
+          <div>
+            <input type="radio" name="category_code" value="${cat.code}" required />
+            <strong>${cat.name}</strong>
+            ${isEb ? '<span class="badge-eb">Early Bird</span>' : ''}
+          </div>
+          <strong>${cat.is_free ? 'GRATIS' : formatRupiah(price)}</strong>
+        `;
+        label.querySelector("input").addEventListener("change", () => selectCategory(cat, label));
+        listEl.appendChild(label);
+      });
+    }
+
+    function selectCategory(cat, activeLabel) {
+      selectedCategory = cat;
+      document.querySelectorAll(".cat-item").forEach((el) => el.classList.remove("selected"));
+      activeLabel.classList.add("selected");
+
+      // Toggle form pasangan / anak
+      const pairSection = document.getElementById("pairSection");
+      pairSection.classList.toggle("hidden", !cat.is_pair);
+
+      // Toggle jersey bawaan (misal 500KM Solo & Pairing)
+      const jerseySection = document.getElementById("jerseySection");
+      jerseySection.classList.toggle("hidden", !cat.includes_jersey);
+
+      // Toggle wajib bukti transfer
+      const proofField = document.getElementById("proofField");
+      const proofInput = document.getElementById("transferProof");
+      proofField.classList.toggle("hidden", Boolean(cat.is_free));
+      proofInput.required = !cat.is_free;
+
+      // Update ringkasan harga
+      const { price, isEb } = getActivePrice(cat);
+      document.getElementById("summaryBox").innerHTML = `
+        <strong>Kategori:</strong> ${cat.name}<br/>
+        <strong>Total Biaya:</strong> ${cat.is_free ? "GRATIS (Rp0)" : formatRupiah(price) + (isEb ? " (Tarif Early Bird)" : "")}
+      `;
+    }
+
+    document.getElementById("regForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedCategory) return showAlert("Silakan pilih kategori event terlebih dahulu.");
+
+      const btn = document.getElementById("btnSubmit");
+      btn.disabled = true;
+      btn.textContent = "Mengirim...";
+
+      try {
+        const formData = new FormData(e.target);
+        const fileInput = document.getElementById("transferProof");
+        if (!selectedCategory.is_free && fileInput.files[0]) {
+          formData.append("transfer_proof", fileInput.files[0]);
+        }
+
+        const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.REGISTER), {
+          method: "POST",
+          body: formData
+        });
+        const result = await res.json();
+
+        if (!res.ok || result.status === "error") {
+          throw new Error(result.message || "Gagal mengirim pendaftaran.");
+        }
+
+        showAlert(
+          `Pendaftaran berhasil! ID: ${result.reg_id || "-"}${result.ebib ? " | No. E-Bib: " + result.ebib : ""}`,
+          "success"
+        );
+        e.target.reset();
+        selectedCategory = null;
+        document.querySelectorAll(".cat-item").forEach((el) => el.classList.remove("selected"));
+      } catch (err) {
+        showAlert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kirim Pendaftaran";
+      }
+    });
+
+    loadCategories();
+  </script>
+</body>
+</html>
