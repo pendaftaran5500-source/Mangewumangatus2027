@@ -551,21 +551,59 @@
     }
 
     // ---------- API PROVINSI & KABUPATEN INDONESIA ----------
+        // ---------- API PROVINSI & KABUPATEN INDONESIA (DENGAN FALLBACK) ----------
+    const WILAYAH_ENDPOINTS = [
+      "https://www.emsifa.com/api-wilayah-indonesia/api",
+      "https://emsifa.github.io/api-wilayah-indonesia/api"
+    ];
+
+    const FALLBACK_PROVINCES = [
+      { id: "11", name: "ACEH" }, { id: "12", name: "SUMATERA UTARA" }, { id: "13", name: "SUMATERA BARAT" },
+      { id: "14", name: "RIAU" }, { id: "15", name: "JAMBI" }, { id: "16", name: "SUMATERA SELATAN" },
+      { id: "17", name: "BENGKULU" }, { id: "18", name: "LAMPUNG" }, { id: "19", name: "KEPULAUAN BANGKA BELITUNG" },
+      { id: "21", name: "KEPULAUAN RIAU" }, { id: "31", name: "DKI JAKARTA" }, { id: "32", name: "JAWA BARAT" },
+      { id: "33", name: "JAWA TENGAH" }, { id: "34", name: "DI YOGYAKARTA" }, { id: "35", name: "JAWA TIMUR" },
+      { id: "36", name: "BANTEN" }, { id: "51", name: "BALI" }, { id: "52", name: "NUSA TENGGARA BARAT" },
+      { id: "53", name: "NUSA TENGGARA TIMUR" }, { id: "61", name: "KALIMANTAN BARAT" }, { id: "62", name: "KALIMANTAN TENGAH" },
+      { id: "63", name: "KALIMANTAN SELATAN" }, { id: "64", name: "KALIMANTAN TIMUR" }, { id: "65", name: "KALIMANTAN UTARA" },
+      { id: "71", name: "SULAWESI UTARA" }, { id: "72", name: "SULAWESI TENGAH" }, { id: "73", name: "SULAWESI SELATAN" },
+      { id: "74", name: "SULAWESI TENGGARA" }, { id: "75", name: "GORONTALO" }, { id: "76", name: "SULAWESI BARAT" },
+      { id: "81", name: "MALUKU" }, { id: "82", name: "MALUKU UTARA" }, { id: "91", name: "PAPUA" },
+      { id: "92", name: "PAPUA BARAT" }, { id: "93", name: "PAPUA SELATAN" }, { id: "94", name: "PAPUA TENGAH" },
+      { id: "95", name: "PAPUA PEGUNUNGAN" }, { id: "96", name: "PAPUA BARAT DAYA" }
+    ];
+
+    async function fetchWilayahJson(path) {
+      let lastErr = null;
+      for (const base of WILAYAH_ENDPOINTS) {
+        try {
+          const res = await fetch(`${base}${path}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return await res.json();
+        } catch (err) {
+          lastErr = err;
+        }
+      }
+      throw lastErr || new Error("Semua endpoint wilayah gagal.");
+    }
+
     async function loadProvinces() {
       const provP = document.getElementById("provPrimary");
       const provQ = document.getElementById("provPair");
+      let list = FALLBACK_PROVINCES;
+
       try {
-        const res = await fetch(`${WILAYAH_API}/provinces.json`);
-        const list = await res.json();
-        const opts = ['<option value="">Pilih Provinsi...</option>']
-          .concat(list.map((p) => `<option value="${p.name}" data-id="${p.id}">${p.name}</option>`))
-          .join("");
-        provP.innerHTML = opts;
-        provQ.innerHTML = opts;
-      } catch (e) {
-        provP.innerHTML = '<option value="">Gagal memuat provinsi</option>';
-        provQ.innerHTML = '<option value="">Gagal memuat provinsi</option>';
+        const fetched = await fetchWilayahJson("/provinces.json");
+        if (Array.isArray(fetched) && fetched.length > 0) list = fetched;
+      } catch (err) {
+        console.warn("API provinsi gagal, memakai daftar cadangan lokal:", err);
       }
+
+      const opts = ['<option value="">Pilih Provinsi...</option>']
+        .concat(list.map((p) => `<option value="${p.name}" data-id="${p.id}">${p.name}</option>`))
+        .join("");
+      provP.innerHTML = opts;
+      provQ.innerHTML = opts;
     }
 
     async function loadCities(provSelect, citySelect) {
@@ -579,14 +617,17 @@
       citySelect.innerHTML = '<option value="">Memuat kabupaten/kota...</option>';
       citySelect.disabled = true;
       try {
-        const res = await fetch(`${WILAYAH_API}/regencies/${encodeURIComponent(provId)}.json`);
-        const list = await res.json();
+        const list = await fetchWilayahJson(`/regencies/${encodeURIComponent(provId)}.json`);
+        if (!Array.isArray(list) || list.length === 0) throw new Error("Data kota kosong");
         citySelect.innerHTML = ['<option value="">Pilih Kabupaten/Kota...</option>']
           .concat(list.map((c) => `<option value="${c.name}">${c.name}</option>`))
           .join("");
         citySelect.disabled = false;
-      } catch (e) {
-        citySelect.innerHTML = '<option value="">Gagal memuat kota</option>';
+      } catch (err) {
+        console.warn("API kota gagal:", err);
+        // Tetap aktifkan agar user bisa pilih/tidak macet
+        citySelect.innerHTML = '<option value="">Gagal memuat kota (coba pilih ulang provinsi)</option>';
+        citySelect.disabled = false;
       }
     }
 
