@@ -7,7 +7,6 @@
   <style>
     :root {
       --primary: #14532d;
-      --primary-dark: #0f3f22;
       --primary-light: #dcfce7;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -21,7 +20,7 @@
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; line-height: 1.45; }
-    .container { max-width: 820px; margin: 0 auto 48px; }
+    .container { max-width: 840px; margin: 0 auto 48px; }
 
     .header {
       background: linear-gradient(135deg, var(--primary), #166534);
@@ -40,19 +39,28 @@
     }
     .card h2 { margin: 0 0 12px; font-size: 16px; color: var(--primary); }
 
-    .field { margin-bottom: 12px; }
+    .section-divider {
+      border-top: 1px dashed var(--border);
+      margin: 16px 0 12px;
+      padding-top: 12px;
+    }
+    .section-title {
+      font-size: 13.5px; font-weight: 700; color: var(--primary);
+      margin: 0 0 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .field { margin-bottom: 11px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
     .field input, .field select, .field textarea {
-      width: 100%; padding: 9px 11px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 13.5px; background: #fff; color: var(--text);
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 13px; background: #fff; color: var(--text);
     }
     .field input:focus, .field select:focus, .field textarea:focus {
       outline: none; border-color: var(--primary);
     }
     .hint { font-size: 11px; color: var(--muted); margin-top: 3px; }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 580px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 580px) { .row-2 { grid-template-columns: 1fr; } }
 
     .checks { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 14px; }
     .checks label {
@@ -62,7 +70,7 @@
     .checks input { width: auto; transform: scale(1.15); }
 
     .btn {
-      border: none; border-radius: 9px; padding: 9px 14px; font-size: 13px;
+      border: none; border-radius: 9px; padding: 8px 13px; font-size: 12.5px;
       font-weight: 700; cursor: pointer; transition: opacity 0.15s ease;
     }
     .btn:hover { opacity: 0.9; }
@@ -84,10 +92,10 @@
       background: #fff; display: flex; justify-content: space-between;
       align-items: flex-start; gap: 12px; flex-wrap: wrap;
     }
-    .cat-card.inactive { background: #f8fafc; opacity: 0.8; border-style: dashed; }
+    .cat-card.inactive { background: #f8fafc; opacity: 0.82; border-style: dashed; }
     .cat-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
     .cat-code { font-size: 11.5px; color: var(--muted); font-family: monospace; }
-    .cat-meta { font-size: 12px; color: #334155; margin-top: 6px; line-height: 1.5; }
+    .cat-meta { font-size: 12px; color: #334155; margin-top: 6px; line-height: 1.55; }
     .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
     .badge {
       font-size: 10.5px; font-weight: 700; padding: 2px 8px;
@@ -96,7 +104,24 @@
     .badge-active { background: var(--primary-light); color: var(--primary); }
     .badge-hidden { background: var(--danger-bg); color: var(--danger); }
     .badge-eb { background: #fef08a; color: #854d0e; }
+    .badge-extra { background: #dbeafe; color: #1e40af; }
     .cat-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .extra-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .extra-item-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #334155;
+    }
+    .img-preview {
+      max-height: 90px; margin-top: 6px; border-radius: 6px;
+      border: 1px solid var(--border); display: block;
+    }
 
     .alert {
       padding: 11px 14px; border-radius: 10px; font-size: 13px;
@@ -112,7 +137,7 @@
       padding: 14px; z-index: 999;
     }
     .modal-card {
-      background: #fff; border-radius: 16px; max-width: 620px; width: 100%;
+      background: #fff; border-radius: 16px; max-width: 680px; width: 100%;
       max-height: 92vh; overflow-y: auto; padding: 20px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
     }
@@ -128,7 +153,7 @@
     <div class="header">
       <div>
         <h1>Admin Kategori Event</h1>
-        <p>Mangewumangatus 2027 — Atur Tampil/Sembunyi, Harga, Early Bird, Jadwal &amp; Fasilitas</p>
+        <p>Mangewumangatus 2027 — Kategori, Harga, Early Bird, Jersey &amp; Field Dinamis</p>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-white hidden" id="btnLogout">Keluar</button>
@@ -198,10 +223,10 @@
         </div>
 
         <div class="checks">
-          <label><input type="checkbox" id="fActive" /> Tampilkan di Form Publik (is_active)</label>
-          <label><input type="checkbox" id="fFree" /> Gratis (is_free)</label>
-          <label><input type="checkbox" id="fPair" /> Pasangan / Anak (is_pair)</label>
-          <label><input type="checkbox" id="fJersey" /> Sudah Termasuk Jersey (includes_jersey)</label>
+          <label><input type="checkbox" id="fActive" /> Tampilkan di Form Publik</label>
+          <label><input type="checkbox" id="fFree" /> Gratis</label>
+          <label><input type="checkbox" id="fPair" /> Pasangan / Anak</label>
+          <label><input type="checkbox" id="fJersey" /> Termasuk Jersey</label>
         </div>
 
         <div class="row-2">
@@ -242,7 +267,37 @@
           <textarea id="fFacilities" rows="2" placeholder="Contoh: E-Bib, Jersey Event, Medali Finisher, GPX, Refreshment"></textarea>
         </div>
 
-        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+        <!-- GAMBAR JERSEY & SIZE CHART -->
+        <div class="section-divider">
+          <div class="section-title">Desain Jersey &amp; Size Chart (Per Kategori)</div>
+          <div class="row-2">
+            <div class="field">
+              <label>URL Gambar Desain Jersey</label>
+              <input type="url" id="fJerseyImg" placeholder="https://.../jersey.jpg" />
+              <img id="prevJerseyImg" class="img-preview hidden" alt="Preview Jersey" />
+            </div>
+            <div class="field">
+              <label>URL Gambar Size Chart</label>
+              <input type="url" id="fSizeChartImg" placeholder="https://.../sizechart.jpg" />
+              <img id="prevSizeChartImg" class="img-preview hidden" alt="Preview Size Chart" />
+            </div>
+          </div>
+          <div class="hint">Bisa pakai link gambar dari GitHub, Supabase Storage, Cloudinary, atau URL publik lainnya.</div>
+        </div>
+
+        <!-- FIELD DINAMIS PER KATEGORI -->
+        <div class="section-divider">
+          <div class="section-title">
+            <span>Field Tambahan Khusus Kategori Ini (<span id="extraCount">0</span>/10)</span>
+            <button type="button" class="btn btn-ok" id="btnAddExtra">+ Tambah Field</button>
+          </div>
+          <div class="hint" style="margin-bottom:8px;">
+            Terkunci khusus untuk kategori ini saja (maksimal 10 field). Contoh untuk 500KM: Link Strava 200KM, Target Pace, Jenis Sepeda.
+          </div>
+          <div id="extraFieldsList"></div>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
           <button type="button" class="btn btn-light" id="btnCancelModal">Batal</button>
           <button type="submit" class="btn btn-primary" id="btnSaveCat">Simpan Perubahan</button>
         </div>
@@ -253,8 +308,11 @@
   <script>
     const STORAGE_KEY = "mm_admin_key";
     const STORAGE_API = "mm_admin_api";
+    const MAX_EXTRA_FIELDS = 10;
+
     let categories = [];
     let editingCode = null;
+    let draftExtraFields = [];
 
     function getApiBase() {
       return (sessionStorage.getItem(STORAGE_API) || "https://api-mangewumangatus.pendaftaran-5500.workers.dev").replace(/\/+$/, "");
@@ -293,6 +351,23 @@
       if (!localVal) return null;
       const d = new Date(localVal);
       return isNaN(d.getTime()) ? null : d.toISOString();
+    }
+    function slugifyFieldName(str) {
+      return String(str || "")
+        .toLowerCase()
+        .trim()
+        .replace(/[^a-z0-9]+/g, "_")
+        .replace(/^_+|_+$/g, "");
+    }
+    function updateImgPreview(inputId, imgId) {
+      const url = document.getElementById(inputId).value.trim();
+      const img = document.getElementById(imgId);
+      if (url && /^https?:\/\//i.test(url)) {
+        img.src = url;
+        img.classList.remove("hidden");
+      } else {
+        img.classList.add("hidden");
+      }
     }
 
     async function adminFetch(path, options = {}) {
@@ -344,6 +419,7 @@
         const ebLabel = cat.price_early_bird !== null && cat.price_early_bird !== undefined
           ? `${formatRupiah(cat.price_early_bird)} (${formatDate(cat.early_bird_start)} – ${formatDate(cat.early_bird_end)})`
           : "-";
+        const extraLen = Array.isArray(cat.extra_fields) ? cat.extra_fields.length : 0;
 
         card.innerHTML = `
           <div style="flex:1;min-width:240px;">
@@ -357,6 +433,9 @@
               ${cat.is_pair ? '<span class="badge">PAIR / ANAK</span>' : ""}
               ${cat.includes_jersey ? '<span class="badge">TERMASUK JERSEY</span>' : ""}
               ${cat.price_early_bird !== null && !cat.is_free ? '<span class="badge badge-eb">EARLY BIRD</span>' : ""}
+              ${extraLen > 0 ? `<span class="badge badge-extra">${extraLen} FIELD TAMBAHAN</span>` : ""}
+              ${cat.jersey_image_url ? '<span class="badge">FOTO JERSEY</span>' : ""}
+              ${cat.size_chart_url ? '<span class="badge">SIZE CHART</span>' : ""}
             </div>
             <div class="cat-meta">
               <div><strong>Harga Normal:</strong> ${priceLabel}</div>
@@ -396,6 +475,84 @@
       }
     }
 
+    function renderExtraFieldsEditor() {
+      const container = document.getElementById("extraFieldsList");
+      document.getElementById("extraCount").textContent = draftExtraFields.length;
+      document.getElementById("btnAddExtra").disabled = draftExtraFields.length >= MAX_EXTRA_FIELDS;
+
+      if (draftExtraFields.length === 0) {
+        container.innerHTML = "<div class='hint'>Belum ada field tambahan untuk kategori ini.</div>";
+        return;
+      }
+
+      container.innerHTML = "";
+      draftExtraFields.forEach((item, idx) => {
+        const box = document.createElement("div");
+        box.className = "extra-item";
+        box.innerHTML = `
+          <div class="extra-item-head">
+            <span>Field #${idx + 1}</span>
+            <button type="button" class="btn btn-danger" data-remove="${idx}" style="padding:4px 9px;font-size:11px;">Hapus</button>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Label Pertanyaan *</label>
+              <input type="text" data-key="label" data-idx="${idx}" value="${item.label || ""}" placeholder="Contoh: Link Strava 200KM" required />
+            </div>
+            <div class="field">
+              <label>Tipe Input</label>
+              <select data-key="type" data-idx="${idx}">
+                <option value="text" ${item.type === "text" ? "selected" : ""}>Teks Singkat (text)</option>
+                <option value="textarea" ${item.type === "textarea" ? "selected" : ""}>Paragraf (textarea)</option>
+                <option value="number" ${item.type === "number" ? "selected" : ""}>Angka (number)</option>
+                <option value="select" ${item.type === "select" ? "selected" : ""}>Pilihan Dropdown (select)</option>
+              </select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Key Unik (name)</label>
+              <input type="text" data-key="name" data-idx="${idx}" value="${item.name || ""}" placeholder="otomatis dari label" />
+            </div>
+            <div class="field">
+              <label>Placeholder / Petunjuk</label>
+              <input type="text" data-key="placeholder" data-idx="${idx}" value="${item.placeholder || ""}" placeholder="Contoh: https://strava.app.link/..." />
+            </div>
+          </div>
+          <div class="field ${item.type === "select" ? "" : "hidden"}" data-options-wrap="${idx}">
+            <label>Daftar Opsi Dropdown (pisahkan dengan koma)</label>
+            <input type="text" data-key="optionsText" data-idx="${idx}" value="${Array.isArray(item.options) ? item.options.join(", ") : ""}" placeholder="Road Bike, Gravel, MTB, Folding Bike" />
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" data-key="required" data-idx="${idx}" ${item.required ? "checked" : ""} /> Wajib diisi (required)
+          </label>
+        `;
+
+        box.querySelector(`[data-remove="${idx}"]`).addEventListener("click", () => {
+          draftExtraFields.splice(idx, 1);
+          renderExtraFieldsEditor();
+        });
+
+        box.querySelectorAll("input, select").forEach((el) => {
+          el.addEventListener("input", () => {
+            const k = el.dataset.key;
+            if (k === "required") {
+              draftExtraFields[idx].required = el.checked;
+            } else if (k === "optionsText") {
+              draftExtraFields[idx].options = el.value.split(",").map((s) => s.trim()).filter(Boolean);
+            } else if (k === "type") {
+              draftExtraFields[idx].type = el.value;
+              box.querySelector(`[data-options-wrap="${idx}"]`).classList.toggle("hidden", el.value !== "select");
+            } else {
+              draftExtraFields[idx][k] = el.value;
+            }
+          });
+        });
+
+        container.appendChild(box);
+      });
+    }
+
     function openModal(cat = null) {
       editingCode = cat ? cat.code : null;
       document.getElementById("modalTitle").textContent = cat ? `Edit Kategori: ${cat.name}` : "Tambah Kategori Baru";
@@ -416,6 +573,15 @@
       document.getElementById("fRegOpen").value = toLocalInput(cat?.reg_open_at);
       document.getElementById("fRegClose").value = toLocalInput(cat?.reg_close_at);
       document.getElementById("fFacilities").value = cat?.facilities || "";
+      document.getElementById("fJerseyImg").value = cat?.jersey_image_url || "";
+      document.getElementById("fSizeChartImg").value = cat?.size_chart_url || "";
+      updateImgPreview("fJerseyImg", "prevJerseyImg");
+      updateImgPreview("fSizeChartImg", "prevSizeChartImg");
+
+      draftExtraFields = Array.isArray(cat?.extra_fields)
+        ? cat.extra_fields.map((f) => ({ ...f }))
+        : [];
+      renderExtraFieldsEditor();
 
       document.getElementById("catModal").classList.remove("hidden");
     }
@@ -429,6 +595,18 @@
       hideAlert();
       const btn = document.getElementById("btnSaveCat");
       btn.disabled = true;
+
+      const cleanedExtra = draftExtraFields
+        .filter((f) => String(f.label || "").trim() !== "")
+        .slice(0, MAX_EXTRA_FIELDS)
+        .map((f, idx) => ({
+          name: slugifyFieldName(f.name || f.label) || `field_${idx + 1}`,
+          label: String(f.label).trim(),
+          type: ["text", "textarea", "number", "select"].includes(f.type) ? f.type : "text",
+          placeholder: String(f.placeholder || "").trim(),
+          required: Boolean(f.required),
+          ...(f.type === "select" ? { options: Array.isArray(f.options) ? f.options : [] } : {})
+        }));
 
       const ebRaw = document.getElementById("fPriceEb").value.trim();
       const payload = {
@@ -444,7 +622,10 @@
         early_bird_end: toIsoOrNull(document.getElementById("fEbEnd").value),
         reg_open_at: toIsoOrNull(document.getElementById("fRegOpen").value),
         reg_close_at: toIsoOrNull(document.getElementById("fRegClose").value),
-        facilities: document.getElementById("fFacilities").value.trim() || null
+        facilities: document.getElementById("fFacilities").value.trim() || null,
+        jersey_image_url: document.getElementById("fJerseyImg").value.trim() || null,
+        size_chart_url: document.getElementById("fSizeChartImg").value.trim() || null,
+        extra_fields: cleanedExtra
       };
 
       try {
@@ -499,8 +680,14 @@
     document.getElementById("btnCloseModal").addEventListener("click", closeModal);
     document.getElementById("btnCancelModal").addEventListener("click", closeModal);
     document.getElementById("catForm").addEventListener("submit", saveCategory);
+    document.getElementById("fJerseyImg").addEventListener("input", () => updateImgPreview("fJerseyImg", "prevJerseyImg"));
+    document.getElementById("fSizeChartImg").addEventListener("input", () => updateImgPreview("fSizeChartImg", "prevSizeChartImg"));
+    document.getElementById("btnAddExtra").addEventListener("click", () => {
+      if (draftExtraFields.length >= MAX_EXTRA_FIELDS) return;
+      draftExtraFields.push({ name: "", label: "", type: "text", placeholder: "", required: false, options: [] });
+      renderExtraFieldsEditor();
+    });
 
-    // Auto login jika sesi masih aktif
     if (getAdminKey()) {
       document.getElementById("apiBaseInput").value = getApiBase();
       showAdminPanel();
