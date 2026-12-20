@@ -433,6 +433,18 @@
         </div>
       </div>
 
+     <!-- Desain Jersey & Size Chart Dinamis dari Admin -->
+    <div id="dynamicJerseyMedia" class="card hidden">
+    <h2>Desain Jersey &amp; Size Chart</h2>
+    <div id="dynamicJerseyGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
+    </div>
+
+    <!-- Field Tambahan Dinamis Khusus Kategori -->
+    <div id="dynamicExtraSection" class="card hidden">
+    <h2 id="dynamicExtraTitle">Data Tambahan Kategori</h2>
+    <div id="dynamicExtraFields"></div>
+    </div>
+
       <!-- Opsional Jersey -->
       <div id="optJerseySection" class="card hidden">
         <h2 data-i18n="sec_opt_jersey">Pembelian Jersey Opsional</h2>
@@ -1116,6 +1128,60 @@
         listEl.innerHTML = `<div style='font-size:13px;color:var(--danger);'>Gagal memuat kategori: ${err.message}</div>`;
       }
     }
+      function renderDynamicCategoryExtras(cat) {
+  // 1. Desain Jersey & Size Chart
+  const mediaCard = document.getElementById("dynamicJerseyMedia");
+  const mediaGrid = document.getElementById("dynamicJerseyGrid");
+  const imgs = [];
+  if (cat.jersey_image_url) imgs.push({ src: cat.jersey_image_url, cap: "Desain Jersey" });
+  if (cat.size_chart_url) imgs.push({ src: cat.size_chart_url, cap: "Size Chart" });
+
+  if (imgs.length > 0) {
+    mediaGrid.innerHTML = imgs.map((im) => `
+      <figure style="margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-align:center;background:#f8fafc;">
+        <a href="${im.src}" target="_blank" rel="noopener">
+          <img src="${im.src}" alt="${im.cap}" style="width:100%;height:auto;display:block;" />
+        </a>
+        <figcaption style="font-size:11.5px;color:var(--muted);padding:6px;font-weight:600;">${im.cap} (klik untuk perbesar)</figcaption>
+      </figure>
+    `).join("");
+    mediaCard.classList.remove("hidden");
+  } else {
+    mediaGrid.innerHTML = "";
+    mediaCard.classList.add("hidden");
+  }
+
+  // 2. Field Tambahan Dinamis (Terkunci per Kategori)
+  const extraCard = document.getElementById("dynamicExtraSection");
+  const extraWrap = document.getElementById("dynamicExtraFields");
+  const extraList = Array.isArray(cat.extra_fields) ? cat.extra_fields : [];
+
+  if (extraList.length > 0) {
+    document.getElementById("dynamicExtraTitle").textContent = `Data Tambahan — ${cat.name}`;
+    extraWrap.innerHTML = extraList.map((f) => {
+      const reqMark = f.required ? " *" : "";
+      const reqAttr = f.required ? "required" : "";
+      const inputName = `extra_${f.name}`;
+      let control = "";
+
+      if (f.type === "textarea") {
+        control = `<textarea name="${inputName}" data-extra-key="${f.name}" rows="2" placeholder="${f.placeholder || ""}" ${reqAttr}></textarea>`;
+      } else if (f.type === "select") {
+        const opts = (f.options || []).map((o) => `<option value="${o}">${o}</option>`).join("");
+        control = `<select name="${inputName}" data-extra-key="${f.name}" ${reqAttr}><option value="">Pilih...</option>${opts}</select>`;
+      } else {
+        const t = f.type === "number" ? "number" : "text";
+        control = `<input type="${t}" name="${inputName}" data-extra-key="${f.name}" placeholder="${f.placeholder || ""}" ${reqAttr} />`;
+      }
+      return `<div class="field"><label>${f.label}${reqMark}</label>${control}</div>`;
+    }).join("");
+    extraCard.classList.remove("hidden");
+  } else {
+    extraWrap.innerHTML = "";
+    extraCard.classList.add("hidden");
+  }
+}
+    }
 
     function renderCategories() {
       const listEl = document.getElementById("catList");
@@ -1138,6 +1204,7 @@
     }
 
     function selectCategory(cat, activeLabel) {
+      renderDynamicCategoryExtras(cat);
       selectedCategory = cat;
       document.querySelectorAll(".cat-item").forEach((el) => el.classList.remove("selected"));
       activeLabel.classList.add("selected");
@@ -1333,6 +1400,11 @@
 
         const consentQFile = document.getElementById("consentPairFile").files[0];
         if (consentQFile) formData.append("pair_parent_consent_file", consentQFile);
+
+        const extra_data = {};
+        document.querySelectorAll("[data-extra-key]").forEach((el) => {
+        extra_data[el.dataset.extraKey] = el.value.trim();
+        });
 
         const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.REGISTER), {
           method: "POST",
