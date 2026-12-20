@@ -6,17 +6,23 @@
  */
 
 window.EVENT_CONFIG = {
-  // Nama event & branding default (nanti tetap bisa di-override dari database/admin)
-  EVENT_NAME: "Mangewumangatus 2027 - Surabaya",
+  EVENT_NAME: "Mangewumangatus 2027",
   EVENT_YEAR: 2027,
-  TIMEZONE: "Asia/Jakarta",
-
-  // URL 1 Backend Terpusat (Cloudflare Workers)
-  // Saat development lokal biasanya: "http://127.0.0.1:8787"
-  // Saat production: "https://api.eventmm.id"
   API_BASE_URL: "https://api-mangewumangatus.pendaftaran-5500.workers.dev",
-    ? "http://127.0.0.1:8787"
-    : "https://api.eventmm.id",
+  ENDPOINTS: {
+    CONFIG: "/api/config",
+    REGISTER: "/api/register"
+  },
+  UPLOAD: {
+    MAX_IMAGE_MB: 5,
+    ALLOWED_PROOF_TYPES: ["image/jpeg", "image/png", "application/pdf"]
+  }
+};
+
+function apiUrl(path) {
+  const base = (window.EVENT_CONFIG?.API_BASE_URL || "").replace(/\/+$/, "");
+  return `${base}${path}`;
+}
 
   // Endpoint API terpusat
   ENDPOINTS: {
