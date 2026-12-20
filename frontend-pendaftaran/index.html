@@ -276,8 +276,16 @@
             <label data-i18n="lbl_consent_primary">Surat Keterangan / Izin Orang Tua (Usia ≤ 19 Tahun) *</label>
             <input type="file" id="consentPrimaryFile" accept=".jpg,.jpeg,.png,.pdf" />
             <div class="hint" style="color:#713f12;" data-i18n="hint_consent">Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.</div>
+            <button
+          type="button"
+          onclick="downloadConsentTemplate('primary')"
+          style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;"
+          data-i18n="btn_dl_consent"
+          >
+          Unduh Template Surat Izin Orang Tua
+          </button>
           </div>
-        </div>
+          </div>
 
         <div class="field">
           <label data-i18n="lbl_email">Email Aktif *</label>
@@ -356,8 +364,16 @@
             <label data-i18n="lbl_consent_pair">Surat Keterangan / Izin Orang Tua Pasangan (Usia ≤ 19 Tahun) *</label>
             <input type="file" id="consentPairFile" accept=".jpg,.jpeg,.png,.pdf" />
             <div class="hint" style="color:#713f12;" data-i18n="hint_file_fmt">Format JPG/PNG/PDF, maks 5MB.</div>
-          </div>
-        </div>
+            <button
+            type="button"
+            onclick="downloadConsentTemplate('pair')"
+            style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;"
+            data-i18n="btn_dl_consent"
+            >
+            Unduh Template Surat Izin Orang Tua
+            </button>
+            </div>
+            </div>
 
         <div id="pairAddressFields">
           <div class="row-2">
