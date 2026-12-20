@@ -575,6 +575,86 @@
     let selectedCategory = null;
     let isSubmitting = false;
 
+    function downloadConsentTemplate(target = "primary") {
+  const isEn = localStorage.getItem("mm_lang") === "en";
+  const eventName = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
+  const participantName = target === "pair"
+    ? (document.getElementById("pairName")?.value.trim() || "....................................")
+    : (document.getElementById("fullName")?.value.trim() || "....................................");
+  const participantDob = target === "pair"
+    ? (document.getElementById("dobPair")?.value || "....................")
+    : (document.getElementById("dobPrimary")?.value || "....................");
+  const categoryName = selectedCategory?.name || "....................................";
+
+  const html = isEn
+    ? `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Parental Consent Letter - ${eventName}</title>
+       <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
+       h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
+       table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
+       .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
+       <body>
+       <div class="no-print"><button onclick="window.print()">Print / Save as PDF</button></div>
+       <h2>PARENTAL / GUARDIAN CONSENT LETTER</h2>
+       <div class="sub">${eventName}</div>
+       <p>I, the undersigned below:</p>
+       <table>
+         <tr><td>Parent / Guardian Name</td><td>: ............................................................</td></tr>
+         <tr><td>ID / Passport Number</td><td>: ............................................................</td></tr>
+         <tr><td>Phone / WhatsApp</td><td>: ............................................................</td></tr>
+         <tr><td>Address</td><td>: ............................................................</td></tr>
+       </table>
+       <p>Hereby grant permission to my child / ward:</p>
+       <table>
+         <tr><td>Full Name</td><td>: ${participantName}</td></tr>
+         <tr><td>Date of Birth</td><td>: ${participantDob}</td></tr>
+         <tr><td>Event Category</td><td>: ${categoryName}</td></tr>
+       </table>
+       <p>to participate in <strong>${eventName}</strong>. I understand that this event is self-supported/unsupported and agree to abide by all safety rules, regulations, and committee decisions.</p>
+       <div class="sig">
+         <div>Participant,<br><br><br><br>( ${participantName} )</div>
+         <div>City, Date: ....................<br>Parent / Guardian,<br><br><br>( ............................ )</div>
+       </div></body></html>`
+    : `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Surat Izin Orang Tua - ${eventName}</title>
+       <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
+       h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
+       table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
+       .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
+       <body>
+       <div class="no-print"><button onclick="window.print()">Cetak / Simpan PDF</button></div>
+       <h2>SURAT KETERANGAN / IZIN ORANG TUA</h2>
+       <div class="sub">${eventName}</div>
+       <p>Saya yang bertanda tangan di bawah ini:</p>
+       <table>
+         <tr><td>Nama Orang Tua / Wali</td><td>: ............................................................</td></tr>
+         <tr><td>No. KTP / NIK</td><td>: ............................................................</td></tr>
+         <tr><td>No. WhatsApp / HP</td><td>: ............................................................</td></tr>
+         <tr><td>Alamat Lengkap</td><td>: ............................................................</td></tr>
+       </table>
+       <p>Dengan ini memberikan izin kepada anak / wali saya:</p>
+       <table>
+         <tr><td>Nama Lengkap</td><td>: ${participantName}</td></tr>
+         <tr><td>Tanggal Lahir</td><td>: ${participantDob}</td></tr>
+         <tr><td>Kategori Event</td><td>: ${categoryName}</td></tr>
+       </table>
+       <p>untuk mengikuti <strong>${eventName}</strong>. Saya memahami bahwa event ini bersifat self-supported/unsupported serta menyetujui seluruh aturan keselamatan dan keputusan panitia.</p>
+       <div class="sig">
+         <div>Peserta,<br><br><br><br>( ${participantName} )</div>
+         <div>Kota, Tgl: ....................<br>Orang Tua / Wali,<br><br><br>( ............................ )</div>
+       </div></body></html>`;
+
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = isEn
+    ? "Parental-Consent-Mangewumangatus.html"
+    : "Surat-Izin-Orang-Tua-Mangewumangatus.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
     const I18N = {
       id: {
         subtitle: "Formulir Pendaftaran Resmi",
@@ -591,6 +671,7 @@
         lbl_dob: "Tanggal Lahir *",
         hint_dob: "Usia dihitung otomatis pada hari event.",
         lbl_consent_primary: "Surat Keterangan / Izin Orang Tua (Usia ≤ 19 Tahun) *",
+        btn_dl_consent: "Unduh Template Surat Izin Orang Tua",
         hint_consent: "Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.",
         lbl_email: "Email Aktif *",
         ph_email: "nama@email.com",
@@ -670,6 +751,7 @@
         lbl_dob: "Date of Birth *",
         hint_dob: "Age is calculated automatically on event day.",
         lbl_consent_primary: "Parental Consent Letter (Age ≤ 19 Years) *",
+        btn_dl_consent: "Download Parental Consent Template",
         hint_consent: "Mandatory for participants aged 19 and under. JPG/PNG/PDF format, max 5MB.",
         lbl_email: "Active Email *",
         ph_email: "name@email.com",
