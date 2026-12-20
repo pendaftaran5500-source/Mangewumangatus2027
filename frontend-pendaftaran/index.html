@@ -1111,8 +1111,9 @@
           return;
         }
         renderCategories();
-      } catch (err) {
-        listEl.innerHTML = `<div style='font-size:13px;color:var(--danger);' data-i18n='cat_fail'>${t("cat_fail")}</div>`;
+            } catch (err) {
+        console.error("Load categories error:", err);
+        listEl.innerHTML = `<div style='font-size:13px;color:var(--danger);'>Gagal memuat kategori: ${err.message}</div>`;
       }
     }
 
