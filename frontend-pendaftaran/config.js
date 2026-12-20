@@ -14,7 +14,7 @@ window.EVENT_CONFIG = {
   // URL 1 Backend Terpusat (Cloudflare Workers)
   // Saat development lokal biasanya: "http://127.0.0.1:8787"
   // Saat production: "https://api.eventmm.id"
-  API_BASE_URL: window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+  API_BASE_URL: "https://api-mangewumangatus.pendaftaran-5500.workers.dev",
     ? "http://127.0.0.1:8787"
     : "https://api.eventmm.id",
 
