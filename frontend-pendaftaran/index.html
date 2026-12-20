@@ -253,9 +253,14 @@
           <div class="field">
             <label>Riwayat Kesehatan / Alergi *</label>
             <input type="text" name="health_history" placeholder="Isi 'Tidak ada' jika sehat" required />
+            <div class="field">
+          <label>Asuransi yang Dimiliki (Opsional)</label>
+          <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" />
+        </div>
           </div>
         </div>
       </div>
+    
 
       <!-- 3. Data Pasangan / Anak (muncul otomatis jika is_pair = true) -->
       <div id="pairSection" class="card hidden">
@@ -328,8 +333,60 @@
           <div class="err-text hidden" id="errWaEmergency"></div>
         </div>
       </div>
+      
+      <!-- Media Sosial -->
+      <div class="card">
+        <h2>Media Sosial</h2>
+        <div class="row-2">
+          <div class="field">
+            <label>Akun / Link Strava</label>
+            <input type="text" name="strava" id="stravaInput" placeholder="https://strava.com/athletes/... atau username" />
+            <div class="hint">Digunakan untuk verifikasi aktivitas/rute.</div>
+          </div>
+          <div class="field">
+            <label>Akun Instagram</label>
+            <input type="text" name="instagram" id="igInput" placeholder="@username" />
+          </div>
+        </div>
+      </div>
 
       <!-- 5. Jersey (menyesuaikan kategori includes_jersey) -->
+      <!-- Opsional Jersey (muncul untuk kategori yang belum termasuk jersey) -->
+      <div id="optJerseySection" class="card hidden">
+        <h2>Pembelian Jersey Opsional</h2>
+        <div class="field">
+          <label style="display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;">
+            <input type="checkbox" name="opt_jersey_flag" id="optJerseyCheck" style="width:auto;transform:scale(1.15);" />
+            <span>Ya, saya ingin menambahkan pembelian Jersey Event</span>
+          </label>
+          <div class="hint" id="optJerseyPriceHint">Harga standar: Rp250.000 (2XL +Rp5.000, 3XL +Rp10.000, 4XL +Rp15.000, 5XL +Rp20.000).</div>
+        </div>
+        <div id="optJerseyOptions" class="row-2 hidden">
+          <div class="field">
+            <label>Model / Gender *</label>
+            <select name="opt_jersey_gender" id="optJerseyGender">
+              <option value="">Pilih model...</option>
+              <option value="Men">Men</option>
+              <option value="Women">Women</option>
+              <option value="Unisex">Unisex</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ukuran *</label>
+            <select name="opt_jersey_size" id="optJerseySize">
+              <option value="">Pilih ukuran...</option>
+              <option value="XXS">XXS</option><option value="XS">XS</option>
+              <option value="S">S</option><option value="M">M</option>
+              <option value="L">L</option><option value="XL">XL</option>
+              <option value="2XL">2XL (+Rp5.000)</option>
+              <option value="3XL">3XL (+Rp10.000)</option>
+              <option value="4XL">4XL (+Rp15.000)</option>
+              <option value="5XL">5XL (+Rp20.000)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <div id="jerseySection" class="card hidden">
         <h2>5. Pilihan Jersey Peserta</h2>
         <div class="row-2">
@@ -405,8 +462,7 @@
     const ADULT_AGE_LIMIT = 19; // <= 19 tahun wajib Surat Izin Orang Tua
     const MAX_FILE_BYTES = (window.EVENT_CONFIG?.UPLOAD?.MAX_IMAGE_MB || 5) * 1024 * 1024;
     const ALLOWED_MIMES = window.EVENT_CONFIG?.UPLOAD?.ALLOWED_PROOF_TYPES || ["image/jpeg", "image/png", "application/pdf"];
-    const WILAYAH_API = "https://emsifa.github.io/api-wilayah-indonesia/api";
-
+  
     let categoriesData = [];
     let selectedCategory = null;
     let isSubmitting = false;
@@ -630,6 +686,31 @@
         citySelect.disabled = false;
       }
     }
+    
+    const OPT_JERSEY_BASE_PRICE = 250000;
+    const OPT_SIZE_EXTRA = { "2XL": 5000, "3XL": 10000, "4XL": 15000, "5XL": 20000 };
+
+    function getOptionalJerseyCost() {
+      if (!selectedCategory || selectedCategory.includes_jersey) return 0;
+      if (!document.getElementById("optJerseyCheck").checked) return 0;
+      const sz = document.getElementById("optJerseySize").value;
+      return OPT_JERSEY_BASE_PRICE + (OPT_SIZE_EXTRA[sz] || 0);
+    }
+
+    function refreshSummaryBox() {
+      if (!selectedCategory) return;
+      const { price, isEb } = getActivePrice(selectedCategory);
+      const optCost = getOptionalJerseyCost();
+      const total = price + optCost;
+
+      let html = `<strong>Kategori:</strong> ${selectedCategory.name}<br/>`;
+      html += `<strong>Biaya Pendaftaran:</strong> ${selectedCategory.is_free ? "GRATIS (Rp0)" : formatRupiah(price) + (isEb ? " (Tarif Early Bird)" : "")}<br/>`;
+      if (optCost > 0) {
+        html += `<strong>Jersey Opsional:</strong> ${formatRupiah(optCost)}<br/>`;
+      }
+      html += `<strong>Total Biaya:</strong> ${total === 0 ? "GRATIS (Rp0)" : formatRupiah(total)}`;
+      document.getElementById("summaryBox").innerHTML = html;
+    }
 
     // ---------- KATEGORI DARI BACKEND ----------
     function getActivePrice(cat) {
@@ -695,11 +776,22 @@
       proofField.classList.toggle("hidden", Boolean(cat.is_free));
 
       const { price, isEb } = getActivePrice(cat);
-      document.getElementById("summaryBox").innerHTML = `
-        <strong>Kategori:</strong> ${cat.name}<br/>
-        <strong>Total Biaya:</strong> ${cat.is_free ? "GRATIS (Rp0)" : formatRupiah(price) + (isEb ? " (Tarif Early Bird)" : "")}
-      `;
-      refreshAgeAndConsentUI();
+      document.getElementById("jerseySection").classList.toggle("hidden", !cat.includes_jersey);
+
+      // Toggle Jersey Opsional (muncul jika kategori tidak termasuk jersey bawaan)
+      const optSection = document.getElementById("optJerseySection");
+      optSection.classList.toggle("hidden", Boolean(cat.includes_jersey));
+      if (cat.includes_jersey) {
+        document.getElementById("optJerseyCheck").checked = false;
+        document.getElementById("optJerseyOptions").classList.add("hidden");
+      }
+
+      // Bukti transfer wajib jika berbayar ATAU beli jersey opsional
+      const proofField = document.getElementById("proofField");
+      const needProof = (!cat.is_free) || (getOptionalJerseyCost() > 0);
+      proofField.classList.toggle("hidden", !needProof);
+
+      refreshSummaryBox();
     }
 
     // ---------- REVIEW MODAL & SLIDE TO CONFIRM ----------
@@ -767,9 +859,18 @@
         showAlert("Mohon periksa kembali kolom bertanda merah.");
         return false;
       }
+      
+      // Validasi Jersey Opsional jika dicentang
+      if (!selectedCategory.includes_jersey && document.getElementById("optJerseyCheck").checked) {
+        if (!document.getElementById("optJerseyGender").value || !document.getElementById("optJerseySize").value) {
+          showAlert("Model dan ukuran Jersey Opsional wajib dipilih.");
+          return false;
+        }
+      }
 
       // Cek Bukti Transfer (jika berbayar)
-      if (!selectedCategory.is_free) {
+      const needProof = (!selectedCategory.is_free) || (getOptionalJerseyCost() > 0);
+      if (needProof) {
         const errProof = validateFile(document.getElementById("transferProof"), "Bukti Transfer");
         if (errProof) {
           showAlert(errProof);
@@ -785,16 +886,22 @@
       return true;
     }
 
-    function openConfirmModal() {
+        function openConfirmModal() {
       const { price, isEb } = getActivePrice(selectedCategory);
+      const optCost = getOptionalJerseyCost();
+      const grandTotal = price + optCost;
+
       const proofFile = document.getElementById("transferProof").files[0];
       const consentPFile = document.getElementById("consentPrimaryFile").files[0];
       const consentQFile = document.getElementById("consentPairFile").files[0];
       const ageP = calcAgeAtEvent(document.getElementById("dobPrimary").value);
+      const stravaVal = document.getElementById("stravaInput").value.trim();
+      const igVal = document.getElementById("igInput").value.trim();
+      const insuranceVal = document.getElementById("insuranceInput").value.trim();
 
       const rows = [
         ["Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
-        ["Total Biaya", selectedCategory.is_free ? "GRATIS (Rp0)" : formatRupiah(price)],
+        ["Total Biaya", grandTotal === 0 ? "GRATIS (Rp0)" : formatRupiah(grandTotal)],
         ["Nama Peserta", document.getElementById("fullName").value.trim()],
         ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
         ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
@@ -805,7 +912,22 @@
       if (selectedCategory.is_pair) {
         rows.push([isKidCategory() ? "Nama Anak" : "Nama Pasangan", document.getElementById("pairName").value.trim()]);
       }
-      if (!selectedCategory.is_free && proofFile) {
+      if (stravaVal) {
+        rows.push(["Strava", stravaVal]);
+      }
+      if (igVal) {
+        rows.push(["Instagram", igVal]);
+      }
+      if (insuranceVal) {
+        rows.push(["Asuransi", insuranceVal]);
+      }
+      if (optCost > 0) {
+        rows.push([
+          "Jersey Opsional",
+          `${document.getElementById("optJerseyGender").value} - ${document.getElementById("optJerseySize").value} (${formatRupiah(optCost)})`
+        ]);
+      }
+      if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
         rows.push(["Bukti Transfer", proofFile.name]);
       }
       if (consentPFile) {
@@ -845,8 +967,9 @@
           formData.set("pair_whatsapp", cleanPhone(document.getElementById("waPair").value));
         }
 
+        const needProof = (!selectedCategory.is_free) || (getOptionalJerseyCost() > 0);
         const proofFile = document.getElementById("transferProof").files[0];
-        if (!selectedCategory.is_free && proofFile) formData.append("transfer_proof", proofFile);
+        if (needProof && proofFile) formData.append("transfer_proof", proofFile);
 
         const consentPFile = document.getElementById("consentPrimaryFile").files[0];
         if (consentPFile) formData.append("parent_consent_file", consentPFile);
@@ -923,6 +1046,14 @@
         e.target.value = 0; // Kembalikan ke kiri jika belum digeser penuh
       }
     });
+
+    document.getElementById("optJerseyCheck").addEventListener("change", (e) => {
+    document.getElementById("optJerseyOptions").classList.toggle("hidden", !e.target.checked);
+    const needProof = selectedCategory && ((!selectedCategory.is_free) || e.target.checked);
+    document.getElementById("proofField").classList.toggle("hidden", !needProof);
+    refreshSummaryBox();
+    });
+    document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
 
     loadProvinces();
     loadCategories();
