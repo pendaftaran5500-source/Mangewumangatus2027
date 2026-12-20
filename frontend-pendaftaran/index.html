@@ -254,10 +254,10 @@
             <label>Riwayat Kesehatan / Alergi *</label>
             <input type="text" name="health_history" placeholder="Isi 'Tidak ada' jika sehat" required />
             <div class="field">
+          </div>
           <label>Asuransi yang Dimiliki (Opsional)</label>
           <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" />
         </div>
-          </div>
         </div>
       </div>
     
@@ -424,18 +424,24 @@
         </div>
 
         <div class="decl-box">
-          <label>
+          <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;">Deklarasi persetujuan</div>
+          <ol style="margin:0 0 12px 18px;padding:0;line-height:1.55;font-size:12.5px;color:#334155;">
+            <li>Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.</li>
+            <li>Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.</li>
+            <li>Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.</li>
+            <li>Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.</li>
+            <li>Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.</li>
+          </ol>
+          <label style="border:1px solid var(--border);background:#fff;padding:10px;border-radius:8px;">
             <input type="checkbox" name="declaration_accepted" id="declCheck" required />
-            <span>
-              Saya menyatakan bahwa seluruh data yang saya isi adalah benar, saya dalam kondisi sehat untuk mengikuti event ini, serta bersedia mematuhi seluruh peraturan, batas waktu (COT), keselamatan jalan raya, dan keputusan panitia.
-            </span>
+            <span style="font-weight:700;color:var(--text);">Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.</span>
           </label>
         </div>
 
-        <button type="submit" id="btnReview" class="btn-submit">Periksa Data &amp; Konfirmasi</button>
-      </div>
-    </form>
-  </div>
+        <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:12px;color:#475569;margin-bottom:12px;">
+          <div><b>Status awal pembayaran:</b> Menunggu Verifikasi. Pendaftaran belum dianggap lunas sebelum diperiksa panitia.</div>
+          <div style="margin-top:6px;"><b>Penting:</b> Harap cek email Anda (folder Inbox &amp; Spam/Junk) secara berkala untuk menerima update status pendaftaran dan bukti pembayaran.</div>
+        </div>
 
   <!-- MODAL POP-UP REVIEW & SLIDE TO CONFIRM -->
   <div id="confirmModal" class="modal-backdrop hidden">
