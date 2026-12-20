@@ -160,15 +160,73 @@
       flex: 1; background: #e2e8f0; color: var(--text); border: none;
       padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
     }
+        /* Header agar tombol ID/EN bisa menempel di pojok kanan atas */
+    .header { position: relative; }
+
+    .lang-toggle {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .lang-btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+
+    /* Tombol mengambang Chat Panitia (pojok kiri bawah) */
+    .wa-float {
+      position: fixed;
+      left: 16px;
+      bottom: 16px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .wa-float:hover {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
   </style>
   <script src="./config.js"></script>
 </head>
 <body>
   <div class="container">
-    <div class="header">
-      <h1 id="eventTitle">Mangewumangatus</h1>
-      <p>Formulir Pendaftaran Resmi</p>
-    </div>
+  <div class="header">
+  <div class="lang-toggle" role="group" aria-label="Pilih Bahasa">
+  <button type="button" class="lang-btn active" id="btnLangId" onclick="setLanguage('id')">ID</button>
+  <button type="button" class="lang-btn" id="btnLangEn" onclick="setLanguage('en')">EN</button>
+  </div>
+  <h1 id="eventTitle">Mangewumangatus 2027</h1>
+  <p data-i18n="subtitle">Formulir Pendaftaran Resmi</p>
+  </div>
 
     <div id="alertBox" class="alert hidden"></div>
 
@@ -1064,6 +1122,76 @@
 
     loadProvinces();
     loadCategories();
+
+        const I18N = {
+      id: {
+        subtitle: "Formulir Pendaftaran Resmi",
+        chat_admin: "Chat Panitia",
+        sec1: "1. Pilih Kategori Event",
+        sec2: "2. Data Peserta Utama",
+        sec3: "3. Data Pasangan / Anak",
+        sec4: "4. Kontak Darurat",
+        sec_social: "Media Sosial",
+        sec5: "5. Pilihan Jersey Peserta",
+        sec_opt_jersey: "Pembelian Jersey Opsional",
+        sec6: "6. Pembayaran & Persetujuan",
+        btn_review: "Periksa Data & Konfirmasi",
+        modal_title: "Periksa Kembali Data & Berkas",
+        slider_label: "Geser tombol ke kanan untuk Konfirmasi & Kirim →",
+        btn_back: "Kembali Edit",
+        wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran."
+      },
+      en: {
+        subtitle: "Official Registration Form",
+        chat_admin: "Contact Committee",
+        sec1: "1. Select Event Category",
+        sec2: "2. Primary Participant Details",
+        sec3: "3. Partner / Child Details",
+        sec4: "4. Emergency Contact",
+        sec_social: "Social Media",
+        sec5: "5. Participant Jersey Selection",
+        sec_opt_jersey: "Optional Jersey Purchase",
+        sec6: "6. Payment & Agreement",
+        btn_review: "Review Data & Confirm",
+        modal_title: "Review Your Data & Documents",
+        slider_label: "Slide right to Confirm & Submit →",
+        btn_back: "Back to Edit",
+        wa_msg: "Hello Mangewumangatus Committee, I need help with registration."
+      }
+    };
+
+    function setLanguage(lang) {
+      const safeLang = lang === "en" ? "en" : "id";
+      const dict = I18N[safeLang];
+      localStorage.setItem("mm_lang", safeLang);
+
+      document.getElementById("btnLangId").classList.toggle("active", safeLang === "id");
+      document.getElementById("btnLangEn").classList.toggle("active", safeLang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const waBtn = document.getElementById("waFloatBtn");
+      if (waBtn) {
+        const base = waBtn.href.split("?")[0];
+        waBtn.href = `${base}?text=${encodeURIComponent(dict.wa_msg)}`;
+      }
+    }
+
+    // Aktifkan bahasa terakhir yang dipilih user (default: Indonesia)
+    setLanguage(localStorage.getItem("mm_lang") || "id");
+<a
+    href="https://wa.me/6281234567890?text=Halo%20Panitia%20Mangewumangatus,%20saya%20butuh%20bantuan%20terkait%20pendaftaran."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="wa-float"
+    id="waFloatBtn"
+  >
+    <span aria-hidden="true">💬</span>
+    <span data-i18n="chat_admin">Chat Panitia</span>
+  </a>
   </script>
 </body>
 </html>
