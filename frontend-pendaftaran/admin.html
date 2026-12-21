@@ -824,53 +824,161 @@
       });
     }
 
-    async function downloadCustomExport() {
-      hideAlert();
-      const table = document.getElementById("exportTableSelect").value;
-      const selectedCols = Array.from(document.querySelectorAll(".export-col-cb:checked")).map((cb) => cb.value);
+    function parseCsvRows(csvText) {
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let inQuotes = false;
 
-      if (selectedCols.length === 0) {
-        showAlert("Centang minimal 1 kolom terlebih dahulu.");
-        return;
+  // Hilangkan BOM UTF-8 jika ada
+  const text = csvText.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const next = text[i + 1];
+
+    if (inQuotes) {
+      if (ch === '"' && next === '"') {
+        cell += '"';
+        i++;
+      } else if (ch === '"') {
+        inQuotes = false;
+      } else {
+        cell += ch;
       }
-
-      const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
-      const key = getAdminKey();
-      if (!key) {
-        showAlert("Silakan masuk dengan ADMIN_API_KEY terlebih dahulu.");
-        return;
-      }
-
-      const btn = document.getElementById("btnExportCustom");
-      btn.disabled = true;
-      btn.textContent = "Menyiapkan file...";
-
-      try {
-        const qs = new URLSearchParams({ table, cols: selectedCols.join(",") });
-        const res = await fetch(`${base}/api/admin/export-custom?${qs.toString()}`, {
-          headers: { "X-Admin-Key": key }
-        });
-        if (!res.ok) {
-          const errData = await res.json().catch(() => ({}));
-          throw new Error(errData.message || `Gagal export (HTTP ${res.status})`);
-        }
-        const blob = await res.blob();
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `export-${table}-${new Date().toISOString().slice(0, 10)}.csv`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showAlert(`Berhasil mengunduh ${selectedCols.length} kolom dari ${table}.`, "success");
-      } catch (err) {
-        showAlert("Gagal export: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Unduh Data Terpilih (.csv untuk Excel)";
+    } else {
+      if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === ",") {
+        row.push(cell);
+        cell = "";
+      } else if (ch === "\r" && next === "\n") {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+        i++;
+      } else if (ch === "\n" || ch === "\r") {
+        row.push(cell);
+        rows.push(row);
+        row = [];
+        cell = "";
+      } else {
+        cell += ch;
       }
     }
+  }
+  if (cell.length > 0 || row.length > 0) {
+    row.push(cell);
+    rows.push(row);
+  }
+  return rows;
+}
+
+function escapeCsvCell(val) {
+  const str = val === null || val === undefined ? "" : String(val);
+  return `"${str.replace(/"/g, '""')}"`;
+}
+
+function splitExtraDataInCsv(csvText) {
+  const rows = parseCsvRows(csvText);
+  if (rows.length < 2) return csvText;
+
+  const headers = rows[0];
+  const extraIdx = headers.indexOf("extra_data");
+  if (extraIdx === -1) return csvText;
+
+  const dataRows = rows.slice(1).filter((r) => r.some((c) => c !== ""));
+  const extraKeys = [];
+  const extraKeySet = new Set();
+
+  const parsedExtras = dataRows.map((r) => {
+    let obj = {};
+    const raw = r[extraIdx];
+    if (raw && raw.trim()) {
+      try {
+        const p = JSON.parse(raw);
+        if (p && typeof p === "object" && !Array.isArray(p)) obj = p;
+      } catch {
+        obj = {};
+      }
+    }
+    Object.keys(obj).forEach((k) => {
+      if (!extraKeySet.has(k)) {
+        extraKeySet.add(k);
+        extraKeys.push(k);
+      }
+    });
+    return obj;
+  });
+
+  if (extraKeys.length === 0) return csvText;
+
+  const newHeaders = headers.filter((_, i) => i !== extraIdx).concat(extraKeys);
+  const lines = [newHeaders.map(escapeCsvCell).join(",")];
+
+  dataRows.forEach((r, idx) => {
+    const baseCells = r.filter((_, i) => i !== extraIdx);
+    const extraCells = extraKeys.map((k) => parsedExtras[idx][k] ?? "");
+    lines.push(baseCells.concat(extraCells).map(escapeCsvCell).join(","));
+  });
+
+  return "\uFEFF" + lines.join("\r\n");
+}
+
+async function downloadCustomExport() {
+  hideAlert();
+  const table = document.getElementById("exportTableSelect").value;
+  const selectedCols = Array.from(document.querySelectorAll(".export-col-cb:checked")).map((cb) => cb.value);
+
+  if (selectedCols.length === 0) {
+    showAlert("Centang minimal 1 kolom terlebih dahulu.");
+    return;
+  }
+
+  const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
+  const key = getAdminKey();
+  if (!key) {
+    showAlert("Silakan masuk dengan ADMIN_API_KEY terlebih dahulu.");
+    return;
+  }
+
+  const btn = document.getElementById("btnExportCustom");
+  btn.disabled = true;
+  btn.textContent = "Menyiapkan file...";
+
+  try {
+    const qs = new URLSearchParams({ table, cols: selectedCols.join(",") });
+    const res = await fetch(`${base}/api/admin/export-custom?${qs.toString()}`, {
+      headers: { "X-Admin-Key": key }
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.message || `Gagal export (HTTP ${res.status})`);
+    }
+
+    let csvText = await res.text();
+    if (selectedCols.includes("extra_data")) {
+      csvText = splitExtraDataInCsv(csvText);
+    }
+
+    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `export-${table}-${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showAlert(`Berhasil mengunduh ${selectedCols.length} kolom dari ${table}.`, "success");
+  } catch (err) {
+    showAlert("Gagal export: " + err.message);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Unduh Data Terpilih (.csv untuk Excel)";
+  }
+}
 
     renderExportColumns();
 
