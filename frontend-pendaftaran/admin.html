@@ -975,7 +975,9 @@
                   onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','verified')">Setujui</button>
                 <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;"
                   onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','rejected')">Tolak</button>
-              </td>
+            <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;background:#fee2e2;border-color:#fecaca;margin-left:4px;"
+            onclick="deleteRegistration('${table}','${escapeHtml(r.reg_id)}')">Hapus</button>
+           </td>
             </tr>
           `;
         }).join("");
@@ -1007,6 +1009,29 @@
       }
     }
 
+    async function deleteRegistration(table, regId) {
+  const ok = confirm(`Yakin ingin menghapus data peserta dengan ID ${regId}? Data yang dihapus tidak bisa dikembalikan.`);
+  if (!ok) return;
+
+  const group = table === "registrations_summit" ? "summit" : "regular";
+
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
+      method: "DELETE",
+      headers: {
+        Authorization: `Bearer ${adminToken}`
+      }
+    });
+    const data = await res.json();
+    if (!res.ok || data.status !== "ok") {
+      throw new Error(data.message || "Gagal menghapus data.");
+    }
+    alert(`Data ${regId} berhasil dihapus.`);
+    loadRegistrations();
+  } catch (err) {
+    alert("Error: " + err.message);
+  }
+}
 
     // Event Listeners
     document.getElementById("loginForm").addEventListener("submit", (e) => {
