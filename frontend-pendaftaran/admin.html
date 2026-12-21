@@ -232,6 +232,45 @@
           Unduh Data Terpilih (.csv untuk Excel)
         </button>
       </div>
+      
+        <div class="card">
+        <div class="toolbar" style="margin-bottom:10px;">
+        <h2 style="margin:0;">Verifikasi &amp; Daftar Peserta (<span id="regCount">0</span>)</h2>
+        <button type="button" class="btn btn-light" onclick="loadRegistrations()">Muat Data</button>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px;">
+          <select id="verifTableSelect" onchange="loadRegistrations()">
+            <option value="registrations_regular">Reguler (Berbayar)</option>
+            <option value="registrations_summit">Summit (Gratis)</option>
+          </select>
+          <select id="verifStatusSelect" onchange="loadRegistrations()">
+            <option value="">Semua Status</option>
+            <option value="pending_verification">Menunggu Verifikasi</option>
+            <option value="verified">Terverifikasi</option>
+            <option value="rejected">Ditolak</option>
+          </select>
+          <input type="text" id="verifSearchInput" placeholder="Cari nama / WA / ID..." oninput="debounceLoadReg()" />
+        </div>
+
+        <div style="overflow-x:auto;border:1px solid #cbd5e1;border-radius:8px;">
+          <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:760px;">
+            <thead style="background:#f1f5f9;text-align:left;">
+              <tr>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">ID / Tgl</th>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">Peserta</th>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">Kategori &amp; Biaya</th>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">Berkas</th>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">Status</th>
+                <th style="padding:8px;border-bottom:1px solid #cbd5e1;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="verifTableBody">
+              <tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Klik "Muat Data" untuk menampilkan peserta.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
       </div>
       </div> 
   
@@ -820,6 +859,140 @@
     }
 
     renderExportColumns();
+
+    let regSearchTimer = null;
+
+    function debounceLoadReg() {
+      clearTimeout(regSearchTimer);
+      regSearchTimer = setTimeout(() => loadRegistrations(), 350);
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getStatusBadge(status) {
+      if (status === "verified") {
+        return `<span style="background:#dcfce7;color:#166534;padding:3px 8px;border-radius:999px;font-weight:700;font-size:11px;">Terverifikasi</span>`;
+      }
+      if (status === "rejected") {
+        return `<span style="background:#fee2e2;color:#991b1b;padding:3px 8px;border-radius:999px;font-weight:700;font-size:11px;">Ditolak</span>`;
+      }
+      return `<span style="background:#fef9c3;color:#854d0e;padding:3px 8px;border-radius:999px;font-weight:700;font-size:11px;">Menunggu</span>`;
+    }
+
+    async function loadRegistrations() {
+      const tbody = document.getElementById("verifTableBody");
+      const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
+      const key = getAdminKey();
+      if (!key) {
+        showAlert("Silakan masuk dengan ADMIN_API_KEY terlebih dahulu.");
+        return;
+      }
+
+      const table = document.getElementById("verifTableSelect").value;
+      const status = document.getElementById("verifStatusSelect").value;
+      const q = document.getElementById("verifSearchInput").value.trim();
+
+      tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Memuat data peserta...</td></tr>`;
+
+      try {
+        const qs = new URLSearchParams({ table, status, q });
+        const res = await fetch(`${base}/api/admin/registrations?${qs.toString()}`, {
+          headers: { "X-Admin-Key": key }
+        });
+        const result = await res.json();
+        if (!res.ok || result.status === "error") {
+          throw new Error(result.message || `Gagal memuat data (HTTP ${res.status})`);
+        }
+
+        const list = result.data || [];
+        document.getElementById("regCount").textContent = list.length;
+
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#64748b;">Tidak ada data yang cocok.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = list.map((r) => {
+          const tgl = r.created_at ? new Date(r.created_at).toLocaleString("id-ID", { dateStyle: "short", timeStyle: "short" }) : "-";
+          const biaya = table === "registrations_summit"
+            ? "GRATIS"
+            : "Rp" + Number(r.total_payment || 0).toLocaleString("id-ID");
+
+          const links = [];
+          if (r.transfer_proof_url) {
+            links.push(`<a href="${escapeHtml(r.transfer_proof_url)}" target="_blank" rel="noopener" style="color:#14532d;font-weight:600;display:block;">Bukti Transfer</a>`);
+          }
+          if (r.parent_consent_url) {
+            links.push(`<a href="${escapeHtml(r.parent_consent_url)}" target="_blank" rel="noopener" style="color:#854d0e;font-weight:600;display:block;">Izin Ortu</a>`);
+          }
+          if (r.pair_consent_url) {
+            links.push(`<a href="${escapeHtml(r.pair_consent_url)}" target="_blank" rel="noopener" style="color:#854d0e;font-weight:600;display:block;">Izin Pasangan</a>`);
+          }
+
+          return `
+            <tr style="border-bottom:1px solid #e2e8f0;">
+              <td style="padding:8px;vertical-align:top;">
+                <strong>${escapeHtml(r.reg_id)}</strong><br/>
+                <span style="color:#64748b;font-size:11px;">${escapeHtml(tgl)}</span>
+              </td>
+              <td style="padding:8px;vertical-align:top;">
+                <strong>${escapeHtml(r.full_name)}</strong><br/>
+                <span style="color:#475569;">${escapeHtml(r.whatsapp)}</span><br/>
+                <span style="color:#64748b;font-size:11px;">${escapeHtml(r.email)}</span>
+              </td>
+              <td style="padding:8px;vertical-align:top;">
+                ${escapeHtml(r.category_code)}<br/>
+                <strong>${biaya}</strong>
+              </td>
+              <td style="padding:8px;vertical-align:top;">
+                ${links.length ? links.join("") : '<span style="color:#94a3b8;">-</span>'}
+              </td>
+              <td style="padding:8px;vertical-align:top;">
+                ${getStatusBadge(r.status)}
+              </td>
+              <td style="padding:8px;vertical-align:top;white-space:nowrap;">
+                <button type="button" class="btn btn-primary" style="padding:5px 8px;font-size:11px;margin-right:4px;"
+                  onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','verified')">Setujui</button>
+                <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;"
+                  onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','rejected')">Tolak</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="padding:14px;text-align:center;color:#dc2626;">Error: ${escapeHtml(err.message)}</td></tr>`;
+      }
+    }
+
+    async function updateRegStatus(table, regId, newStatus) {
+      const label = newStatus === "verified" ? "MENYETUJUI" : "MENOLAK";
+      if (!confirm(`Yakin ingin ${label} pendaftaran ${regId}?`)) return;
+
+      const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
+      const key = getAdminKey();
+      try {
+        const res = await fetch(`${base}/api/admin/registrations/${encodeURIComponent(table)}/${encodeURIComponent(regId)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", "X-Admin-Key": key },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const result = await res.json();
+        if (!res.ok || result.status === "error") {
+          throw new Error(result.message || "Gagal update status.");
+        }
+        showAlert(`Status ${regId} berhasil diubah menjadi ${newStatus}.`, "success");
+        loadRegistrations();
+      } catch (err) {
+        showAlert("Gagal update status: " + err.message);
+      }
+    }
+
 
     // Event Listeners
     document.getElementById("loginForm").addEventListener("submit", (e) => {
