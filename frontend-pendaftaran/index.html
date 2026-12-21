@@ -1528,9 +1528,9 @@
     document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
 
     setLanguage(localStorage.getItem("mm_lang") || "id");
+    if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
     loadProvinces();
     loadCategories();
-    if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
   </script>
 </body>
 </html>
