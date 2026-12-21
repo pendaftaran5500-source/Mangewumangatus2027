@@ -1181,8 +1181,7 @@
     extraCard.classList.add("hidden");
   }
 }
-    }
-
+  
     function renderCategories() {
       const listEl = document.getElementById("catList");
       listEl.innerHTML = "";
@@ -1405,6 +1404,7 @@
         document.querySelectorAll("[data-extra-key]").forEach((el) => {
         extra_data[el.dataset.extraKey] = el.value.trim();
         });
+        formData.set("extra_data", JSON.stringify(extra_data));
 
         const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.REGISTER), {
           method: "POST",
