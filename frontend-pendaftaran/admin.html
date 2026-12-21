@@ -1014,7 +1014,7 @@
   if (!ok) return;
 
   const group = table === "registrations_summit" ? "summit" : "regular";
-
+  const key = getAdminKey();
   try {
     const res = await fetch(`https://api-mangewumangatus.pendaftaran-5500.workers.dev/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
       method: "DELETE",
