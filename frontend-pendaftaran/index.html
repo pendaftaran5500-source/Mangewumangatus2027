@@ -226,6 +226,52 @@
       background: #15803d;
       transform: translateY(-1px);
     }
+    
+        .faq-float {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.35);
+      cursor: pointer;
+    }
+    .faq-float:hover { background: var(--primary-dark); }
+
+    .faq-frame {
+      width: 100%;
+      height: 62vh;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      margin: 12px 0;
+    }
+    .faq-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .faq-actions a, .faq-actions button {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+
   </style>
   <script src="./config.js"></script>
 </head>
@@ -578,6 +624,28 @@
     <span aria-hidden="true">💬</span>
     <span data-i18n="chat_admin">Chat Panitia</span>
   </a>
+  <!-- Tombol Mengambang FAQ (pojok kanan bawah) -->
+  <button type="button" class="faq-float" id="btnOpenFaq">
+    <span aria-hidden="true">❓</span>
+    <span data-i18n="faq_btn">FAQ</span>
+  </button>
+
+  <!-- Modal FAQ PDF -->
+  <div id="faqModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:680px;">
+      <h3 data-i18n="faq_title">FAQ — Tanya Jawab Pendaftaran</h3>
+      <div id="faqEmptyState" class="hint hidden" style="padding:16px 0;text-align:center;">
+        Dokumen FAQ belum diunggah oleh panitia.
+      </div>
+      <iframe id="faqPdfFrame" class="faq-frame hidden" title="Dokumen FAQ"></iframe>
+      <div class="faq-actions">
+        <a id="faqDownloadLink" href="#" target="_blank" rel="noopener" class="hidden" style="background:var(--primary);color:#fff;">
+          Buka / Unduh PDF
+        </a>
+        <button type="button" id="btnCloseFaq" class="btn-secondary">Tutup</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const ADULT_AGE_LIMIT = 19;
@@ -749,7 +817,8 @@
         modal_desc: "Pastikan nama, WhatsApp, email, tanggal lahir, dan berkas unggahan sudah benar sebelum mengirim.",
         slider_label: "Geser tombol ke kanan untuk Konfirmasi & Kirim →",
         btn_back: "Kembali Edit",
-        wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran."
+        wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran.",
+        faq_btn: "FAQ", faq_title: "FAQ — Tanya Jawab Pendaftaran",
       },
       en: {
         subtitle: "Official Registration Form",
@@ -829,7 +898,8 @@
         modal_desc: "Please verify your name, WhatsApp, email, date of birth, and uploaded files before submitting.",
         slider_label: "Slide right to Confirm & Submit →",
         btn_back: "Back to Edit",
-        wa_msg: "Hello Mangewumangatus Committee, I need help with registration."
+        wa_msg: "Hello Mangewumangatus Committee, I need help with registration.",
+        faq_btn: "FAQ", faq_title: "FAQ — Registration Guide",
       }
     };
 
@@ -877,6 +947,41 @@
       box.textContent = msg;
       box.className = "alert " + (type === "success" ? "alert-success" : "alert-error");
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    
+    let faqPdfUrl = "";
+
+    function scrollToField(targetEl, message) {
+      if (message) showAlert(message);
+      if (!targetEl) return;
+      const el = typeof targetEl === "string" ? document.getElementById(targetEl) : targetEl;
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => {
+        if (typeof el.focus === "function") el.focus({ preventScroll: true });
+      }, 350);
+    }
+
+    function applyFaqPdf(url) {
+      faqPdfUrl = (url || "").trim();
+      const frame = document.getElementById("faqPdfFrame");
+      const link = document.getElementById("faqDownloadLink");
+      const empty = document.getElementById("faqEmptyState");
+
+      if (faqPdfUrl) {
+        // Menggunakan Google Docs Viewer agar PDF bisa dibaca di browser HP
+        const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(faqPdfUrl)}`;
+        frame.src = viewerUrl;
+        frame.classList.remove("hidden");
+        link.href = faqPdfUrl;
+        link.classList.remove("hidden");
+        empty.classList.add("hidden");
+      } else {
+        frame.src = "";
+        frame.classList.add("hidden");
+        link.classList.add("hidden");
+        empty.classList.remove("hidden");
+      }
     }
 
     function hideAlert() {
@@ -1121,6 +1226,7 @@
         const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.CONFIG));
         const data = await res.json();
         categoriesData = data.categories || [];
+        if (data.faq_pdf_url) applyFaqPdf(data.faq_pdf_url);
         if (categoriesData.length === 0) {
           listEl.innerHTML = `<div style='font-size:13px;color:var(--muted);' data-i18n='cat_empty'>${t("cat_empty")}</div>`;
           return;
@@ -1245,16 +1351,41 @@
     }
 
     // ---------- REVIEW MODAL & SLIDE TO CONFIRM ----------
-    function validateAllBeforeModal() {
+      function validateAllBeforeModal() {
       hideAlert();
       if (!selectedCategory) {
-        showAlert("Silakan pilih kategori event terlebih dahulu.");
+        scrollToField("catList", "Silakan pilih kategori event terlebih dahulu.");
         return false;
       }
 
       const fullName = document.getElementById("fullName").value.trim();
       if (fullName.length < 3) {
-        showAlert("Nama lengkap peserta utama minimal 3 karakter.");
+        scrollToField("fullName", "Nama lengkap peserta utama minimal 3 karakter.");
+        return false;
+      }
+
+      let ok = true;
+      ok = setFieldError("waPrimary", "errWaPrimary", validatePhone(document.getElementById("waPrimary").value)) && ok;
+      ok = setFieldError("dobPrimary", "errDobPrimary", validateDob(document.getElementById("dobPrimary").value, 2022)) && ok;
+      ok = setFieldError("emailPrimary", "errEmailPrimary", validateEmail(document.getElementById("emailPrimary").value)) && ok;
+      ok = setFieldError("waEmergency", "errWaEmergency", validatePhone(document.getElementById("waEmergency").value)) && ok;
+
+      if (!ok) {
+        const firstInvalid = document.querySelector(".invalid");
+        scrollToField(firstInvalid, "Mohon periksa kembali kolom bertanda merah.");
+        return false;
+      }
+
+      if (!document.getElementById("provPrimary").value) {
+        scrollToField("provPrimary", "Provinsi wajib dipilih.");
+        return false;
+      }
+      if (!document.getElementById("cityPrimary").value) {
+        scrollToField("cityPrimary", "Kabupaten/Kota wajib dipilih.");
+        return false;
+      }
+      if (!document.getElementById("addrPrimary").value.trim()) {
+        scrollToField("addrPrimary", "Alamat lengkap wajib diisi.");
         return false;
       }
 
@@ -1495,6 +1626,14 @@
       refreshSummaryBox();
     });
     document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
+
+    document.getElementById("btnOpenFaq").addEventListener("click", () => {
+    document.getElementById("faqModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseFaq").addEventListener("click", () => {
+    document.getElementById("faqModal").classList.add("hidden");
+    });
+
 
     setLanguage(localStorage.getItem("mm_lang") || "id");
     if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
