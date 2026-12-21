@@ -834,16 +834,22 @@
           </div>
           </div>
 
-          <div class="row-2 hidden" id="domicileIntlPair">
-          <div class="field">
-          <label data-i18n="lbl_pair_state_intl">State / Province Pasangan *</label>
-          <input type="text" id="provIntlPair" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
+                    <div class="row-2 hidden" id="domicileIntlPair">
+            <div class="field">
+              <label data-i18n="lbl_pair_state_intl">State / Province Pasangan *</label>
+              <input type="text" id="provIntlPair" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
+            </div>
+            <div class="field">
+              <label data-i18n="lbl_pair_city_intl">City Pasangan *</label>
+              <input type="text" id="cityIntlPair" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
+            </div>
           </div>
           <div class="field">
-          <label data-i18n="lbl_pair_city_intl">City Pasangan *</label>
-          <input type="text" id="cityIntlPair" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
+            <label data-i18n="lbl_pair_address">Alamat Lengkap Pasangan *</label>
+            <textarea name="pair_address" id="addrPair" rows="2"></textarea>
           </div>
-          </div>
+        </div>
+      </div>
 
       <!-- 4. Kontak Darurat -->
       <div class="card">
@@ -1866,11 +1872,15 @@ function getSelectedLocation(prefix) {
         return false;
       }
 
-      const locQ = getSelectedLocation("Pair");
-        if (!locQ.province || !locQ.city || !document.getElementById("addrPair").value.trim()) {
-        showAlert("Provinsi/State, Kota/City, dan Alamat pasangan wajib diisi.");
+      const locP = getSelectedLocation("Primary");
+      if (!locP.province) {
+        scrollToField(locP.country === "Indonesia" ? "provPrimary" : "provIntlPrimary", "Provinsi / State wajib diisi.");
         return false;
-        }
+      }
+      if (!locP.city) {
+        scrollToField(locP.country === "Indonesia" ? "cityPrimary" : "cityIntlPrimary", "Kabupaten / Kota / City wajib diisi.");
+        return false;
+      }
       
       if (!document.getElementById("addrPrimary").value.trim()) {
         scrollToField("addrPrimary", "Alamat lengkap wajib diisi.");
@@ -1965,7 +1975,6 @@ function getSelectedLocation(prefix) {
         ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
         ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
         [isEn ? "DOB / Age" : "Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} ${isEn ? "yrs" : "thn"})`],
-        [isEn ? "Domicile" : "Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`]
         [isEn ? "Domicile" : "Domisili", `${locP.city}, ${locP.province}, ${locP.country}`]
       ];
 
