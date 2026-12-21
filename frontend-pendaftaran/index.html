@@ -1,209 +1,556 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pendaftaran — Mangewumangatus</title>
   <style>
     :root {
-      --primary: #14532d;
-      --primary-dark: #0f3f22;
-      --primary-light: #dcfce7;
+      --primary: #15803d;
+      --primary-dark: #14532d;
+      --primary-light: #ecfdf5;
+      --primary-ring: rgba(21, 128, 61, 0.16);
       --accent: #facc15;
-      --bg: #f1f5f9;
+      --bg: #f4f6f8;
       --card: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
-      --border: #cbd5e1;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
       --danger: #dc2626;
-      --danger-bg: #fee2e2;
-      --warn-bg: #fef9c3;
+      --danger-bg: #fef2f2;
+      --warn-bg: #fefce8;
       --warn-text: #854d0e;
+      --radius-card: 18px;
+      --radius-input: 12px;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; line-height: 1.45; }
-    .container { max-width: 660px; margin: 0 auto 76px; }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top center, #e6f4ec 0%, var(--bg) 42%) no-repeat fixed;
+      color: var(--text);
+      padding: 18px 14px 92px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
 
     .header {
       position: relative;
-      background: linear-gradient(135deg, var(--primary), #166534);
-      color: #fff; padding: 22px 18px; border-radius: 16px;
-      margin-bottom: 16px; text-align: center;
-      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.2);
+      background: linear-gradient(135deg, #14532d 0%, #15803d 58%, #0d9488 100%);
+      color: #fff;
+      padding: 28px 22px;
+      border-radius: 22px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 14px 32px rgba(21, 128, 61, 0.22);
     }
-    .header h1 { margin: 0 0 6px; font-size: 21px; padding: 0 64px; }
-    .header p { margin: 0; font-size: 13px; opacity: 0.92; }
+
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 0 68px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0.92;
+    }
 
     .lang-toggle {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       display: inline-flex;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       border-radius: 999px;
-      padding: 2px;
+      padding: 3px;
       gap: 2px;
     }
+
     .lang-btn {
       border: none;
       background: transparent;
       color: #fff;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.2s ease;
     }
+
     .lang-btn.active {
       background: #fff;
-      color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .card {
-      background: var(--card); border-radius: 14px; padding: 18px;
-      margin-bottom: 14px; box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      border: 1px solid #e2e8f0;
+      background: var(--card);
+      border-radius: var(--radius-card);
+      padding: 22px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.045);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      transition: box-shadow 0.2s ease;
     }
+
+    .card:hover {
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+
     .card h2 {
-      margin: 0 0 12px; font-size: 16px; color: var(--primary);
-      display: flex; align-items: center; gap: 6px;
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .cat-list { display: grid; gap: 8px; }
+    .cat-list {
+      display: grid;
+      gap: 10px;
+    }
+
     .cat-item {
-      border: 1.5px solid var(--border); border-radius: 10px; padding: 12px;
-      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.2s ease;
     }
-    .cat-item:hover { border-color: var(--primary); }
-    .cat-item input { margin-right: 10px; transform: scale(1.1); }
-    .cat-item.selected { border-color: var(--primary); background: #f0fdf4; }
+
+    .cat-item:hover {
+      border-color: #86efac;
+      background: #f8fffb;
+      transform: translateY(-1px);
+    }
+
+    .cat-item input {
+      margin-right: 10px;
+      transform: scale(1.15);
+      accent-color: var(--primary);
+    }
+
+    .cat-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary-ring);
+    }
+
     .badge-eb {
-      background: #fef08a; color: #854d0e; font-size: 11px;
-      font-weight: 700; padding: 2px 7px; border-radius: 6px; margin-left: 6px;
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
     }
 
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; color: #1e293b; }
-    .field input, .field select, 
-    .field textarea {
-      width: 100%; padding: 10px 12px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 14px; background: #fff; color: var(--text);
-      transition: border-color 0.15s ease;}
-    .field textarea {
-      resize: vertical;
-      max-width: 100%;
-      min-height: 76px;}
-    .field input:focus, .field select:focus, .field textarea:focus {
-      outline: none; border-color: var(--primary);}
-    .field input.invalid, .field select.invalid { border-color: var(--danger); background: #fff5f5; }
-    .hint { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
-    .err-text { font-size: 11.5px; color: var(--danger); margin-top: 3px; font-weight: 600; }
-
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    @media (max-width: 520px) { .row-2 { grid-template-columns: 1fr; } }
-    .hidden { display: none !important; }
-
-    .consent-box {
-      background: var(--warn-bg); color: var(--warn-text);
-      border: 1px solid #fde047; border-radius: 10px; padding: 12px; margin: 10px 0;
-    }
-    .consent-box label { color: var(--warn-text); }
-
-    .summary-box {
-      background: var(--primary-light); color: var(--primary);
-      padding: 12px 14px; border-radius: 10px; font-size: 14px; margin-bottom: 12px;
-      border: 1px solid #bbf7d0;
-    }
-
-    .decl-box {
-      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
-      padding: 12px; font-size: 12.5px; color: #334155; margin-bottom: 12px;
-    }
-    .decl-box label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; font-weight: 500; }
-    .decl-box input { width: auto; margin-top: 3px; transform: scale(1.15); }
-
-    .wa-notice-box {
-      background: #fef2f2;
-      border: 1.5px solid #fca5a5;
-      border-radius: 10px;
-      padding: 12px 14px;
-      font-size: 12.5px;
-      color: #991b1b;
-      line-height: 1.55;
+    .field {
       margin-bottom: 14px;
     }
 
-    button.btn-submit {
-      width: 100%; background: var(--primary); color: #fff; border: none;
-      padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer;
+    .field:last-child {
+      margin-bottom: 0;
     }
-    button.btn-submit:hover { background: var(--primary-dark); }
-    button.btn-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-input);
+      font-size: 14px;
+      background-color: #f8fafc;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #94a3b8;
+    }
+
+    .field input:hover,
+    .field select:hover,
+    .field textarea:hover {
+      border-color: var(--border-strong);
+      background-color: #ffffff;
+    }
+
+    .field textarea {
+      resize: vertical;
+      max-width: 100%;
+      min-height: 82px;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-ring);
+    }
+
+    .field input[type="file"] {
+      background: #f8fafc;
+      border: 1.5px dashed var(--border-strong);
+      padding: 10px 12px;
+      cursor: pointer;
+    }
+
+    .field input[type="file"]::file-selector-button {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bbf7d0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      margin-right: 10px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .field input[type="file"]::file-selector-button:hover {
+      background: #dcfce7;
+    }
+
+    .field input.invalid,
+    .field select.invalid {
+      border-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .err-text {
+      font-size: 11.5px;
+      color: var(--danger);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .row-2,
+    .extra-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 14px;
+    }
+
+    .row-2 .field,
+    .extra-grid .field {
+      margin-bottom: 0;
+    }
+
+    .row-2 {
+      margin-bottom: 14px;
+    }
+
+    .extra-grid .full-span {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 560px) {
+      .row-2,
+      .extra-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .card {
+        padding: 18px 16px;
+        border-radius: 16px;
+      }
+      .header {
+        padding: 24px 16px;
+      }
+      .header h1 {
+        font-size: 20px;
+        padding: 0 58px;
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .consent-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid #fde047;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+
+    .consent-box label {
+      color: var(--warn-text);
+    }
+
+    .summary-box {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 14px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      margin-bottom: 14px;
+      border: 1.5px solid #bbf7d0;
+    }
+
+    .decl-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 14px;
+    }
+
+    .decl-box label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .decl-box input {
+      width: auto;
+      margin-top: 2px;
+      transform: scale(1.15);
+      accent-color: var(--primary);
+    }
+
+    .wa-notice-box {
+      background: #fef2f2;
+      border: 1.5px solid #fecaca;
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: #991b1b;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    button.btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+      color: #fff;
+      border: none;
+      padding: 15px 18px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(21, 128, 61, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    button.btn-submit:hover {
+      box-shadow: 0 10px 24px rgba(21, 128, 61, 0.36);
+      transform: translateY(-1px);
+    }
+
+    button.btn-submit:active {
+      transform: scale(0.985);
+    }
+
+    button.btn-submit:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
 
     .alert {
-      padding: 12px 14px; border-radius: 10px; font-size: 13px;
-      margin-bottom: 14px; font-weight: 500;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
-    .alert-error { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
-    .alert-success { background: var(--primary-light); color: var(--primary); border: 1px solid #86efac; }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1.5px solid #fca5a5;
+    }
+
+    .alert-success {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1.5px solid #86efac;
+    }
 
     /* Modal Konfirmasi & Slide to Confirm */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
-      display: flex; align-items: center; justify-content: center;
-      padding: 16px; z-index: 9999;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
     }
+
     .modal-card {
-      background: #fff; border-radius: 16px; max-width: 500px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      background: #fff;
+      border-radius: 20px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
-    .modal-card h3 { margin: 0 0 8px; color: var(--primary); font-size: 18px; }
+
+    .modal-card h3 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
     .review-table {
-      width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin: 14px 0;
     }
+
     .review-table td {
-      padding: 6px 8px; border-bottom: 1px solid #e2e8f0; vertical-align: top;
+      padding: 8px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: top;
     }
-    .review-table td:first-child { color: var(--muted); width: 42%; font-weight: 600; }
+
+    .review-table td:first-child {
+      color: var(--muted);
+      width: 42%;
+      font-weight: 600;
+    }
 
     .slider-wrap {
-      margin: 16px 0 10px;
-      background: #f1f5f9; border: 1.5px solid #cbd5e1;
-      border-radius: 999px; padding: 6px; position: relative;
+      margin: 18px 0 12px;
+      background: #f1f5f9;
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 8px;
+      position: relative;
       text-align: center;
     }
+
     .slider-label {
-      font-size: 12.5px; font-weight: 700; color: var(--primary);
-      margin-bottom: 6px; display: block;
-    }
-    .confirm-slider {
-      -webkit-appearance: none; appearance: none;
-      width: 100%; height: 42px; border-radius: 999px;
-      background: linear-gradient(90deg, var(--primary-light), #e2e8f0);
-      outline: none; cursor: pointer;
-    }
-    .confirm-slider::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none;
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--primary); border: 3px solid #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); cursor: grab;
-    }
-    .confirm-slider::-moz-range-thumb {
-      width: 42px; height: 42px; border-radius: 50%;
-      background: var(--primary); border: 3px solid #fff;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25); cursor: grab;
-    }
-    .modal-actions { display: flex; gap: 10px; margin-top: 12px; }
-    .btn-secondary {
-      flex: 1; background: #e2e8f0; color: var(--text); border: none;
-      padding: 12px; border-radius: 10px; font-weight: 700; cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      display: block;
     }
 
-    /* Tombol mengambang Chat Panitia (pojok kiri bawah) */
+    .confirm-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #dcfce7, #e2e8f0);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .confirm-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      cursor: grab;
+    }
+
+    .confirm-slider::-moz-range-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 3px solid #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      cursor: grab;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    /* Tombol mengambang Chat Panitia */
     .wa-float {
       position: fixed;
       left: 16px;
@@ -217,17 +564,18 @@
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
-      padding: 11px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.35);
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
       transition: transform 0.15s ease, background 0.15s ease;
     }
+
     .wa-float:hover {
       background: #15803d;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
-    
-        .faq-float {
+
+    .faq-float {
       position: fixed;
       right: 16px;
       bottom: 16px;
@@ -235,57 +583,62 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: var(--primary);
+      background: var(--primary-dark);
       color: #fff;
       border: none;
       font-size: 13px;
       font-weight: 700;
-      padding: 11px 16px;
+      padding: 11px 18px;
       border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(20, 83, 45, 0.35);
+      box-shadow: 0 8px 22px rgba(20, 83, 45, 0.35);
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .faq-float:hover { background: var(--primary-dark); }
+
+    .faq-float:hover {
+      background: #0f3f22;
+      transform: translateY(-2px);
+    }
 
     .faq-frame {
       width: 100%;
       height: 62vh;
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       background: #f8fafc;
       margin: 12px 0;
     }
+
     .faq-actions {
       display: flex;
       gap: 8px;
       margin-top: 10px;
     }
-    .faq-actions a, .faq-actions button {
+
+    .faq-actions a,
+    .faq-actions button {
       flex: 1;
       text-align: center;
       text-decoration: none;
-      padding: 11px 12px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       border: none;
     }
-  
-  select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center; /* jarak panah dari kanan */
-  background-size: 16px;
-  padding-right: 36px; /* ruang biar teks tidak menabrak panah */
-  cursor: pointer;
-}
 
-
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 36px;
+      cursor: pointer;
+    }
   </style>
   <script src="./config.js"></script>
 </head>
@@ -340,15 +693,15 @@
             <input type="file" id="consentPrimaryFile" accept=".jpg,.jpeg,.png,.pdf" />
             <div class="hint" style="color:#713f12;" data-i18n="hint_consent">Wajib bagi peserta usia 19 tahun ke bawah. Format JPG/PNG/PDF, maks 5MB.</div>
             <button
-          type="button"
-          onclick="downloadConsentTemplate('primary')"
-          style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;"
-          data-i18n="btn_dl_consent"
-          >
-          Unduh Template Surat Izin Orang Tua
-          </button>
+              type="button"
+              onclick="downloadConsentTemplate('primary')"
+              style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;"
+              data-i18n="btn_dl_consent"
+            >
+              Unduh Template Surat Izin Orang Tua
+            </button>
           </div>
-          </div>
+        </div>
 
         <div class="field">
           <label data-i18n="lbl_email">Email Aktif *</label>
@@ -428,15 +781,15 @@
             <input type="file" id="consentPairFile" accept=".jpg,.jpeg,.png,.pdf" />
             <div class="hint" style="color:#713f12;" data-i18n="hint_file_fmt">Format JPG/PNG/PDF, maks 5MB.</div>
             <button
-            type="button"
-            onclick="downloadConsentTemplate('pair')"
-            style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:8px 12px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;"
-            data-i18n="btn_dl_consent"
+              type="button"
+              onclick="downloadConsentTemplate('pair')"
+              style="margin-top:8px;background:#854d0e;color:#fff;border:none;padding:9px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;"
+              data-i18n="btn_dl_consent"
             >
-            Unduh Template Surat Izin Orang Tua
+              Unduh Template Surat Izin Orang Tua
             </button>
-            </div>
-            </div>
+          </div>
+        </div>
 
         <div id="pairAddressFields">
           <div class="row-2">
@@ -483,7 +836,7 @@
       <!-- Media Sosial -->
       <div class="card">
         <h2 data-i18n="sec_social">Media Sosial</h2>
-        <div class="row-2">
+        <div class="row-2" style="margin-bottom:0;">
           <div class="field">
             <label data-i18n="lbl_strava">Akun / Link Strava</label>
             <input type="text" name="strava" id="stravaInput" placeholder="https://strava.com/athletes/... atau username" data-i18n-ph="ph_strava" />
@@ -496,29 +849,29 @@
         </div>
       </div>
 
-     <!-- Desain Jersey & Size Chart Dinamis dari Admin -->
-    <div id="dynamicJerseyMedia" class="card hidden">
-    <h2>Desain Jersey &amp; Size Chart</h2>
-    <div id="dynamicJerseyGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"></div>
-    </div>
+      <!-- Desain Jersey & Size Chart Dinamis dari Admin -->
+      <div id="dynamicJerseyMedia" class="card hidden">
+        <h2>Desain Jersey &amp; Size Chart</h2>
+        <div id="dynamicJerseyGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;"></div>
+      </div>
 
-    <!-- Field Tambahan Dinamis Khusus Kategori -->
-    <div id="dynamicExtraSection" class="card hidden">
-    <h2 id="dynamicExtraTitle">Data Tambahan Kategori</h2>
-    <div id="dynamicExtraFields"></div>
-    </div>
+      <!-- Field Tambahan Dinamis Khusus Kategori (2 Kolom) -->
+      <div id="dynamicExtraSection" class="card hidden">
+        <h2 id="dynamicExtraTitle">Data Tambahan Kategori</h2>
+        <div id="dynamicExtraFields" class="extra-grid"></div>
+      </div>
 
       <!-- Opsional Jersey -->
       <div id="optJerseySection" class="card hidden">
         <h2 data-i18n="sec_opt_jersey">Pembelian Jersey Opsional</h2>
         <div class="field">
           <label style="display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;">
-            <input type="checkbox" name="opt_jersey_flag" id="optJerseyCheck" style="width:auto;transform:scale(1.15);" />
+            <input type="checkbox" name="opt_jersey_flag" id="optJerseyCheck" style="width:auto;transform:scale(1.15);accent-color:var(--primary);" />
             <span data-i18n="lbl_opt_jersey_cb">Ya, saya ingin menambahkan pembelian Jersey Event</span>
           </label>
           <div class="hint" id="optJerseyPriceHint" data-i18n="hint_opt_jersey">Harga standar: Rp250.000 (2XL +Rp5.000, 3XL +Rp10.000, 4XL +Rp15.000, 5XL +Rp20.000).</div>
         </div>
-        <div id="optJerseyOptions" class="row-2 hidden">
+        <div id="optJerseyOptions" class="row-2 hidden" style="margin-bottom:0;margin-top:12px;">
           <div class="field">
             <label data-i18n="lbl_model_req">Model / Gender *</label>
             <select name="opt_jersey_gender" id="optJerseyGender">
@@ -547,7 +900,7 @@
       <!-- 5. Jersey Peserta -->
       <div id="jerseySection" class="card hidden">
         <h2 data-i18n="sec5">5. Pilihan Jersey Peserta</h2>
-        <div class="row-2">
+        <div class="row-2" style="margin-bottom:0;">
           <div class="field">
             <label data-i18n="lbl_model">Model / Gender</label>
             <select name="jersey_gender">
@@ -583,14 +936,14 @@
 
         <div class="decl-box">
           <div style="font-weight:700;font-size:14px;color:var(--text);margin-bottom:8px;" data-i18n="decl_title">Deklarasi persetujuan</div>
-          <ol style="margin:0 0 12px 18px;padding:0;line-height:1.55;font-size:12.5px;color:#334155;">
+          <ol style="margin:0 0 12px 18px;padding:0;line-height:1.6;font-size:12.5px;color:#334155;">
             <li data-i18n="decl_1">Event bersifat self-supported/unsupported, dan saya bertanggung jawab penuh atas keselamatan diri sendiri.</li>
             <li data-i18n="decl_2">Penyelenggara tidak bertanggung jawab atas insiden atau kecelakaan selama event.</li>
             <li data-i18n="decl_3">Saya memastikan kondisi tubuh sehat dan layak menempuh jarak serta elevasi sesuai kategori.</li>
             <li data-i18n="decl_4">Saya menyetujui data aktivitas (Strava/GPS) digunakan untuk verifikasi, dokumentasi, dan publikasi event.</li>
             <li data-i18n="decl_5">Saya memahami karakteristik event dan menjunjung kejujuran data, disiplin rute dan waktu, serta sportivitas.</li>
           </ol>
-          <label style="border:1px solid var(--border);background:#fff;padding:10px;border-radius:8px;">
+          <label style="border:1.5px solid var(--border);background:#fff;padding:11px 12px;border-radius:10px;">
             <input type="checkbox" name="declaration_accepted" id="declCheck" required />
             <span style="font-weight:700;color:var(--text);" data-i18n="decl_cb">Saya telah membaca, memahami, dan menyetujui seluruh deklarasi.</span>
           </label>
@@ -638,6 +991,7 @@
     <span aria-hidden="true">💬</span>
     <span data-i18n="chat_admin">Chat Panitia</span>
   </a>
+
   <!-- Tombol Mengambang FAQ (pojok kanan bawah) -->
   <button type="button" class="faq-float" id="btnOpenFaq">
     <span aria-hidden="true">❓</span>
@@ -673,84 +1027,84 @@
     let isSubmitting = false;
 
     function downloadConsentTemplate(target = "primary") {
-  const isEn = localStorage.getItem("mm_lang") === "en";
-  const eventName = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
-  const participantName = target === "pair"
-    ? (document.getElementById("pairName")?.value.trim() || "....................................")
-    : (document.getElementById("fullName")?.value.trim() || "....................................");
-  const participantDob = target === "pair"
-    ? (document.getElementById("dobPair")?.value || "....................")
-    : (document.getElementById("dobPrimary")?.value || "....................");
-  const categoryName = selectedCategory?.name || "....................................";
+      const isEn = localStorage.getItem("mm_lang") === "en";
+      const eventName = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
+      const participantName = target === "pair"
+        ? (document.getElementById("pairName")?.value.trim() || "....................................")
+        : (document.getElementById("fullName")?.value.trim() || "....................................");
+      const participantDob = target === "pair"
+        ? (document.getElementById("dobPair")?.value || "....................")
+        : (document.getElementById("dobPrimary")?.value || "....................");
+      const categoryName = selectedCategory?.name || "....................................";
 
-  const html = isEn
-    ? `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Parental Consent Letter - ${eventName}</title>
-       <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
-       h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
-       table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
-       .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
-       <body>
-       <div class="no-print"><button onclick="window.print()">Print / Save as PDF</button></div>
-       <h2>PARENTAL / GUARDIAN CONSENT LETTER</h2>
-       <div class="sub">${eventName}</div>
-       <p>I, the undersigned below:</p>
-       <table>
-         <tr><td>Parent / Guardian Name</td><td>: ............................................................</td></tr>
-         <tr><td>ID / Passport Number</td><td>: ............................................................</td></tr>
-         <tr><td>Phone / WhatsApp</td><td>: ............................................................</td></tr>
-         <tr><td>Address</td><td>: ............................................................</td></tr>
-       </table>
-       <p>Hereby grant permission to my child / ward:</p>
-       <table>
-         <tr><td>Full Name</td><td>: ${participantName}</td></tr>
-         <tr><td>Date of Birth</td><td>: ${participantDob}</td></tr>
-         <tr><td>Event Category</td><td>: ${categoryName}</td></tr>
-       </table>
-       <p>to participate in <strong>${eventName}</strong>. I understand that this event is self-supported/unsupported and agree to abide by all safety rules, regulations, and committee decisions.</p>
-       <div class="sig">
-         <div>Participant,<br><br><br><br>( ${participantName} )</div>
-         <div>City, Date: ....................<br>Parent / Guardian,<br><br><br>( ............................ )</div>
-       </div></body></html>`
-    : `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Surat Izin Orang Tua - ${eventName}</title>
-       <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
-       h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
-       table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
-       .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
-       <body>
-       <div class="no-print"><button onclick="window.print()">Cetak / Simpan PDF</button></div>
-       <h2>SURAT KETERANGAN / IZIN ORANG TUA</h2>
-       <div class="sub">${eventName}</div>
-       <p>Saya yang bertanda tangan di bawah ini:</p>
-       <table>
-         <tr><td>Nama Orang Tua / Wali</td><td>: ............................................................</td></tr>
-         <tr><td>No. KTP / NIK</td><td>: ............................................................</td></tr>
-         <tr><td>No. WhatsApp / HP</td><td>: ............................................................</td></tr>
-         <tr><td>Alamat Lengkap</td><td>: ............................................................</td></tr>
-       </table>
-       <p>Dengan ini memberikan izin kepada anak / wali saya:</p>
-       <table>
-         <tr><td>Nama Lengkap</td><td>: ${participantName}</td></tr>
-         <tr><td>Tanggal Lahir</td><td>: ${participantDob}</td></tr>
-         <tr><td>Kategori Event</td><td>: ${categoryName}</td></tr>
-       </table>
-       <p>untuk mengikuti <strong>${eventName}</strong>. Saya memahami bahwa event ini bersifat self-supported/unsupported serta menyetujui seluruh aturan keselamatan dan keputusan panitia.</p>
-       <div class="sig">
-         <div>Peserta,<br><br><br><br>( ${participantName} )</div>
-         <div>Kota, Tgl: ....................<br>Orang Tua / Wali,<br><br><br>( ............................ )</div>
-       </div></body></html>`;
+      const html = isEn
+        ? `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Parental Consent Letter - ${eventName}</title>
+           <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
+           h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
+           table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
+           .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
+           <body>
+           <div class="no-print"><button onclick="window.print()">Print / Save as PDF</button></div>
+           <h2>PARENTAL / GUARDIAN CONSENT LETTER</h2>
+           <div class="sub">${eventName}</div>
+           <p>I, the undersigned below:</p>
+           <table>
+             <tr><td>Parent / Guardian Name</td><td>: ............................................................</td></tr>
+             <tr><td>ID / Passport Number</td><td>: ............................................................</td></tr>
+             <tr><td>Phone / WhatsApp</td><td>: ............................................................</td></tr>
+             <tr><td>Address</td><td>: ............................................................</td></tr>
+           </table>
+           <p>Hereby grant permission to my child / ward:</p>
+           <table>
+             <tr><td>Full Name</td><td>: ${participantName}</td></tr>
+             <tr><td>Date of Birth</td><td>: ${participantDob}</td></tr>
+             <tr><td>Event Category</td><td>: ${categoryName}</td></tr>
+           </table>
+           <p>to participate in <strong>${eventName}</strong>. I understand that this event is self-supported/unsupported and agree to abide by all safety rules, regulations, and committee decisions.</p>
+           <div class="sig">
+             <div>Participant,<br><br><br><br>( ${participantName} )</div>
+             <div>City, Date: ....................<br>Parent / Guardian,<br><br><br>( ............................ )</div>
+           </div></body></html>`
+        : `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Surat Izin Orang Tua - ${eventName}</title>
+           <style>body{font-family:Arial,sans-serif;max-width:720px;margin:32px auto;line-height:1.6;color:#111;padding:0 16px}
+           h2{text-align:center;margin-bottom:4px}.sub{text-align:center;font-size:13px;color:#555;margin-bottom:24px}
+           table{width:100%;border-collapse:collapse;margin:12px 0}td{padding:4px 0;vertical-align:top}td:first-child{width:210px}
+           .sig{margin-top:40px;display:flex;justify-content:space-between}.no-print{margin-bottom:20px;padding:10px;background:#f1f5f9;border-radius:8px;text-align:center}</style></head>
+           <body>
+           <div class="no-print"><button onclick="window.print()">Cetak / Simpan PDF</button></div>
+           <h2>SURAT KETERANGAN / IZIN ORANG TUA</h2>
+           <div class="sub">${eventName}</div>
+           <p>Saya yang bertanda tangan di bawah ini:</p>
+           <table>
+             <tr><td>Nama Orang Tua / Wali</td><td>: ............................................................</td></tr>
+             <tr><td>No. KTP / NIK</td><td>: ............................................................</td></tr>
+             <tr><td>No. WhatsApp / HP</td><td>: ............................................................</td></tr>
+             <tr><td>Alamat Lengkap</td><td>: ............................................................</td></tr>
+           </table>
+           <p>Dengan ini memberikan izin kepada anak / wali saya:</p>
+           <table>
+             <tr><td>Nama Lengkap</td><td>: ${participantName}</td></tr>
+             <tr><td>Tanggal Lahir</td><td>: ${participantDob}</td></tr>
+             <tr><td>Kategori Event</td><td>: ${categoryName}</td></tr>
+           </table>
+           <p>untuk mengikuti <strong>${eventName}</strong>. Saya memahami bahwa event ini bersifat self-supported/unsupported serta menyetujui seluruh aturan keselamatan dan keputusan panitia.</p>
+           <div class="sig">
+             <div>Peserta,<br><br><br><br>( ${participantName} )</div>
+             <div>Kota, Tgl: ....................<br>Orang Tua / Wali,<br><br><br>( ............................ )</div>
+           </div></body></html>`;
 
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = isEn
-    ? "Parental-Consent-Mangewumangatus.html"
-    : "Surat-Izin-Orang-Tua-Mangewumangatus.html";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = isEn
+        ? "Parental-Consent-Mangewumangatus.html"
+        : "Surat-Izin-Orang-Tua-Mangewumangatus.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
     const I18N = {
       id: {
@@ -832,7 +1186,8 @@
         slider_label: "Geser tombol ke kanan untuk Konfirmasi & Kirim →",
         btn_back: "Kembali Edit",
         wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran.",
-        faq_btn: "FAQ", faq_title: "FAQ — Tanya Jawab Pendaftaran",
+        faq_btn: "FAQ",
+        faq_title: "FAQ — Tanya Jawab Pendaftaran"
       },
       en: {
         subtitle: "Official Registration Form",
@@ -913,7 +1268,8 @@
         slider_label: "Slide right to Confirm & Submit →",
         btn_back: "Back to Edit",
         wa_msg: "Hello Mangewumangatus Committee, I need help with registration.",
-        faq_btn: "FAQ", faq_title: "FAQ — Registration Guide",
+        faq_btn: "FAQ",
+        faq_title: "FAQ — Registration Guide"
       }
     };
 
@@ -948,6 +1304,8 @@
         const base = waBtn.href.split("?")[0];
         waBtn.href = `${base}?text=${encodeURIComponent(dict.wa_msg)}`;
       }
+
+      if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
     }
 
     document.getElementById("eventTitle").textContent = window.EVENT_CONFIG?.EVENT_NAME || "Mangewumangatus 2027";
@@ -962,7 +1320,7 @@
       box.className = "alert " + (type === "success" ? "alert-success" : "alert-error");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    
+
     let faqPdfUrl = "";
 
     function scrollToField(targetEl, message) {
@@ -983,7 +1341,6 @@
       const empty = document.getElementById("faqEmptyState");
 
       if (faqPdfUrl) {
-        // Menggunakan Google Docs Viewer agar PDF bisa dibaca di browser HP
         const viewerUrl = `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(faqPdfUrl)}`;
         frame.src = viewerUrl;
         frame.classList.remove("hidden");
@@ -1246,74 +1603,75 @@
           return;
         }
         renderCategories();
-            } catch (err) {
+      } catch (err) {
         console.error("Load categories error:", err);
         listEl.innerHTML = `<div style='font-size:13px;color:var(--danger);'>Gagal memuat kategori: ${err.message}</div>`;
       }
     }
-    
-  function renderDynamicCategoryExtras(cat) {
-  const isEn = localStorage.getItem("mm_lang") === "en";
 
-  // 1. Desain Jersey & Size Chart
-  const mediaCard = document.getElementById("dynamicJerseyMedia");
-  const mediaGrid = document.getElementById("dynamicJerseyGrid");
-  const imgs = [];
-  if (cat.jersey_image_url) imgs.push({ src: cat.jersey_image_url, cap: isEn ? "Jersey Design" : "Desain Jersey" });
-  if (cat.size_chart_url) imgs.push({ src: cat.size_chart_url, cap: "Size Chart" });
+    function renderDynamicCategoryExtras(cat) {
+      const isEn = localStorage.getItem("mm_lang") === "en";
 
-  if (imgs.length > 0) {
-    mediaGrid.innerHTML = imgs.map((im) => `
-      <figure style="margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;text-align:center;background:#f8fafc;">
-        <a href="${im.src}" target="_blank" rel="noopener">
-          <img src="${im.src}" alt="${im.cap}" style="width:100%;height:auto;display:block;" />
-        </a>
-        <figcaption style="font-size:11.5px;color:var(--muted);padding:6px;font-weight:600;">
-          ${im.cap} (${isEn ? "click to zoom" : "klik untuk perbesar"})
-        </figcaption>
-      </figure>
-    `).join("");
-    mediaCard.classList.remove("hidden");
-  } else {
-    mediaGrid.innerHTML = "";
-    mediaCard.classList.add("hidden");
-  }
+      // 1. Desain Jersey & Size Chart
+      const mediaCard = document.getElementById("dynamicJerseyMedia");
+      const mediaGrid = document.getElementById("dynamicJerseyGrid");
+      const imgs = [];
+      if (cat.jersey_image_url) imgs.push({ src: cat.jersey_image_url, cap: isEn ? "Jersey Design" : "Desain Jersey" });
+      if (cat.size_chart_url) imgs.push({ src: cat.size_chart_url, cap: "Size Chart" });
 
-  // 2. Field Tambahan Dinamis (Terkunci per Kategori & Ikut Bahasa ID/EN)
-  const extraCard = document.getElementById("dynamicExtraSection");
-  const extraWrap = document.getElementById("dynamicExtraFields");
-  const extraList = Array.isArray(cat.extra_fields) ? cat.extra_fields : [];
-
-  if (extraList.length > 0) {
-    document.getElementById("dynamicExtraTitle").textContent =
-      `${isEn ? "Additional Info" : "Data Tambahan"} — ${cat.name}`;
-
-    extraWrap.innerHTML = extraList.map((f) => {
-      const displayLabel = isEn && f.label_en ? f.label_en : f.label;
-      const displayPlaceholder = isEn && f.placeholder_en ? f.placeholder_en : (f.placeholder || "");
-      const reqMark = f.required ? " *" : "";
-      const reqAttr = f.required ? "required" : "";
-      const inputName = `extra_${f.name}`;
-      let control = "";
-
-      if (f.type === "textarea") {
-        control = `<textarea name="${inputName}" data-extra-key="${f.name}" rows="2" placeholder="${displayPlaceholder}" ${reqAttr}></textarea>`;
-      } else if (f.type === "select") {
-        const opts = (f.options || []).map((o) => `<option value="${o}">${o}</option>`).join("");
-        control = `<select name="${inputName}" data-extra-key="${f.name}" ${reqAttr}><option value="">${isEn ? "Select..." : "Pilih..."}</option>${opts}</select>`;
+      if (imgs.length > 0) {
+        mediaGrid.innerHTML = imgs.map((im) => `
+          <figure style="margin:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;text-align:center;background:#f8fafc;">
+            <a href="${im.src}" target="_blank" rel="noopener">
+              <img src="${im.src}" alt="${im.cap}" style="width:100%;height:auto;display:block;" />
+            </a>
+            <figcaption style="font-size:11.5px;color:var(--muted);padding:8px;font-weight:600;">
+              ${im.cap} (${isEn ? "click to zoom" : "klik untuk perbesar"})
+            </figcaption>
+          </figure>
+        `).join("");
+        mediaCard.classList.remove("hidden");
       } else {
-        const t = f.type === "number" ? "number" : "text";
-        control = `<input type="${t}" name="${inputName}" data-extra-key="${f.name}" placeholder="${displayPlaceholder}" ${reqAttr} />`;
+        mediaGrid.innerHTML = "";
+        mediaCard.classList.add("hidden");
       }
-      return `<div class="field"><label>${displayLabel}${reqMark}</label>${control}</div>`;
-    }).join("");
-    extraCard.classList.remove("hidden");
-  } else {
-    extraWrap.innerHTML = "";
-    extraCard.classList.add("hidden");
-  }
-}
- 
+
+      // 2. Field Tambahan Dinamis (2 Kolom, textarea full lebar)
+      const extraCard = document.getElementById("dynamicExtraSection");
+      const extraWrap = document.getElementById("dynamicExtraFields");
+      const extraList = Array.isArray(cat.extra_fields) ? cat.extra_fields : [];
+
+      if (extraList.length > 0) {
+        document.getElementById("dynamicExtraTitle").textContent =
+          `${isEn ? "Additional Info" : "Data Tambahan"} — ${cat.name}`;
+
+        extraWrap.innerHTML = extraList.map((f) => {
+          const displayLabel = isEn && f.label_en ? f.label_en : f.label;
+          const displayPlaceholder = isEn && f.placeholder_en ? f.placeholder_en : (f.placeholder || "");
+          const reqMark = f.required ? " *" : "";
+          const reqAttr = f.required ? "required" : "";
+          const inputName = `extra_${f.name}`;
+          const spanClass = f.type === "textarea" ? " full-span" : "";
+          let control = "";
+
+          if (f.type === "textarea") {
+            control = `<textarea name="${inputName}" data-extra-key="${f.name}" rows="2" placeholder="${displayPlaceholder}" ${reqAttr}></textarea>`;
+          } else if (f.type === "select") {
+            const opts = (f.options || []).map((o) => `<option value="${o}">${o}</option>`).join("");
+            control = `<select name="${inputName}" data-extra-key="${f.name}" ${reqAttr}><option value="">${isEn ? "Select..." : "Pilih..."}</option>${opts}</select>`;
+          } else {
+            const tType = f.type === "number" ? "number" : "text";
+            control = `<input type="${tType}" name="${inputName}" data-extra-key="${f.name}" placeholder="${displayPlaceholder}" ${reqAttr} />`;
+          }
+          return `<div class="field${spanClass}"><label>${displayLabel}${reqMark}</label>${control}</div>`;
+        }).join("");
+        extraCard.classList.remove("hidden");
+      } else {
+        extraWrap.innerHTML = "";
+        extraCard.classList.add("hidden");
+      }
+    }
+
     function renderCategories() {
       const listEl = document.getElementById("catList");
       listEl.innerHTML = "";
@@ -1335,8 +1693,8 @@
     }
 
     function selectCategory(cat, activeLabel) {
-      renderDynamicCategoryExtras(cat);
       selectedCategory = cat;
+      renderDynamicCategoryExtras(cat);
       document.querySelectorAll(".cat-item").forEach((el) => el.classList.remove("selected"));
       activeLabel.classList.add("selected");
 
@@ -1365,7 +1723,7 @@
     }
 
     // ---------- REVIEW MODAL & SLIDE TO CONFIRM ----------
-      function validateAllBeforeModal() {
+    function validateAllBeforeModal() {
       hideAlert();
       if (!selectedCategory) {
         scrollToField("catList", "Silakan pilih kategori event terlebih dahulu.");
@@ -1482,37 +1840,37 @@
       const isEn = String(t("slider_label") || "").toLowerCase().includes("slide");
 
       const rows = [
-          [isEn ? "Category" : "Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
-          [isEn ? "Total Fee" : "Total Biaya", grandTotal === 0 ? (isEn ? "FREE (Rp0)" : "GRATIS (Rp0)") : formatRupiah(grandTotal)],
-          [isEn ? "Participant Name" : "Nama Peserta", document.getElementById("fullName").value.trim()],
-          ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
-          ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
-          [isEn ? "DOB / Age" : "Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} ${isEn ? "yrs" : "thn"})`],
-          [isEn ? "Domicile" : "Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`],
-        ];
+        [isEn ? "Category" : "Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
+        [isEn ? "Total Fee" : "Total Biaya", grandTotal === 0 ? (isEn ? "FREE (Rp0)" : "GRATIS (Rp0)") : formatRupiah(grandTotal)],
+        [isEn ? "Participant Name" : "Nama Peserta", document.getElementById("fullName").value.trim()],
+        ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
+        ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
+        [isEn ? "DOB / Age" : "Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} ${isEn ? "yrs" : "thn"})`],
+        [isEn ? "Domicile" : "Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`]
+      ];
 
-        if (selectedCategory.is_pair) {
-          rows.push([
-            isKidCategory()
-              ? (isEn ? "Child's Name" : "Nama Anak")
-              : (isEn ? "Partner's Name" : "Nama Pasangan"),
-            document.getElementById("pairName").value.trim()
-          ]);
-        }
-        if (stravaVal) rows.push(["Strava", stravaVal]);
-        if (igVal) rows.push(["Instagram", igVal]);
-        if (insuranceVal) rows.push([isEn ? "Insurance" : "Asuransi", insuranceVal]);
-        if (optCost > 0) {
-          rows.push([
-            isEn ? "Optional Jersey" : "Jersey Opsional",
-            `${document.getElementById("optJerseyGender").value} - ${document.getElementById("optJerseySize").value} (${formatRupiah(optCost)})`
-          ]);
-        }
-        if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
-          rows.push([isEn ? "Transfer Proof" : "Bukti Transfer", proofFile.name]);
-        }
-        if (consentPFile) rows.push([isEn ? "Parent Consent" : "Surat Izin Ortu", consentPFile.name]);
-        if (consentQFile) rows.push([isEn ? "Partner Parent Consent" : "Izin Ortu Pasangan", consentQFile.name]);
+      if (selectedCategory.is_pair) {
+        rows.push([
+          isKidCategory()
+            ? (isEn ? "Child's Name" : "Nama Anak")
+            : (isEn ? "Partner's Name" : "Nama Pasangan"),
+          document.getElementById("pairName").value.trim()
+        ]);
+      }
+      if (stravaVal) rows.push(["Strava", stravaVal]);
+      if (igVal) rows.push(["Instagram", igVal]);
+      if (insuranceVal) rows.push([isEn ? "Insurance" : "Asuransi", insuranceVal]);
+      if (optCost > 0) {
+        rows.push([
+          isEn ? "Optional Jersey" : "Jersey Opsional",
+          `${document.getElementById("optJerseyGender").value} - ${document.getElementById("optJerseySize").value} (${formatRupiah(optCost)})`
+        ]);
+      }
+      if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
+        rows.push([isEn ? "Transfer Proof" : "Bukti Transfer", proofFile.name]);
+      }
+      if (consentPFile) rows.push([isEn ? "Parent Consent" : "Surat Izin Ortu", consentPFile.name]);
+      if (consentQFile) rows.push([isEn ? "Partner Parent Consent" : "Izin Ortu Pasangan", consentQFile.name]);
 
       document.getElementById("reviewTable").innerHTML = rows
         .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
@@ -1555,7 +1913,7 @@
 
         const extra_data = {};
         document.querySelectorAll("[data-extra-key]").forEach((el) => {
-        extra_data[el.dataset.extraKey] = el.value.trim();
+          extra_data[el.dataset.extraKey] = el.value.trim();
         });
         formData.set("extra_data", JSON.stringify(extra_data));
 
@@ -1638,12 +1996,11 @@
     document.getElementById("optJerseySize").addEventListener("change", refreshSummaryBox);
 
     document.getElementById("btnOpenFaq").addEventListener("click", () => {
-    document.getElementById("faqModal").classList.remove("hidden");
+      document.getElementById("faqModal").classList.remove("hidden");
     });
     document.getElementById("btnCloseFaq").addEventListener("click", () => {
-    document.getElementById("faqModal").classList.add("hidden");
+      document.getElementById("faqModal").classList.add("hidden");
     });
-
 
     setLanguage(localStorage.getItem("mm_lang") || "id");
     loadProvinces();
