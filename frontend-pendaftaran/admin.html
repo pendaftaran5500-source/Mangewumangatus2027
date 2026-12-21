@@ -1016,7 +1016,7 @@
   const group = table === "registrations_summit" ? "summit" : "regular";
 
   try {
-    const res = await fetch(`${API_BASE}/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
+    const res = await fetch(`${base}/api/admin/registrations/${encodeURIComponent(table)}/${encodeURIComponent(regId)}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${adminToken}`
