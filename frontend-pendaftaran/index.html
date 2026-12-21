@@ -1479,7 +1479,7 @@
       const igVal = document.getElementById("igInput").value.trim();
       const insuranceVal = document.getElementById("insuranceInput").value.trim();
 
-      const isEn = (typeof currentLang !== "undefined" ? currentLang : (typeof lang !== "undefined" ? lang : "id")) === "en";
+      const isEn = String(t("slider_label") || "").toLowerCase().includes("slide");
 
       const rows = [
           [isEn ? "Category" : "Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
