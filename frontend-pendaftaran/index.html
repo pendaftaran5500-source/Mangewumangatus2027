@@ -1389,17 +1389,6 @@
         return false;
       }
 
-      let ok = true;
-      ok = setFieldError("waPrimary", "errWaPrimary", validatePhone(document.getElementById("waPrimary").value)) && ok;
-      ok = setFieldError("dobPrimary", "errDobPrimary", validateDob(document.getElementById("dobPrimary").value, 2022)) && ok;
-      ok = setFieldError("emailPrimary", "errEmailPrimary", validateEmail(document.getElementById("emailPrimary").value)) && ok;
-      ok = setFieldError("waEmergency", "errWaEmergency", validatePhone(document.getElementById("waEmergency").value)) && ok;
-
-      if (!document.getElementById("provPrimary").value || !document.getElementById("cityPrimary").value || !document.getElementById("addrPrimary").value.trim()) {
-        showAlert("Provinsi, Kabupaten/Kota, dan Alamat lengkap wajib diisi.");
-        return false;
-      }
-
       const ageP = calcAgeAtEvent(document.getElementById("dobPrimary").value);
       if (!isKidCategory() && ageP !== null && ageP <= ADULT_AGE_LIMIT) {
         const errConsentP = validateFile(document.getElementById("consentPrimaryFile"), "Surat Izin Orang Tua (Peserta Utama)");
@@ -1636,9 +1625,9 @@
 
 
     setLanguage(localStorage.getItem("mm_lang") || "id");
-    if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
     loadProvinces();
     loadCategories();
+    if (selectedCategory) renderDynamicCategoryExtras(selectedCategory);
   </script>
 </body>
 </html>
