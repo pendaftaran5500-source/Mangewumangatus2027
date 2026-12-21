@@ -195,6 +195,16 @@
       </div>
     </div>
   </div>
+  
+        <div class="card">
+        <h2>Pengaturan FAQ (File PDF)</h2>
+        <div class="field">
+          <label>Link Publik File PDF FAQ</label>
+          <input type="url" id="faqPdfInput" placeholder="https://.../faq-mangewumangatus.pdf" />
+          <div class="hint">Unggah file PDF ke Supabase Storage, GitHub, atau cloud publik lainnya, lalu tempel link PDF-nya di sini.</div>
+        </div>
+        <button type="button" class="btn btn-primary" id="btnSaveFaq">Simpan Link FAQ PDF</button>
+      </div>
 
   <!-- MODAL TAMBAH / EDIT KATEGORI -->
   <div id="catModal" class="modal-backdrop hidden">
@@ -707,6 +717,24 @@
     options: []
     });
     renderExtraFieldsEditor();
+    });
+    
+    document.getElementById("btnSaveFaq").addEventListener("click", async () => {
+      hideAlert();
+      const url = document.getElementById("faqPdfInput").value.trim();
+      if (url && !/^https?:\/\//i.test(url)) {
+        showAlert("Link PDF FAQ harus diawali http:// atau https://");
+        return;
+      }
+      try {
+        await adminFetch("/api/admin/settings", {
+          method: "PATCH",
+          body: JSON.stringify({ faq_pdf_url: url })
+        });
+        showAlert("Link PDF FAQ berhasil disimpan.", "success");
+      } catch (err) {
+        showAlert("Gagal menyimpan FAQ PDF: " + err.message);
+      }
     });
 
     if (getAdminKey()) {
