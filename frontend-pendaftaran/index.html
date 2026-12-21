@@ -711,18 +711,40 @@
 
         <div class="row-2">
           <div class="field">
-            <label data-i18n="lbl_prov">Provinsi *</label>
-            <select name="province" id="provPrimary" required>
-              <option value="" data-i18n="opt_prov_loading">Memuat provinsi...</option>
-            </select>
-          </div>
-          <div class="field">
-            <label data-i18n="lbl_city">Kabupaten / Kota *</label>
-            <select name="city" id="cityPrimary" required disabled>
-              <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
-            </select>
-          </div>
-        </div>
+  <label data-i18n="lbl_country">Negara *</label>
+  <select name="country" id="countryPrimary" required>
+    <option value="Indonesia" selected>Indonesia</option>
+  </select>
+</div>
+
+<!-- Muncul jika Negara = Indonesia -->
+<div class="row-2" id="domicileIdPrimary">
+  <div class="field">
+    <label data-i18n="lbl_prov">Provinsi *</label>
+    <select name="province" id="provPrimary" required>
+      <option value="" data-i18n="opt_prov_loading">Memuat provinsi...</option>
+    </select>
+  </div>
+  <div class="field">
+    <label data-i18n="lbl_city">Kabupaten / Kota *</label>
+    <select name="city" id="cityPrimary" required disabled>
+      <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
+    </select>
+  </div>
+</div>
+
+<!-- Muncul jika Negara != Indonesia -->
+<div class="row-2 hidden" id="domicileIntlPrimary">
+  <div class="field">
+    <label data-i18n="lbl_state_intl">State / Province *</label>
+    <input type="text" id="provIntlPrimary" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
+  </div>
+  <div class="field">
+    <label data-i18n="lbl_city_intl">City *</label>
+    <input type="text" id="cityIntlPrimary" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
+  </div>
+</div>
+
 
         <div class="field">
           <label data-i18n="lbl_address">Alamat Lengkap *</label>
@@ -792,26 +814,38 @@
         </div>
 
         <div id="pairAddressFields">
-          <div class="row-2">
-            <div class="field">
-              <label data-i18n="lbl_pair_prov">Provinsi Pasangan *</label>
-              <select name="pair_province" id="provPair">
-                <option value="" data-i18n="opt_prov_select">Pilih provinsi...</option>
-              </select>
-            </div>
-            <div class="field">
-              <label data-i18n="lbl_pair_city">Kabupaten / Kota Pasangan *</label>
-              <select name="pair_city" id="cityPair" disabled>
-                <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
-              </select>
-            </div>
+          <div class="field">
+          <label data-i18n="lbl_pair_country">Negara Pasangan *</label>
+          <select name="pair_country" id="countryPair">
+          <option value="Indonesia" selected>Indonesia</option>
+          </select>
+          </div>
+
+          <div class="row-2" id="domicileIdPair">
+          <div class="field">
+          <label data-i18n="lbl_pair_prov">Provinsi Pasangan *</label>
+          <select name="pair_province" id="provPair">
+          <option value="" data-i18n="opt_prov_select">Pilih provinsi...</option>
+          </select>
           </div>
           <div class="field">
-            <label data-i18n="lbl_pair_address">Alamat Lengkap Pasangan *</label>
-            <textarea name="pair_address" id="addrPair" rows="2"></textarea>
+          <label data-i18n="lbl_pair_city">Kabupaten / Kota Pasangan *</label>
+          <select name="pair_city" id="cityPair" disabled>
+          <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
+          </select>
           </div>
-        </div>
-      </div>
+          </div>
+
+          <div class="row-2 hidden" id="domicileIntlPair">
+          <div class="field">
+          <label data-i18n="lbl_pair_state_intl">State / Province Pasangan *</label>
+          <input type="text" id="provIntlPair" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
+          </div>
+          <div class="field">
+          <label data-i18n="lbl_pair_city_intl">City Pasangan *</label>
+          <input type="text" id="cityIntlPair" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
+          </div>
+          </div>
 
       <!-- 4. Kontak Darurat -->
       <div class="card">
@@ -1187,7 +1221,16 @@
         btn_back: "Kembali Edit",
         wa_msg: "Halo Panitia Mangewumangatus, saya butuh bantuan terkait pendaftaran.",
         faq_btn: "FAQ",
-        faq_title: "FAQ — Tanya Jawab Pendaftaran"
+        faq_title: "FAQ — Tanya Jawab Pendaftaran",
+        lbl_country: "Negara *",
+        lbl_state_intl: "State / Province *",
+        ph_state_intl: "Contoh: Selangor / Central Region",
+        lbl_city_intl: "City *",
+        ph_city_intl: "Contoh: Kuala Lumpur / Singapore",
+        lbl_pair_country: "Negara Pasangan *",
+        lbl_pair_state_intl: "State / Province Pasangan *",
+        lbl_pair_city_intl: "City Pasangan *",
+
       },
       en: {
         subtitle: "Official Registration Form",
@@ -1269,7 +1312,15 @@
         btn_back: "Back to Edit",
         wa_msg: "Hello Mangewumangatus Committee, I need help with registration.",
         faq_btn: "FAQ",
-        faq_title: "FAQ — Registration Guide"
+        faq_title: "FAQ — Registration Guide",
+        lbl_country: "Country *",
+        lbl_state_intl: "State / Province *",
+        ph_state_intl: "e.g. Selangor / Central Region",
+        lbl_city_intl: "City *",
+        ph_city_intl: "e.g. Kuala Lumpur / Singapore",
+        lbl_pair_country: "Partner Country *",
+        lbl_pair_state_intl: "Partner State / Province *",
+        lbl_pair_city_intl: "Partner City *",
       }
     };
 
@@ -1515,6 +1566,75 @@
       throw lastErr || new Error("Semua endpoint wilayah gagal.");
     }
 
+    async function loadCountries() {
+  const selP = document.getElementById("countryPrimary");
+  const selQ = document.getElementById("countryPair");
+  const fallback = [
+    "Indonesia", "Malaysia", "Singapore", "Australia",
+    "Japan", "Thailand", "Philippines", "United Kingdom",
+    "United States", "Other"
+  ];
+
+  let list = fallback;
+  try {
+    const res = await fetch("https://restcountries.com/v3.1/all?fields=name,cca2");
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        list = data
+          .map((c) => c.name?.common)
+          .filter(Boolean)
+          .sort((a, b) => a.localeCompare(b));
+      }
+    }
+  } catch (err) {
+    console.warn("API negara gagal, memakai daftar cadangan:", err);
+  }
+
+  const opts = list
+    .map((name) => `<option value="${name}" ${name === "Indonesia" ? "selected" : ""}>${name}</option>`)
+    .join("");
+  if (selP) selP.innerHTML = opts;
+  if (selQ) selQ.innerHTML = opts;
+}
+
+function toggleCountryFields(prefix) {
+  const isPair = prefix === "Pair";
+  const countryEl = document.getElementById(isPair ? "countryPair" : "countryPrimary");
+  const idWrap = document.getElementById(isPair ? "domicileIdPair" : "domicileIdPrimary");
+  const intlWrap = document.getElementById(isPair ? "domicileIntlPair" : "domicileIntlPrimary");
+  if (!countryEl || !idWrap || !intlWrap) return;
+
+  const isID = countryEl.value === "Indonesia";
+  idWrap.classList.toggle("hidden", !isID);
+  intlWrap.classList.toggle("hidden", isID);
+
+  // Atur required hanya untuk input yang aktif (peserta utama)
+  if (!isPair) {
+    document.getElementById("provPrimary").required = isID;
+    document.getElementById("cityPrimary").required = isID;
+    document.getElementById("provIntlPrimary").required = !isID;
+    document.getElementById("cityIntlPrimary").required = !isID;
+  }
+}
+
+function getSelectedLocation(prefix) {
+  const isPair = prefix === "Pair";
+  const country = document.getElementById(isPair ? "countryPair" : "countryPrimary")?.value || "Indonesia";
+  if (country === "Indonesia") {
+    return {
+      country,
+      province: document.getElementById(isPair ? "provPair" : "provPrimary")?.value || "",
+      city: document.getElementById(isPair ? "cityPair" : "cityPrimary")?.value || ""
+    };
+  }
+  return {
+    country,
+    province: (document.getElementById(isPair ? "provIntlPair" : "provIntlPrimary")?.value || "").trim(),
+    city: (document.getElementById(isPair ? "cityIntlPair" : "cityIntlPrimary")?.value || "").trim()
+  };
+}
+
     async function loadProvinces() {
       const provP = document.getElementById("provPrimary");
       const provQ = document.getElementById("provPair");
@@ -1748,14 +1868,12 @@
         return false;
       }
 
-      if (!document.getElementById("provPrimary").value) {
-        scrollToField("provPrimary", "Provinsi wajib dipilih.");
+      const locQ = getSelectedLocation("Pair");
+        if (!locQ.province || !locQ.city || !document.getElementById("addrPair").value.trim()) {
+        showAlert("Provinsi/State, Kota/City, dan Alamat pasangan wajib diisi.");
         return false;
-      }
-      if (!document.getElementById("cityPrimary").value) {
-        scrollToField("cityPrimary", "Kabupaten/Kota wajib dipilih.");
-        return false;
-      }
+        }
+      
       if (!document.getElementById("addrPrimary").value.trim()) {
         scrollToField("addrPrimary", "Alamat lengkap wajib diisi.");
         return false;
@@ -1780,11 +1898,13 @@
 
         if (!isKidCategory()) {
           ok = setFieldError("waPair", "errWaPair", validatePhone(document.getElementById("waPair").value)) && ok;
-          if (!document.getElementById("provPair").value || !document.getElementById("cityPair").value || !document.getElementById("addrPair").value.trim()) {
-            showAlert("Provinsi, Kabupaten/Kota, dan Alamat pasangan wajib diisi.");
-            return false;
-          }
-          const ageQ = calcAgeAtEvent(document.getElementById("dobPair").value);
+        const locQ = getSelectedLocation("Pair");
+        if (!locQ.province || !locQ.city || !document.getElementById("addrPair").value.trim()) {
+        showAlert("Provinsi/State, Kota/City, dan Alamat pasangan wajib diisi.");
+        return false;
+        }
+
+        const ageQ = calcAgeAtEvent(document.getElementById("dobPair").value);
           if (ageQ !== null && ageQ <= ADULT_AGE_LIMIT) {
             const errConsentQ = validateFile(document.getElementById("consentPairFile"), "Surat Izin Orang Tua (Pasangan)");
             if (errConsentQ) {
@@ -1836,6 +1956,7 @@
       const stravaVal = document.getElementById("stravaInput").value.trim();
       const igVal = document.getElementById("igInput").value.trim();
       const insuranceVal = document.getElementById("insuranceInput").value.trim();
+      const locP = getSelectedLocation("Primary");
 
       const isEn = String(t("slider_label") || "").toLowerCase().includes("slide");
 
@@ -1847,6 +1968,7 @@
         ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
         [isEn ? "DOB / Age" : "Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} ${isEn ? "yrs" : "thn"})`],
         [isEn ? "Domicile" : "Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`]
+        [isEn ? "Domicile" : "Domisili", `${locP.city}, ${locP.province}, ${locP.country}`]
       ];
 
       if (selectedCategory.is_pair) {
@@ -1916,6 +2038,17 @@
           extra_data[el.dataset.extraKey] = el.value.trim();
         });
         formData.set("extra_data", JSON.stringify(extra_data));
+        const locP = getSelectedLocation("Primary");
+        formData.set("country", locP.country);
+        formData.set("province", locP.province);
+        formData.set("city", locP.city);
+
+        if (selectedCategory.is_pair && !isKidCategory()) {
+        const locQ = getSelectedLocation("Pair");
+        formData.set("pair_country", locQ.country);
+        formData.set("pair_province", locQ.province);
+        formData.set("pair_city", locQ.city);
+        }
 
         const res = await fetch(apiUrl(EVENT_CONFIG.ENDPOINTS.REGISTER), {
           method: "POST",
@@ -2001,6 +2134,11 @@
     document.getElementById("btnCloseFaq").addEventListener("click", () => {
       document.getElementById("faqModal").classList.add("hidden");
     });
+    document.getElementById("countryPrimary").addEventListener("change", () => toggleCountryFields("Primary"));
+      document.getElementById("countryPair").addEventListener("change", () => toggleCountryFields("Pair"));
+
+    loadCountries();
+
 
     setLanguage(localStorage.getItem("mm_lang") || "id");
     loadProvinces();
