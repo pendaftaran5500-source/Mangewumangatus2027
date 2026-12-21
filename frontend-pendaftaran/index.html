@@ -1193,38 +1193,7 @@
     extraCard.classList.add("hidden");
   }
 }
-
-  // 2. Field Tambahan Dinamis (Terkunci per Kategori)
-  const extraCard = document.getElementById("dynamicExtraSection");
-  const extraWrap = document.getElementById("dynamicExtraFields");
-  const extraList = Array.isArray(cat.extra_fields) ? cat.extra_fields : [];
-
-  if (extraList.length > 0) {
-    document.getElementById("dynamicExtraTitle").textContent = `Data Tambahan — ${cat.name}`;
-    extraWrap.innerHTML = extraList.map((f) => {
-      const reqMark = f.required ? " *" : "";
-      const reqAttr = f.required ? "required" : "";
-      const inputName = `extra_${f.name}`;
-      let control = "";
-
-      if (f.type === "textarea") {
-        control = `<textarea name="${inputName}" data-extra-key="${f.name}" rows="2" placeholder="${f.placeholder || ""}" ${reqAttr}></textarea>`;
-      } else if (f.type === "select") {
-        const opts = (f.options || []).map((o) => `<option value="${o}">${o}</option>`).join("");
-        control = `<select name="${inputName}" data-extra-key="${f.name}" ${reqAttr}><option value="">Pilih...</option>${opts}</select>`;
-      } else {
-        const t = f.type === "number" ? "number" : "text";
-        control = `<input type="${t}" name="${inputName}" data-extra-key="${f.name}" placeholder="${f.placeholder || ""}" ${reqAttr} />`;
-      }
-      return `<div class="field"><label>${f.label}${reqMark}</label>${control}</div>`;
-    }).join("");
-    extraCard.classList.remove("hidden");
-  } else {
-    extraWrap.innerHTML = "";
-    extraCard.classList.add("hidden");
-  }
-}
-  
+ 
     function renderCategories() {
       const listEl = document.getElementById("catList");
       listEl.innerHTML = "";
