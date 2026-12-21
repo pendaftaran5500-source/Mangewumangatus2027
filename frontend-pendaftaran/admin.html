@@ -496,9 +496,25 @@
           </div>
           <div class="row-2">
             <div class="field">
-              <label>Label Pertanyaan *</label>
+              <label>Label Pertanyaan (ID) *</label>
               <input type="text" data-key="label" data-idx="${idx}" value="${item.label || ""}" placeholder="Contoh: Link Strava 200KM" required />
             </div>
+            <div class="field">
+              <label>Label Pertanyaan (EN) <span style="font-weight:400;color:var(--muted);">(opsional)</span></label>
+              <input type="text" data-key="label_en" data-idx="${idx}" value="${item.label_en || ""}" placeholder="Example: 200KM Strava Link" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Placeholder (ID)</label>
+              <input type="text" data-key="placeholder" data-idx="${idx}" value="${item.placeholder || ""}" placeholder="Contoh: https://strava.app.link/..." />
+            </div>
+            <div class="field">
+              <label>Placeholder (EN) <span style="font-weight:400;color:var(--muted);">(opsional)</span></label>
+              <input type="text" data-key="placeholder_en" data-idx="${idx}" value="${item.placeholder_en || ""}" placeholder="Example: https://strava.app.link/..." />
+            </div>
+          </div>
+          <div class="row-2">
             <div class="field">
               <label>Tipe Input</label>
               <select data-key="type" data-idx="${idx}">
@@ -508,15 +524,9 @@
                 <option value="select" ${item.type === "select" ? "selected" : ""}>Pilihan Dropdown (select)</option>
               </select>
             </div>
-          </div>
-          <div class="row-2">
             <div class="field">
               <label>Key Unik (name)</label>
               <input type="text" data-key="name" data-idx="${idx}" value="${item.name || ""}" placeholder="otomatis dari label" />
-            </div>
-            <div class="field">
-              <label>Placeholder / Petunjuk</label>
-              <input type="text" data-key="placeholder" data-idx="${idx}" value="${item.placeholder || ""}" placeholder="Contoh: https://strava.app.link/..." />
             </div>
           </div>
           <div class="field ${item.type === "select" ? "" : "hidden"}" data-options-wrap="${idx}">
@@ -596,14 +606,16 @@
       const btn = document.getElementById("btnSaveCat");
       btn.disabled = true;
 
-      const cleanedExtra = draftExtraFields
+    const cleanedExtra = draftExtraFields
         .filter((f) => String(f.label || "").trim() !== "")
         .slice(0, MAX_EXTRA_FIELDS)
         .map((f, idx) => ({
           name: slugifyFieldName(f.name || f.label) || `field_${idx + 1}`,
           label: String(f.label).trim(),
+          label_en: String(f.label_en || "").trim(),
           type: ["text", "textarea", "number", "select"].includes(f.type) ? f.type : "text",
           placeholder: String(f.placeholder || "").trim(),
+          placeholder_en: String(f.placeholder_en || "").trim(),
           required: Boolean(f.required),
           ...(f.type === "select" ? { options: Array.isArray(f.options) ? f.options : [] } : {})
         }));
@@ -683,9 +695,18 @@
     document.getElementById("fJerseyImg").addEventListener("input", () => updateImgPreview("fJerseyImg", "prevJerseyImg"));
     document.getElementById("fSizeChartImg").addEventListener("input", () => updateImgPreview("fSizeChartImg", "prevSizeChartImg"));
     document.getElementById("btnAddExtra").addEventListener("click", () => {
-      if (draftExtraFields.length >= MAX_EXTRA_FIELDS) return;
-      draftExtraFields.push({ name: "", label: "", type: "text", placeholder: "", required: false, options: [] });
-      renderExtraFieldsEditor();
+    if (draftExtraFields.length >= MAX_EXTRA_FIELDS) return;
+    draftExtraFields.push({
+    name: "",
+    label: "",
+    label_en: "",
+    type: "text",
+    placeholder: "",
+    placeholder_en: "",
+    required: false,
+    options: []
+    });
+    renderExtraFieldsEditor();
     });
 
     if (getAdminKey()) {
