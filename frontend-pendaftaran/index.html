@@ -703,48 +703,46 @@
           </div>
         </div>
 
-        <div class="field">
+                <div class="field">
           <label data-i18n="lbl_email">Email Aktif *</label>
           <input type="email" name="email" id="emailPrimary" placeholder="nama@email.com" data-i18n-ph="ph_email" required />
           <div class="err-text hidden" id="errEmailPrimary"></div>
         </div>
 
-        <div class="row-2">
+        <div class="field">
+          <label data-i18n="lbl_country">Negara *</label>
+          <select name="country" id="countryPrimary" required>
+            <option value="Indonesia" selected>Indonesia</option>
+          </select>
+        </div>
+
+        <!-- Muncul jika Negara = Indonesia -->
+        <div class="row-2" id="domicileIdPrimary">
           <div class="field">
-  <label data-i18n="lbl_country">Negara *</label>
-  <select name="country" id="countryPrimary" required>
-    <option value="Indonesia" selected>Indonesia</option>
-  </select>
-</div>
+            <label data-i18n="lbl_prov">Provinsi *</label>
+            <select name="province" id="provPrimary" required>
+              <option value="" data-i18n="opt_prov_loading">Memuat provinsi...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_city">Kabupaten / Kota *</label>
+            <select name="city" id="cityPrimary" required disabled>
+              <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
+            </select>
+          </div>
+        </div>
 
-<!-- Muncul jika Negara = Indonesia -->
-<div class="row-2" id="domicileIdPrimary">
-  <div class="field">
-    <label data-i18n="lbl_prov">Provinsi *</label>
-    <select name="province" id="provPrimary" required>
-      <option value="" data-i18n="opt_prov_loading">Memuat provinsi...</option>
-    </select>
-  </div>
-  <div class="field">
-    <label data-i18n="lbl_city">Kabupaten / Kota *</label>
-    <select name="city" id="cityPrimary" required disabled>
-      <option value="" data-i18n="opt_city_first">Pilih provinsi dulu</option>
-    </select>
-  </div>
-</div>
-
-<!-- Muncul jika Negara != Indonesia -->
-<div class="row-2 hidden" id="domicileIntlPrimary">
-  <div class="field">
-    <label data-i18n="lbl_state_intl">State / Province *</label>
-    <input type="text" id="provIntlPrimary" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
-  </div>
-  <div class="field">
-    <label data-i18n="lbl_city_intl">City *</label>
-    <input type="text" id="cityIntlPrimary" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
-  </div>
-</div>
-
+        <!-- Muncul jika Negara != Indonesia -->
+        <div class="row-2 hidden" id="domicileIntlPrimary">
+          <div class="field">
+            <label data-i18n="lbl_state_intl">State / Province *</label>
+            <input type="text" id="provIntlPrimary" placeholder="Contoh: Selangor / Central Region" data-i18n-ph="ph_state_intl" />
+          </div>
+          <div class="field">
+            <label data-i18n="lbl_city_intl">City *</label>
+            <input type="text" id="cityIntlPrimary" placeholder="Contoh: Kuala Lumpur / Singapore" data-i18n-ph="ph_city_intl" />
+          </div>
+        </div>
 
         <div class="field">
           <label data-i18n="lbl_address">Alamat Lengkap *</label>
@@ -774,6 +772,7 @@
           <input type="text" name="insurance" id="insuranceInput" placeholder="Contoh: BPJS Kesehatan / Prudential / Tidak ada" data-i18n-ph="ph_insurance" />
         </div>
       </div>
+
 
       <!-- 3. Data Pasangan / Anak (muncul otomatis jika is_pair = true) -->
       <div id="pairSection" class="card hidden">
