@@ -1479,17 +1479,17 @@
       const igVal = document.getElementById("igInput").value.trim();
       const insuranceVal = document.getElementById("insuranceInput").value.trim();
 
-      const rows = [
-        ["Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
-        ["Total Biaya", grandTotal === 0 ? "GRATIS (Rp0)" : formatRupiah(grandTotal)],
-        ["Nama Peserta", document.getElementById("fullName").value.trim()],
-        ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
-        ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
-        ["Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} thn)`],
-        ["Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`],
-      ];
+      const isEn = (typeof currentLang !== "undefined" ? currentLang : (typeof lang !== "undefined" ? lang : "id")) === "en";
 
-        const isEn = (typeof currentLang !== "undefined" ? currentLang : (typeof lang !== "undefined" ? lang : "id")) === "en";
+      const rows = [
+          [isEn ? "Category" : "Kategori", selectedCategory.name + (isEb ? " (Early Bird)" : "")],
+          [isEn ? "Total Fee" : "Total Biaya", grandTotal === 0 ? (isEn ? "FREE (Rp0)" : "GRATIS (Rp0)") : formatRupiah(grandTotal)],
+          [isEn ? "Participant Name" : "Nama Peserta", document.getElementById("fullName").value.trim()],
+          ["WhatsApp", cleanPhone(document.getElementById("waPrimary").value)],
+          ["Email", document.getElementById("emailPrimary").value.trim().toLowerCase()],
+          [isEn ? "DOB / Age" : "Tgl Lahir / Usia", `${document.getElementById("dobPrimary").value} (${ageP} ${isEn ? "yrs" : "thn"})`],
+          [isEn ? "Domicile" : "Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`],
+        ];
 
         if (selectedCategory.is_pair) {
           rows.push([
