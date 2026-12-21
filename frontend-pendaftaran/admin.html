@@ -1016,10 +1016,13 @@
   const group = table === "registrations_summit" ? "summit" : "regular";
 
   try {
-    onst res = await fetch(`https://api-mangewumangatus.pendaftaran-5500.workers.dev/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
-        method: "DELETE",
-        headers: {"Content-Type": "application/json","X-Admin-Key": key}
-      });
+    const res = await fetch(`https://api-mangewumangatus.pendaftaran-5500.workers.dev/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
+      method: "DELETE",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Key": key
+      }
+    });
     const data = await res.json();
     if (!res.ok || data.status !== "ok") {
       throw new Error(data.message || "Gagal menghapus data.");
@@ -1030,6 +1033,7 @@
     alert("Error: " + err.message);
   }
 }
+
 
     // Event Listeners
     document.getElementById("loginForm").addEventListener("submit", (e) => {
