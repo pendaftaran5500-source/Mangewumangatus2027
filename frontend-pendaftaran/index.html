@@ -1489,23 +1489,30 @@
         ["Domisili", `${document.getElementById("cityPrimary").value}, ${document.getElementById("provPrimary").value}`],
       ];
 
-      if (selectedCategory.is_pair) {
-        rows.push([isKidCategory() ? "Nama Anak" : "Nama Pasangan", document.getElementById("pairName").value.trim()]);
-      }
-      if (stravaVal) rows.push(["Strava", stravaVal]);
-      if (igVal) rows.push(["Instagram", igVal]);
-      if (insuranceVal) rows.push(["Asuransi", insuranceVal]);
-      if (optCost > 0) {
-        rows.push([
-          "Jersey Opsional",
-          `${document.getElementById("optJerseyGender").value} - ${document.getElementById("optJerseySize").value} (${formatRupiah(optCost)})`
-        ]);
-      }
-      if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
-        rows.push(["Bukti Transfer", proofFile.name]);
-      }
-      if (consentPFile) rows.push(["Surat Izin Ortu", consentPFile.name]);
-      if (consentQFile) rows.push(["Izin Ortu Pasangan", consentQFile.name]);
+        const isEn = (typeof currentLang !== "undefined" ? currentLang : (typeof lang !== "undefined" ? lang : "id")) === "en";
+
+        if (selectedCategory.is_pair) {
+          rows.push([
+            isKidCategory()
+              ? (isEn ? "Child's Name" : "Nama Anak")
+              : (isEn ? "Partner's Name" : "Nama Pasangan"),
+            document.getElementById("pairName").value.trim()
+          ]);
+        }
+        if (stravaVal) rows.push(["Strava", stravaVal]);
+        if (igVal) rows.push(["Instagram", igVal]);
+        if (insuranceVal) rows.push([isEn ? "Insurance" : "Asuransi", insuranceVal]);
+        if (optCost > 0) {
+          rows.push([
+            isEn ? "Optional Jersey" : "Jersey Opsional",
+            `${document.getElementById("optJerseyGender").value} - ${document.getElementById("optJerseySize").value} (${formatRupiah(optCost)})`
+          ]);
+        }
+        if (((!selectedCategory.is_free) || optCost > 0) && proofFile) {
+          rows.push([isEn ? "Transfer Proof" : "Bukti Transfer", proofFile.name]);
+        }
+        if (consentPFile) rows.push([isEn ? "Parent Consent" : "Surat Izin Ortu", consentPFile.name]);
+        if (consentQFile) rows.push([isEn ? "Partner Parent Consent" : "Izin Ortu Pasangan", consentQFile.name]);
 
       document.getElementById("reviewTable").innerHTML = rows
         .map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`)
