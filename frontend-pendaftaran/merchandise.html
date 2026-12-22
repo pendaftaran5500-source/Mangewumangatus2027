@@ -1407,7 +1407,7 @@
     };
 
     // Data produk contoh (bisa diganti / diambil dari Supabase)
-    const PRODUCTS = [
+        const PRODUCTS = [
       {
         id: "jersey-official-2027",
         name: "Official Jersey Mangewumangatus 2027",
@@ -1439,8 +1439,9 @@
         name: "Cycling Cap Mangewumangatus",
         category: "aksesoris",
         price: 85000,
-        badge: "Ready Stock",
-        badgeType: "ready",
+        badge: "Coming Soon",
+        badgeType: "po",
+        comingSoon: true,
         desc: "Topi sepeda ringan dengan karet elastis di belakang, nyaman dipakai di bawah helm saat cuaca terik maupun gerimis.",
         image: makeSvgPlaceholder("CYCLING CAP", "#1e293b", "#15803d", "🧢"),
         models: ["Black", "Forest Green"],
@@ -1452,8 +1453,9 @@
         name: "Kaos Cotton Combed Finisher Tee",
         category: "apparel",
         price: 135000,
-        badge: "Ready Stock",
-        badgeType: "ready",
+        badge: "Coming Soon",
+        badgeType: "po",
+        comingSoon: true,
         desc: "Cotton combed 24s lembut dan adem untuk dipakai santai sebelum atau sesudah gowes.",
         image: makeSvgPlaceholder("FINISHER TEE", "#334155", "#0f766e", "🧥"),
         models: ["Regular Fit", "Oversize"],
@@ -1465,8 +1467,9 @@
         name: "Bidon / Botol Minum 750ml",
         category: "aksesoris",
         price: 65000,
-        badge: "Ready Stock",
-        badgeType: "ready",
+        badge: "Coming Soon",
+        badgeType: "po",
+        comingSoon: true,
         desc: "BPA-free, tutup soft-valve anti bocor dan pas di hampir semua bottle cage standar.",
         image: makeSvgPlaceholder("BIDON 750ML", "#0f766e", "#16a34a", "🥤"),
         models: ["Clear Green", "Matte Black"],
@@ -1478,23 +1481,15 @@
         name: "Cycling Socks Endurance",
         category: "aksesoris",
         price: 55000,
-        badge: "Ready Stock",
-        badgeType: "ready",
+        badge: "Coming Soon",
+        badgeType: "po",
+        comingSoon: true,
         desc: "Kaos kaki sepeda breathable dengan grip halus di betis agar tidak mudah melorot.",
         image: makeSvgPlaceholder("ENDURANCE SOCKS", "#14532d", "#475569", "🧦"),
         models: ["White", "Dark Green"],
         sizes: ["38-41", "42-45"],
         sizeExtra: {}
-      },
-      {
-        id: "cycling-cap-mm",
-        name: "Cycling Cap Mangewumangatus",
-        category: "aksesoris",
-        price: 85000,
-        badge: "Coming Soon",
-        badgeType: "po",
-        comingSoon: true,
-      },
+      }
     ];
 
     // Fallback tarif flat per provinsi (selaras dengan rencana tabel shipping_rates Supabase)
