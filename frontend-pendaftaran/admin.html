@@ -147,19 +147,18 @@
     }
     .modal-header h3 { margin: 0; color: var(--primary); font-size: 17px; }
 
-  select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-color: #fff;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center; /* jarak panah dari kanan */
-  background-size: 16px;
-  padding-right: 36px; /* ruang biar teks tidak menabrak panah */
-  cursor: pointer;
-}
-
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: #fff;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+      padding-right: 36px;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -167,7 +166,7 @@
     <div class="header">
       <div>
         <h1>Admin Kategori Event</h1>
-        <p>Mangewumangatus 2027 — Kategori, Harga, Early Bird, Jersey &amp; Field Dinamis</p>
+        <p>Mangewumangatus 2027 — Kategori, Portal, Harga, Early Bird, Jersey &amp; Field Dinamis</p>
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn btn-white hidden" id="btnLogout">Keluar</button>
@@ -193,7 +192,7 @@
       </form>
     </div>
 
-        <!-- MAIN ADMIN PANEL -->
+    <!-- MAIN ADMIN PANEL -->
     <div id="adminPanel" class="hidden">
       <div class="card">
         <div class="toolbar">
@@ -208,7 +207,126 @@
         </div>
       </div>
 
-      <!-- TEMPEL DI SINI (masih di dalam #adminPanel dan .container) -->
+      <!-- PENGATURAN PORTAL BERANDA 2027 -->
+      <div class="card">
+        <div class="toolbar" style="margin-bottom:8px;">
+          <h2 style="margin:0;">Pengaturan Portal (Beranda 2027)</h2>
+          <button type="button" class="btn btn-light" onclick="loadPortalSettings()">Muat Ulang</button>
+        </div>
+        <div class="hint" style="margin-bottom:12px;">
+          Semua perubahan di sini langsung tampil di halaman Beranda Portal (<code>index.html</code>) tanpa perlu edit kode HTML.
+        </div>
+
+        <div class="section-title">1. Hero &amp; Countdown</div>
+        <div class="row-2">
+          <div class="field">
+            <label>Badge Atas Hero</label>
+            <input type="text" id="pHeroBadge" placeholder="BULETIN INFORMASI RESMI" />
+          </div>
+          <div class="field">
+            <label>Tanggal &amp; Jam Mulai (Countdown)</label>
+            <input type="datetime-local" id="pEventStart" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Judul Utama Event</label>
+            <input type="text" id="pHeroTitle" placeholder="Mangewumangatus 2027 — Surabaya" />
+          </div>
+          <div class="field">
+            <label>Subjudul (Tanggal &amp; Venue Singkat)</label>
+            <input type="text" id="pHeroSubtitle" placeholder="26 Desember 2027 • Rodalink HR Muhammad" />
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-title">2. Pengumuman &amp; Buletin</div>
+          <div class="field">
+            <label>Isi Pengumuman &amp; Buletin</label>
+            <textarea id="pBulletinText" rows="3" placeholder="Tulis pengumuman penting untuk peserta..."></textarea>
+          </div>
+          <div class="field">
+            <label>Link File PDF Buletin / Panduan (Opsional)</label>
+            <input type="url" id="pBulletinPdf" placeholder="https://.../buletin-2027.pdf" />
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-title">3. Jadwal Kegiatan &amp; Technical Meeting</div>
+          <div class="field">
+            <label>Daftar Jadwal Kegiatan (1 baris per agenda, format: <code>Tanggal/Jam | Judul | Keterangan</code>)</label>
+            <textarea id="pScheduleText" rows="4" placeholder="7–24 Des 2027 | Pendaftaran Online | Kategori Reguler &amp; Summit"></textarea>
+          </div>
+          <div class="field">
+            <label>Informasi Technical Meeting</label>
+            <textarea id="pTmInfo" rows="2" placeholder="Jadwal, platform, dan ketentuan Technical Meeting..."></textarea>
+          </div>
+          <div class="field">
+            <label>Link Technical Meeting (Zoom / YouTube / Meet — Opsional)</label>
+            <input type="url" id="pTmLink" placeholder="https://zoom.us/j/..." />
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-title">4. Informasi Event (Race Pack &amp; Start/Finish)</div>
+          <div class="field">
+            <label>Info Pembagian Race Pack</label>
+            <textarea id="pRacepackInfo" rows="3" placeholder="Tanggal, jam, lokasi, dan syarat pengambilan Race Pack..."></textarea>
+          </div>
+          <div class="field">
+            <label>Start &amp; Finish Masing-Masing Kategori (1 baris per kategori, format: <code>Nama Kategori | Info Start &amp; Finish</code>)</label>
+            <textarea id="pStartFinishText" rows="4" placeholder="500KM Reguler | Start 05:00 WIB (Rodalink HR Muhammad) • COT ..."></textarea>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-title">5. Lokasi Event &amp; Tautan Google Maps</div>
+          <div class="row-2">
+            <div class="field">
+              <label>Nama Venue / Lokasi</label>
+              <input type="text" id="pLocName" placeholder="Rodalink HR Muhammad, Surabaya" />
+            </div>
+            <div class="field">
+              <label>Tautan Google Maps</label>
+              <input type="url" id="pLocMapUrl" placeholder="https://maps.google.com/..." />
+            </div>
+          </div>
+          <div class="field">
+            <label>Alamat Lengkap Lokasi</label>
+            <textarea id="pLocAddress" rows="2" placeholder="Jl. Mayjen HR. Muhammad No. 116, Surabaya..."></textarea>
+          </div>
+        </div>
+
+        <div class="section-divider">
+          <div class="section-title">6. Link Komunikasi dengan Panitia</div>
+          <div class="row-2">
+            <div class="field">
+              <label>Link WhatsApp Admin</label>
+              <input type="url" id="pCommWaAdmin" placeholder="https://wa.me/6281234567890" />
+            </div>
+            <div class="field">
+              <label>Link Grup WhatsApp / Telegram Peserta</label>
+              <input type="url" id="pCommWaGroup" placeholder="https://chat.whatsapp.com/..." />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>Link Instagram Resmi</label>
+              <input type="url" id="pCommIg" placeholder="https://instagram.com/mangewumangatus" />
+            </div>
+            <div class="field">
+              <label>Email Panitia (gunakan awalan mailto:)</label>
+              <input type="text" id="pCommEmail" placeholder="mailto:pendaftaran5500@gmail.com" />
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnSavePortal" onclick="savePortalSettings()" style="width:100%;padding:11px;margin-top:6px;">
+          Simpan Pengaturan Portal
+        </button>
+      </div>
+
+      <!-- PENGATURAN FAQ PDF -->
       <div class="card">
         <h2>Pengaturan FAQ (File PDF)</h2>
         <div class="field">
@@ -218,7 +336,9 @@
         </div>
         <button type="button" class="btn btn-primary" id="btnSaveFaq">Simpan Link FAQ PDF</button>
       </div>
-          <div class="card">
+
+      <!-- EXPORT CUSTOM CSV -->
+      <div class="card">
         <h2>Export Custom Data Peserta (Excel / CSV)</h2>
         <div class="hint" style="margin-bottom:10px;">
           Pilih tabel, centang kolom yang ingin diambil, lalu unduh file CSV yang langsung rapi dibuka di Excel.
@@ -246,11 +366,12 @@
           Unduh Data Terpilih (.csv untuk Excel)
         </button>
       </div>
-      
-        <div class="card">
+
+      <!-- VERIFIKASI & DAFTAR PESERTA -->
+      <div class="card">
         <div class="toolbar" style="margin-bottom:10px;">
-        <h2 style="margin:0;">Verifikasi &amp; Daftar Peserta (<span id="regCount">0</span>)</h2>
-        <button type="button" class="btn btn-light" onclick="loadRegistrations()">Muat Data</button>
+          <h2 style="margin:0;">Verifikasi &amp; Daftar Peserta (<span id="regCount">0</span>)</h2>
+          <button type="button" class="btn btn-light" onclick="loadRegistrations()">Muat Data</button>
         </div>
 
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:12px;">
@@ -285,9 +406,9 @@
           </table>
         </div>
       </div>
-      </div>
-      </div> 
-  
+    </div>
+  </div>
+
   <!-- MODAL TAMBAH / EDIT KATEGORI -->
   <div id="catModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -497,6 +618,78 @@
       }
     }
 
+    /* ---------- PENGATURAN PORTAL (BERANDA 2027) ---------- */
+    async function loadPortalSettings() {
+      try {
+        const res = await fetch(`${getApiBase()}/api/config`);
+        if (!res.ok) return;
+        const json = await res.json();
+        const cfg = json.portal_config || json.settings?.portal_config || {};
+        const faqPdf = json.faq_pdf_url || json.settings?.faq_pdf_url || "";
+        if (faqPdf) document.getElementById("faqPdfInput").value = faqPdf;
+
+        document.getElementById("pHeroBadge").value = cfg.hero_badge || "BULETIN INFORMASI RESMI";
+        document.getElementById("pHeroTitle").value = cfg.hero_title || "Mangewumangatus 2027 — Surabaya";
+        document.getElementById("pHeroSubtitle").value = cfg.hero_subtitle || "26 Desember 2027 • Rodalink HR Muhammad";
+        document.getElementById("pEventStart").value = toLocalInput(cfg.event_start_iso || "2027-12-26T05:00:00+07:00");
+        document.getElementById("pBulletinText").value = cfg.bulletin_text || "";
+        document.getElementById("pBulletinPdf").value = cfg.bulletin_pdf_url || "";
+        document.getElementById("pScheduleText").value = cfg.schedule_text || "";
+        document.getElementById("pTmInfo").value = cfg.tm_info || "";
+        document.getElementById("pTmLink").value = cfg.tm_link || "";
+        document.getElementById("pRacepackInfo").value = cfg.racepack_info || "";
+        document.getElementById("pStartFinishText").value = cfg.start_finish_text || "";
+        document.getElementById("pLocName").value = cfg.location_name || "";
+        document.getElementById("pLocMapUrl").value = cfg.location_map_url || "";
+        document.getElementById("pLocAddress").value = cfg.location_address || "";
+        document.getElementById("pCommWaAdmin").value = cfg.comm_wa_admin || "";
+        document.getElementById("pCommWaGroup").value = cfg.comm_wa_group || "";
+        document.getElementById("pCommIg").value = cfg.comm_instagram || "";
+        document.getElementById("pCommEmail").value = cfg.comm_email || "";
+      } catch (_) {}
+    }
+
+    async function savePortalSettings() {
+      hideAlert();
+      const btn = document.getElementById("btnSavePortal");
+      btn.disabled = true;
+      btn.textContent = "Menyimpan...";
+
+      const portal_config = {
+        hero_badge: document.getElementById("pHeroBadge").value.trim(),
+        hero_title: document.getElementById("pHeroTitle").value.trim(),
+        hero_subtitle: document.getElementById("pHeroSubtitle").value.trim(),
+        event_start_iso: toIsoOrNull(document.getElementById("pEventStart").value) || "2027-12-26T05:00:00+07:00",
+        bulletin_text: document.getElementById("pBulletinText").value.trim(),
+        bulletin_pdf_url: document.getElementById("pBulletinPdf").value.trim(),
+        schedule_text: document.getElementById("pScheduleText").value.trim(),
+        tm_info: document.getElementById("pTmInfo").value.trim(),
+        tm_link: document.getElementById("pTmLink").value.trim(),
+        racepack_info: document.getElementById("pRacepackInfo").value.trim(),
+        start_finish_text: document.getElementById("pStartFinishText").value.trim(),
+        location_name: document.getElementById("pLocName").value.trim(),
+        location_map_url: document.getElementById("pLocMapUrl").value.trim(),
+        location_address: document.getElementById("pLocAddress").value.trim(),
+        comm_wa_admin: document.getElementById("pCommWaAdmin").value.trim(),
+        comm_wa_group: document.getElementById("pCommWaGroup").value.trim(),
+        comm_instagram: document.getElementById("pCommIg").value.trim(),
+        comm_email: document.getElementById("pCommEmail").value.trim()
+      };
+
+      try {
+        await adminFetch("/api/admin/settings", {
+          method: "PATCH",
+          body: JSON.stringify({ portal_config })
+        });
+        showAlert("Pengaturan Portal Beranda 2027 berhasil disimpan!", "success");
+      } catch (err) {
+        showAlert("Gagal menyimpan pengaturan portal: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Simpan Pengaturan Portal";
+      }
+    }
+
     function renderList() {
       const grid = document.getElementById("catGrid");
       if (categories.length === 0) {
@@ -698,7 +891,7 @@
       const btn = document.getElementById("btnSaveCat");
       btn.disabled = true;
 
-    const cleanedExtra = draftExtraFields
+      const cleanedExtra = draftExtraFields
         .filter((f) => String(f.label || "").trim() !== "")
         .slice(0, MAX_EXTRA_FIELDS)
         .map((f, idx) => ({
@@ -762,6 +955,7 @@
       document.getElementById("adminPanel").classList.remove("hidden");
       document.getElementById("btnLogout").classList.remove("hidden");
       loadCategories();
+      loadPortalSettings();
     }
 
     function logout() {
@@ -770,6 +964,7 @@
       document.getElementById("btnLogout").classList.add("hidden");
       document.getElementById("loginCard").classList.remove("hidden");
     }
+
     const EXPORT_SCHEMA = {
       registrations_regular: [
         "reg_id", "category_code", "status", "tariff_tier", "reg_fee",
@@ -825,160 +1020,158 @@
     }
 
     function parseCsvRows(csvText) {
-  const rows = [];
-  let row = [];
-  let cell = "";
-  let inQuotes = false;
+      const rows = [];
+      let row = [];
+      let cell = "";
+      let inQuotes = false;
+      const text = csvText.replace(/^\uFEFF/, "");
 
-  // Hilangkan BOM UTF-8 jika ada
-  const text = csvText.replace(/^\uFEFF/, "");
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
 
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    const next = text[i + 1];
-
-    if (inQuotes) {
-      if (ch === '"' && next === '"') {
-        cell += '"';
-        i++;
-      } else if (ch === '"') {
-        inQuotes = false;
-      } else {
-        cell += ch;
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ",") {
+            row.push(cell);
+            cell = "";
+          } else if (ch === "\r" && next === "\n") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+            i++;
+          } else if (ch === "\n" || ch === "\r") {
+            row.push(cell);
+            rows.push(row);
+            row = [];
+            cell = "";
+          } else {
+            cell += ch;
+          }
+        }
       }
-    } else {
-      if (ch === '"') {
-        inQuotes = true;
-      } else if (ch === ",") {
-        row.push(cell);
-        cell = "";
-      } else if (ch === "\r" && next === "\n") {
+      if (cell.length > 0 || row.length > 0) {
         row.push(cell);
         rows.push(row);
-        row = [];
-        cell = "";
-        i++;
-      } else if (ch === "\n" || ch === "\r") {
-        row.push(cell);
-        rows.push(row);
-        row = [];
-        cell = "";
-      } else {
-        cell += ch;
       }
+      return rows;
     }
-  }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell);
-    rows.push(row);
-  }
-  return rows;
-}
 
-function escapeCsvCell(val) {
-  const str = val === null || val === undefined ? "" : String(val);
-  return `"${str.replace(/"/g, '""')}"`;
-}
+    function escapeCsvCell(val) {
+      const str = val === null || val === undefined ? "" : String(val);
+      return `"${str.replace(/"/g, '""')}"`;
+    }
 
-function splitExtraDataInCsv(csvText) {
-  const rows = parseCsvRows(csvText);
-  if (rows.length < 2) return csvText;
+    function splitExtraDataInCsv(csvText) {
+      const rows = parseCsvRows(csvText);
+      if (rows.length < 2) return csvText;
 
-  const headers = rows[0];
-  const extraIdx = headers.indexOf("extra_data");
-  if (extraIdx === -1) return csvText;
+      const headers = rows[0];
+      const extraIdx = headers.indexOf("extra_data");
+      if (extraIdx === -1) return csvText;
 
-  const dataRows = rows.slice(1).filter((r) => r.some((c) => c !== ""));
-  const extraKeys = [];
-  const extraKeySet = new Set();
+      const dataRows = rows.slice(1).filter((r) => r.some((c) => c !== ""));
+      const extraKeys = [];
+      const extraKeySet = new Set();
 
-  const parsedExtras = dataRows.map((r) => {
-    let obj = {};
-    const raw = r[extraIdx];
-    if (raw && raw.trim()) {
+      const parsedExtras = dataRows.map((r) => {
+        let obj = {};
+        const raw = r[extraIdx];
+        if (raw && raw.trim()) {
+          try {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object" && !Array.isArray(p)) obj = p;
+          } catch {
+            obj = {};
+          }
+        }
+        Object.keys(obj).forEach((k) => {
+          if (!extraKeySet.has(k)) {
+            extraKeySet.add(k);
+            extraKeys.push(k);
+          }
+        });
+        return obj;
+      });
+
+      if (extraKeys.length === 0) return csvText;
+
+      const newHeaders = headers.filter((_, i) => i !== extraIdx).concat(extraKeys);
+      const lines = [newHeaders.map(escapeCsvCell).join(",")];
+
+      dataRows.forEach((r, idx) => {
+        const baseCells = r.filter((_, i) => i !== extraIdx);
+        const extraCells = extraKeys.map((k) => parsedExtras[idx][k] ?? "");
+        lines.push(baseCells.concat(extraCells).map(escapeCsvCell).join(","));
+      });
+
+      return "\uFEFF" + lines.join("\r\n");
+    }
+
+    async function downloadCustomExport() {
+      hideAlert();
+      const table = document.getElementById("exportTableSelect").value;
+      const selectedCols = Array.from(document.querySelectorAll(".export-col-cb:checked")).map((cb) => cb.value);
+
+      if (selectedCols.length === 0) {
+        showAlert("Centang minimal 1 kolom terlebih dahulu.");
+        return;
+      }
+
+      const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
+      const key = getAdminKey();
+      if (!key) {
+        showAlert("Silakan masuk dengan ADMIN_API_KEY terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btnExportCustom");
+      btn.disabled = true;
+      btn.textContent = "Menyiapkan file...";
+
       try {
-        const p = JSON.parse(raw);
-        if (p && typeof p === "object" && !Array.isArray(p)) obj = p;
-      } catch {
-        obj = {};
+        const qs = new URLSearchParams({ table, cols: selectedCols.join(",") });
+        const res = await fetch(`${base}/api/admin/export-custom?${qs.toString()}`, {
+          headers: { "X-Admin-Key": key }
+        });
+        if (!res.ok) {
+          const errData = await res.json().catch(() => ({}));
+          throw new Error(errData.message || `Gagal export (HTTP ${res.status})`);
+        }
+
+        let csvText = await res.text();
+        if (selectedCols.includes("extra_data")) {
+          csvText = splitExtraDataInCsv(csvText);
+        }
+
+        const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `export-${table}-${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showAlert(`Berhasil mengunduh ${selectedCols.length} kolom dari ${table}.`, "success");
+      } catch (err) {
+        showAlert("Gagal export: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unduh Data Terpilih (.csv untuk Excel)";
       }
     }
-    Object.keys(obj).forEach((k) => {
-      if (!extraKeySet.has(k)) {
-        extraKeySet.add(k);
-        extraKeys.push(k);
-      }
-    });
-    return obj;
-  });
-
-  if (extraKeys.length === 0) return csvText;
-
-  const newHeaders = headers.filter((_, i) => i !== extraIdx).concat(extraKeys);
-  const lines = [newHeaders.map(escapeCsvCell).join(",")];
-
-  dataRows.forEach((r, idx) => {
-    const baseCells = r.filter((_, i) => i !== extraIdx);
-    const extraCells = extraKeys.map((k) => parsedExtras[idx][k] ?? "");
-    lines.push(baseCells.concat(extraCells).map(escapeCsvCell).join(","));
-  });
-
-  return "\uFEFF" + lines.join("\r\n");
-}
-
-async function downloadCustomExport() {
-  hideAlert();
-  const table = document.getElementById("exportTableSelect").value;
-  const selectedCols = Array.from(document.querySelectorAll(".export-col-cb:checked")).map((cb) => cb.value);
-
-  if (selectedCols.length === 0) {
-    showAlert("Centang minimal 1 kolom terlebih dahulu.");
-    return;
-  }
-
-  const base = (document.getElementById("apiBaseInput")?.value || localStorage.getItem(STORAGE_API) || "").replace(/\/+$/, "");
-  const key = getAdminKey();
-  if (!key) {
-    showAlert("Silakan masuk dengan ADMIN_API_KEY terlebih dahulu.");
-    return;
-  }
-
-  const btn = document.getElementById("btnExportCustom");
-  btn.disabled = true;
-  btn.textContent = "Menyiapkan file...";
-
-  try {
-    const qs = new URLSearchParams({ table, cols: selectedCols.join(",") });
-    const res = await fetch(`${base}/api/admin/export-custom?${qs.toString()}`, {
-      headers: { "X-Admin-Key": key }
-    });
-    if (!res.ok) {
-      const errData = await res.json().catch(() => ({}));
-      throw new Error(errData.message || `Gagal export (HTTP ${res.status})`);
-    }
-
-    let csvText = await res.text();
-    if (selectedCols.includes("extra_data")) {
-      csvText = splitExtraDataInCsv(csvText);
-    }
-
-    const blob = new Blob([csvText], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `export-${table}-${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showAlert(`Berhasil mengunduh ${selectedCols.length} kolom dari ${table}.`, "success");
-  } catch (err) {
-    showAlert("Gagal export: " + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Unduh Data Terpilih (.csv untuk Excel)";
-  }
-}
 
     renderExportColumns();
 
@@ -1083,9 +1276,9 @@ async function downloadCustomExport() {
                   onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','verified')">Setujui</button>
                 <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;"
                   onclick="updateRegStatus('${table}','${escapeHtml(r.reg_id)}','rejected')">Tolak</button>
-            <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;background:#fee2e2;border-color:#fecaca;margin-left:4px;"
-            onclick="deleteRegistration('${table}','${escapeHtml(r.reg_id)}')">Hapus</button>
-           </td>
+                <button type="button" class="btn btn-light" style="padding:5px 8px;font-size:11px;color:#b91c1c;background:#fee2e2;border-color:#fecaca;margin-left:4px;"
+                  onclick="deleteRegistration('${table}','${escapeHtml(r.reg_id)}')">Hapus</button>
+              </td>
             </tr>
           `;
         }).join("");
@@ -1118,30 +1311,29 @@ async function downloadCustomExport() {
     }
 
     async function deleteRegistration(table, regId) {
-  const ok = confirm(`Yakin ingin menghapus data peserta dengan ID ${regId}? Data yang dihapus tidak bisa dikembalikan.`);
-  if (!ok) return;
+      const ok = confirm(`Yakin ingin menghapus data peserta dengan ID ${regId}? Data yang dihapus tidak bisa dikembalikan.`);
+      if (!ok) return;
 
-  const group = table === "registrations_summit" ? "summit" : "regular";
-  const key = getAdminKey();
-  try {
-    const res = await fetch(`https://api-mangewumangatus.pendaftaran-5500.workers.dev/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
-      method: "DELETE",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Admin-Key": key
+      const group = table === "registrations_summit" ? "summit" : "regular";
+      const key = getAdminKey();
+      try {
+        const res = await fetch(`${getApiBase()}/api/admin/registrations/${group}/${encodeURIComponent(regId)}`, {
+          method: "DELETE",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Admin-Key": key
+          }
+        });
+        const data = await res.json();
+        if (!res.ok || data.status !== "ok") {
+          throw new Error(data.message || "Gagal menghapus data.");
+        }
+        alert(`Data ${regId} berhasil dihapus.`);
+        loadRegistrations();
+      } catch (err) {
+        alert("Error: " + err.message);
       }
-    });
-    const data = await res.json();
-    if (!res.ok || data.status !== "ok") {
-      throw new Error(data.message || "Gagal menghapus data.");
     }
-    alert(`Data ${regId} berhasil dihapus.`);
-    loadRegistrations();
-  } catch (err) {
-    alert("Error: " + err.message);
-  }
-}
-
 
     // Event Listeners
     document.getElementById("loginForm").addEventListener("submit", (e) => {
@@ -1159,20 +1351,20 @@ async function downloadCustomExport() {
     document.getElementById("fJerseyImg").addEventListener("input", () => updateImgPreview("fJerseyImg", "prevJerseyImg"));
     document.getElementById("fSizeChartImg").addEventListener("input", () => updateImgPreview("fSizeChartImg", "prevSizeChartImg"));
     document.getElementById("btnAddExtra").addEventListener("click", () => {
-    if (draftExtraFields.length >= MAX_EXTRA_FIELDS) return;
-    draftExtraFields.push({
-    name: "",
-    label: "",
-    label_en: "",
-    type: "text",
-    placeholder: "",
-    placeholder_en: "",
-    required: false,
-    options: []
+      if (draftExtraFields.length >= MAX_EXTRA_FIELDS) return;
+      draftExtraFields.push({
+        name: "",
+        label: "",
+        label_en: "",
+        type: "text",
+        placeholder: "",
+        placeholder_en: "",
+        required: false,
+        options: []
+      });
+      renderExtraFieldsEditor();
     });
-    renderExtraFieldsEditor();
-    });
-    
+
     document.getElementById("btnSaveFaq").addEventListener("click", async () => {
       hideAlert();
       const url = document.getElementById("faqPdfInput").value.trim();
